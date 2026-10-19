@@ -14,10 +14,12 @@ declare(strict_types=1);
 namespace Cecil\Test\Unit\Renderer\Extension;
 
 use Cecil\Builder;
+use Cecil\Cache;
 use Cecil\Collection\Menu\Entry as MenuEntry;
 use Cecil\Renderer\Extension\Core;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Filesystem\Filesystem;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 
@@ -103,5 +105,63 @@ class CoreTest extends TestCase
                 'content' => '<p><a href="/about/">About</a> <img src="/a.png" srcset="/a-320.png 320w, /a-640.png 640w"> <a href="https://example.org/">Ext</a></p>',
             ])
         );
+    }
+
+    /**
+     * @return array<string, array{string, string, string}>
+     */
+    public static function assetFiltersProvider(): array
+    {
+        return [
+            'minify CSS'  => ['minifyCss', 'css', 'a { color: red; }'],
+            'minify JS'   => ['minifyJs', 'js', 'const answer = 42;'],
+            'SCSS to CSS' => ['scssToCss', 'css', '$color: red; a { color: $color; }'],
+        ];
+    }
+
+    #[DataProvider('assetFiltersProvider')]
+    public function testAssetFiltersReuseCachedResults(string $filter, string $name, string $input): void
+    {
+        $destinationDir = $this->createTempDir();
+
+        try {
+            $core = new Core((new Builder())->setDestinationDir($destinationDir));
+            $result = $core->$filter($input);
+
+            self::assertNotSame($input, $result);
+            self::assertSame($result, $core->$filter($input));
+        } finally {
+            (new Filesystem())->remove($destinationDir);
+        }
+    }
+
+    #[DataProvider('assetFiltersProvider')]
+    public function testAssetFiltersRecomputeExpiredCachedResults(string $filter, string $name, string $input): void
+    {
+        $destinationDir = $this->createTempDir();
+        $referenceDir = $this->createTempDir();
+
+        try {
+            $builder = (new Builder())->setDestinationDir($destinationDir);
+            // an expired entry exists for this input
+            $cache = new Cache($builder, 'assets');
+            self::assertTrue($cache->set($cache->createKey($input, name: $name), 'stale', -1));
+
+            $expected = (new Core((new Builder())->setDestinationDir($referenceDir)))->$filter($input);
+            self::assertNotSame($input, $expected);
+
+            // the result is computed again, instead of returning the raw input
+            self::assertSame($expected, (new Core($builder))->$filter($input));
+        } finally {
+            (new Filesystem())->remove([$destinationDir, $referenceDir]);
+        }
+    }
+
+    private function createTempDir(): string
+    {
+        $dir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'cecil-core-test-' . uniqid('', true);
+        (new Filesystem())->mkdir($dir);
+
+        return $dir;
     }
 }
