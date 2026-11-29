@@ -234,6 +234,13 @@
 <dd>Reserved characters that cannot be used in a key</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
+    <a class="" href="classes/Cecil-Cache.html#constant_KEY_MAX_LENGTH">KEY_MAX_LENGTH</a>
+    <span>
+        &nbsp;: int&nbsp;= 200                            </span>
+</dt>
+<dd>Maximum key length (NTFS filename length limit is 255 characters)</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -private">
     <a class="" href="classes/Cecil-Cache.html#constant_SHARD_DELIMITER">SHARD_DELIMITER</a>
     <span>
         &nbsp;: string&nbsp;= &#039;-&#039;                            </span>
@@ -421,6 +428,13 @@
 </dt>
 <dd>Prepares and validate $key.</dd>
 
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/Cecil-Cache.html#method_shortenKey">shortenKey()</a>
+    <span>
+                                &nbsp;: string    </span>
+</dt>
+<dd>Shortens $key to KEY_MAX_LENGTH characters, keeping it unique.</dd>
+
     </dl>
 
 
@@ -454,6 +468,37 @@
         <span class="phpdocumentor-signature__type">string</span>
     <span class="phpdocumentor-signature__name">RESERVED_CHARACTERS</span>
     = <span class="phpdocumentor-signature__default-value">&#039;{}()/\@:&#039;</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -private ">
+    <h4 class="phpdocumentor-element__name" id="constant_KEY_MAX_LENGTH">
+        KEY_MAX_LENGTH
+        <a href="classes/Cecil-Cache.html#constant_KEY_MAX_LENGTH" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">33</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Maximum key length (NTFS filename length limit is 255 characters)</p>
+
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+        <span class="phpdocumentor-signature__type">int</span>
+    <span class="phpdocumentor-signature__name">KEY_MAX_LENGTH</span>
+    = <span class="phpdocumentor-signature__default-value">200</span>
 </code>
 
 
@@ -519,7 +564,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">34</span>
+    <span class="phpdocumentor-element-found-in__line">36</span>
 
     </aside>
 
@@ -556,7 +601,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">37</span>
+    <span class="phpdocumentor-element-found-in__line">39</span>
 
     </aside>
 
@@ -598,7 +643,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">39</span>
+    <span class="phpdocumentor-element-found-in__line">41</span>
 
     </aside>
 
@@ -649,7 +694,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">165</span>
+    <span class="phpdocumentor-element-found-in__line">167</span>
 
     </aside>
 
@@ -688,7 +733,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">277</span>
+    <span class="phpdocumentor-element-found-in__line">279</span>
 
     </aside>
 
@@ -737,7 +782,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">217</span>
+    <span class="phpdocumentor-element-found-in__line">219</span>
 
     </aside>
 
@@ -754,7 +799,7 @@
 The $tags are generated from the $tags parameter and can be used to add extra information to the key (e.g., options used to process the value). They are optional and can be empty.
 The $hash is generated from the $value and is used to identify the content. It is generated with a fast non-cryptographic hash function (xxh128) to ensure good performance.
 The $version is the Cecil version, used to invalidate cache when Cecil is updated.
-The key is sanitized to remove reserved characters and ensure it is a valid file name. It is also truncated to 200 characters to avoid issues with file system limits.</p>
+The key is sanitized to remove reserved characters and ensure it is a valid file name. It is also shortened to 200 characters to avoid issues with file system limits (see shortenKey()).</p>
 </section>
 
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
@@ -822,7 +867,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">147</span>
+    <span class="phpdocumentor-element-found-in__line">149</span>
 
     </aside>
 
@@ -871,7 +916,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">199</span>
+    <span class="phpdocumentor-element-found-in__line">201</span>
 
     </aside>
 
@@ -920,7 +965,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">92</span>
+    <span class="phpdocumentor-element-found-in__line">94</span>
 
     </aside>
 
@@ -972,7 +1017,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">309</span>
+    <span class="phpdocumentor-element-found-in__line">311</span>
 
     </aside>
 
@@ -1021,7 +1066,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">181</span>
+    <span class="phpdocumentor-element-found-in__line">183</span>
 
     </aside>
 
@@ -1077,7 +1122,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">103</span>
+    <span class="phpdocumentor-element-found-in__line">105</span>
 
     </aside>
 
@@ -1147,7 +1192,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">79</span>
+    <span class="phpdocumentor-element-found-in__line">81</span>
 
     </aside>
 
@@ -1196,7 +1241,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">48</span>
+    <span class="phpdocumentor-element-found-in__line">50</span>
 
     </aside>
 
@@ -1259,7 +1304,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">191</span>
+    <span class="phpdocumentor-element-found-in__line">193</span>
 
     </aside>
 
@@ -1315,7 +1360,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">418</span>
+    <span class="phpdocumentor-element-found-in__line">449</span>
 
     </aside>
 
@@ -1364,7 +1409,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">406</span>
+    <span class="phpdocumentor-element-found-in__line">437</span>
 
     </aside>
 
@@ -1413,7 +1458,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">319</span>
+    <span class="phpdocumentor-element-found-in__line">321</span>
 
     </aside>
 
@@ -1462,7 +1507,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">454</span>
+    <span class="phpdocumentor-element-found-in__line">485</span>
 
     </aside>
 
@@ -1511,7 +1556,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">111</span>
+    <span class="phpdocumentor-element-found-in__line">113</span>
 
     </aside>
 
@@ -1570,7 +1615,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">349</span>
+    <span class="phpdocumentor-element-found-in__line">380</span>
 
     </aside>
 
@@ -1619,7 +1664,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">436</span>
+    <span class="phpdocumentor-element-found-in__line">467</span>
 
     </aside>
 
@@ -1667,7 +1712,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">388</span>
+    <span class="phpdocumentor-element-found-in__line">419</span>
 
     </aside>
 
@@ -1716,7 +1761,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">331</span>
+    <span class="phpdocumentor-element-found-in__line">333</span>
 
     </aside>
 
@@ -1724,7 +1769,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">sanitizeKey</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$key</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">sanitizeKey</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$key</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$shorten</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">true</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -1736,6 +1781,13 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
                 <span class="phpdocumentor-argument-list__argument__name">$key</span>
                 : <span class="phpdocumentor-argument-list__argument__type">string</span>
                             </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$shorten</span>
+                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">true</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
             </dd>
@@ -1758,6 +1810,59 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
 
                                     </dd>
                         </dl>
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                    -static                    "
+>
+    <h4 class="phpdocumentor-element__name" id="method_shortenKey">
+        shortenKey()
+        <a href="classes/Cecil-Cache.html#method_shortenKey" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Cache.php"><a href="files/src-cache.html"><abbr title="src/Cache.php">Cache.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">357</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Shortens $key to KEY_MAX_LENGTH characters, keeping it unique.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">shortenKey</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$key</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>Only the &quot;name&quot; part (before the first &quot;__&quot;) is truncated, and a hash of the full name is appended,
+to preserve the &quot;__hash__version&quot; suffix used by prune() and resolveShard().
+The result is stable: shortening an already shortened key returns it unchanged.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$key</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
 
         
     
@@ -1790,6 +1895,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
                 <li>
                     <ul class="phpdocumentor-list -clean">
                                                     <li class=""><a href="classes/Cecil-Cache.html#constant_RESERVED_CHARACTERS">RESERVED_CHARACTERS</a></li>
+                                                    <li class=""><a href="classes/Cecil-Cache.html#constant_KEY_MAX_LENGTH">KEY_MAX_LENGTH</a></li>
                                                     <li class=""><a href="classes/Cecil-Cache.html#constant_SHARD_DELIMITER">SHARD_DELIMITER</a></li>
                                             </ul>
                 </li>
@@ -1827,6 +1933,7 @@ The key is sanitized to remove reserved characters and ensure it is a valid file
                                             <li class=""><a href="classes/Cecil-Cache.html#method_removeCacheEntry">removeCacheEntry()</a></li>
                                             <li class=""><a href="classes/Cecil-Cache.html#method_resolveShard">resolveShard()</a></li>
                                             <li class=""><a href="classes/Cecil-Cache.html#method_sanitizeKey">sanitizeKey()</a></li>
+                                            <li class=""><a href="classes/Cecil-Cache.html#method_shortenKey">shortenKey()</a></li>
                                     </ul>
             </li>
                     </ul>

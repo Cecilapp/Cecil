@@ -29,6 +29,8 @@ class Cache implements CacheInterface
     /** Reserved characters that cannot be used in a key */
     public const string RESERVED_CHARACTERS = '{}()/\@:';
     private const string SHARD_DELIMITER = '-';
+    /** Maximum key length (NTFS filename length limit is 255 characters) */
+    private const int KEY_MAX_LENGTH = 200;
 
     /** @var BuildContextInterface */
     protected $builder;
@@ -208,7 +210,7 @@ class Cache implements CacheInterface
      * The $tags are generated from the $tags parameter and can be used to add extra information to the key (e.g., options used to process the value). They are optional and can be empty.
      * The $hash is generated from the $value and is used to identify the content. It is generated with a fast non-cryptographic hash function (xxh128) to ensure good performance.
      * The $version is the Cecil version, used to invalidate cache when Cecil is updated.
-     * The key is sanitized to remove reserved characters and ensure it is a valid file name. It is also truncated to 200 characters to avoid issues with file system limits.
+     * The key is sanitized to remove reserved characters and ensure it is a valid file name. It is also shortened to 200 characters to avoid issues with file system limits (see shortenKey()).
      *
      * @param array<string, mixed>|null $tags
      *
@@ -266,9 +268,9 @@ class Cache implements CacheInterface
             $name .= '_' . implode('_', $tags);
         }
 
-        $name = self::sanitizeKey($name);
+        $name = self::sanitizeKey($name, shorten: false);
 
-        return \sprintf('%s__%s__%s', $name, $hash, Builder::getVersion());
+        return self::shortenKey(\sprintf('%s__%s__%s', $name, $hash, Builder::getVersion()));
     }
 
     /**
@@ -328,19 +330,48 @@ class Cache implements CacheInterface
      *
      * @throws \InvalidArgumentException if the $key contains reserved characters.
      */
-    private static function sanitizeKey(string $key): string
+    private static function sanitizeKey(string $key, bool $shorten = true): string
     {
         $key = str_replace(['https://', 'http://'], '', $key); // remove protocol (if URL)
         $key = Util\Slugifier::slugify($key);                       // slugify
         $key = trim($key, '/');                                // remove leading/trailing slashes
         $key = str_replace(['\\', '/'], ['-', '-'], $key);     // replace slashes by hyphens
-        $key = substr($key, 0, 200);                           // truncate to 200 characters (NTFS filename length limit is 255 characters)
+        if ($shorten) {
+            $key = self::shortenKey($key);                     // shorten to 200 characters, keeping the key unique
+        }
 
         if (false !== strpbrk($key, self::RESERVED_CHARACTERS)) {
             throw new \InvalidArgumentException(\sprintf('Cache key "%s" contains reserved characters "%s".', $key, self::RESERVED_CHARACTERS));
         }
 
         return $key;
+    }
+
+    /**
+     * Shortens $key to KEY_MAX_LENGTH characters, keeping it unique.
+     *
+     * Only the "name" part (before the first "__") is truncated, and a hash of the full name is appended,
+     * to preserve the "__hash__version" suffix used by prune() and resolveShard().
+     * The result is stable: shortening an already shortened key returns it unchanged.
+     */
+    private static function shortenKey(string $key): string
+    {
+        if (\strlen($key) <= self::KEY_MAX_LENGTH) {
+            return $key;
+        }
+        $parts = explode('__', $key, 2);
+        $name = $parts[0];
+        $suffix = isset($parts[1]) ? "__{$parts[1]}" : '';
+        $hash = hash('xxh32', $name);
+        $length = self::KEY_MAX_LENGTH - \strlen($suffix) - \strlen($hash) - 1;
+        // suffix is too long to be preserved: hash the whole key
+        if ($length < 1) {
+            $hash = hash('xxh128', $key);
+
+            return substr($key, 0, self::KEY_MAX_LENGTH - \strlen($hash) - 1) . '-' . $hash;
+        }
+
+        return substr($name, 0, $length) . '-' . $hash . $suffix;
     }
 
     /**

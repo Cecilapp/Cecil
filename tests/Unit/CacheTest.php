@@ -249,6 +249,51 @@ class CacheTest extends TestCase
         self::assertStringContainsString('css-app.css_css__abc123__', $key);
     }
 
+    public function testLongKeysSharingSamePrefixDoNotCollide(): void
+    {
+        $cache = $this->createCache();
+        $path = 'scontent-cdg4-2.cdninstagram.com/v/t51.2885-19/' . str_repeat('a', 220) . '.jpg';
+        $locateKey = \sprintf('%s_locate__%s__%s', $path, 'build-1', Builder::getVersion());
+        $processedKey = \sprintf('%s_jpg_w100__%s__%s', $path, 'abc123', Builder::getVersion());
+
+        self::assertTrue($cache->set($locateKey, 'locate'));
+
+        self::assertFalse($cache->has($processedKey));
+        self::assertTrue($cache->set($processedKey, 'processed'));
+        self::assertSame('locate', $cache->get($locateKey));
+        self::assertSame('processed', $cache->get($processedKey));
+    }
+
+    public function testCreateKeyWithLongNameKeepsHashAndVersionSuffix(): void
+    {
+        $cache = $this->createCache();
+        $name = str_repeat('a', 250);
+
+        $key = $cache->createKey('content', name: $name);
+        $otherKey = $cache->createKey('content', name: $name . 'b');
+
+        self::assertLessThanOrEqual(200, \strlen($key));
+        self::assertStringEndsWith('__' . hash('xxh128', 'content') . '__' . Builder::getVersion(), $key);
+        self::assertNotSame($key, $otherKey);
+        self::assertTrue($cache->set($key, 'value'));
+        self::assertFalse($cache->has($otherKey));
+        self::assertSame('value', $cache->get($key));
+    }
+
+    public function testSetPrunesPreviousEntriesWithSameLongPrefix(): void
+    {
+        $cache = $this->createCache();
+        $name = 'assets-' . str_repeat('a', 250);
+        $first = \sprintf('%s__hash-1__v1', $name);
+        $second = \sprintf('%s__hash-2__v1', $name);
+
+        self::assertTrue($cache->set($first, 'first'));
+        self::assertTrue($cache->set($second, 'second'));
+
+        self::assertSame('fallback', $cache->get($first, 'fallback'));
+        self::assertSame('second', $cache->get($second));
+    }
+
     public function testCreateKeyFromSplFileInfoUsesRelativePathAndFileHash(): void
     {
         $cache = $this->createCache();
