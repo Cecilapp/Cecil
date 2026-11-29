@@ -1136,6 +1136,11 @@ Search.appendIndex(
             "summary": "Prepares\u0020and\u0020validate\u0020\u0024key.",
             "url": "classes/Cecil-Cache.html#method_sanitizeKey"
         },                {
+            "fqsen": "\\Cecil\\Cache\u003A\u003AshortenKey\u0028\u0029",
+            "name": "shortenKey",
+            "summary": "Shortens\u0020\u0024key\u0020to\u0020KEY_MAX_LENGTH\u0020characters,\u0020keeping\u0020it\u0020unique.",
+            "url": "classes/Cecil-Cache.html#method_shortenKey"
+        },                {
             "fqsen": "\\Cecil\\Cache\u003A\u003Aprune\u0028\u0029",
             "name": "prune",
             "summary": "Removes\u0020previous\u0020cache\u0020files.",
@@ -1175,6 +1180,11 @@ Search.appendIndex(
             "name": "SHARD_DELIMITER",
             "summary": "",
             "url": "classes/Cecil-Cache.html#constant_SHARD_DELIMITER"
+        },                {
+            "fqsen": "\\Cecil\\Cache\u003A\u003AKEY_MAX_LENGTH",
+            "name": "KEY_MAX_LENGTH",
+            "summary": "Maximum\u0020key\u0020length\u0020\u0028NTFS\u0020filename\u0020length\u0020limit\u0020is\u0020255\u0020characters\u0029",
+            "url": "classes/Cecil-Cache.html#constant_KEY_MAX_LENGTH"
         },                {
             "fqsen": "\\Cecil\\Cache\u003A\u003A\u0024builder",
             "name": "builder",
@@ -5290,6 +5300,11 @@ Search.appendIndex(
             "name": "generate",
             "summary": "Creates\u0020pages\u0020and\u0020adds\u0020it\u0020to\u0020collection.",
             "url": "classes/Cecil-Generator-ExternalBody.html#method_generate"
+        },                {
+            "fqsen": "\\Cecil\\Generator\\ExternalBody\u003A\u003AresolveSource\u0028\u0029",
+            "name": "resolveSource",
+            "summary": "Returns\u0020the\u0020source\u0020to\u0020read,\u0020after\u0020checking\u0020it\u0020is\u0020allowed.",
+            "url": "classes/Cecil-Generator-ExternalBody.html#method_resolveSource"
         },                {
             "fqsen": "\\Cecil\\Generator\\GeneratorInterface",
             "name": "GeneratorInterface",
