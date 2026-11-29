@@ -2,7 +2,7 @@
 title: "Options du site"
 description: "title, baseurl, menus, taxonomies, theme, date, metatags, debug, etc."
 date: 2026-03-27
-updated: 2026-11-29
+updated: 2026-11-30
 -->
 # Options du site
 
@@ -269,6 +269,8 @@ social:                               # used by social networks meta
     id: 123456789                         # Facebook profile ID
     username: username                    # page author username
 ```
+
+Dans la configuration, `author` (un nom ou une structure) et `social` (une liste de réseaux indexés par nom, chacun étant une structure) sont validés au chargement de la configuration : une propriété d’un type invalide arrête la génération en indiquant le chemin de l’élément invalide. Les autres propriétés sont acceptées.
 
 :::tip
 Si besoin, `title` et `image` peuvent être surchargés :

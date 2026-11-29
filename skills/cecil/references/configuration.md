@@ -27,7 +27,7 @@ author:                         # or a plain string
   name: Jane Doe
   url: https://jane.tld
   email: jane@jane.tld
-social:                         # used by metatags; each `url` also adds a rel=me link
+social:                         # used by metatags; each `url` also adds a rel=me link; each network must be a map (validated)
   twitter:  {url: https://x.com/jane, site: jane, creator: jane}
   mastodon: {url: https://mastodon.social/@jane, creator: "@jane@mastodon.social"}
   facebook: {url: https://facebook.com/jane, id: 123456789, username: jane}

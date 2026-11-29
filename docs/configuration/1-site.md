@@ -2,7 +2,7 @@
 title: "Site options"
 description: "title, baseurl, menus, taxonomies, theme, date, metatags, debug, etc."
 date: 2021-05-07
-updated: 2026-11-29
+updated: 2026-11-30
 -->
 # Site options
 
@@ -269,6 +269,8 @@ social:                               # used by social networks meta
     id: 123456789                         # Facebook profile ID
     username: username                    # page author username
 ```
+
+In the configuration, `author` (a name or a map) and `social` (a map of networks, each one being a map) are validated when the configuration is loaded: a property of an invalid type stops the build with the path of the invalid item. Other properties are allowed.
 
 :::tip
 If needed, `title` and `image` can be overridden:
