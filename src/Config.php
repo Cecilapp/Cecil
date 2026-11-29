@@ -1065,6 +1065,80 @@ class Config
             'baseurl'      => Expect::string(),
             'canonicalurl' => Expect::bool(),
             'description'  => Expect::string(),
+            // site author: `author: <name>` shorthand or a structure (used by metatags, feeds and structured data)
+            'author' => Expect::anyOf(
+                Expect::string(),
+                self::open([
+                    'name'      => Expect::string(),
+                    'firstname' => Expect::string(),
+                    'lastname'  => Expect::string(),
+                    'url'       => Expect::string(),
+                    'email'     => Expect::string(),
+                    'image'     => Expect::string(),
+                    'avatar'    => Expect::string(),
+                    'title'     => Expect::string(),
+                    'type'      => Expect::string(),
+                ])
+            )->nullable(),
+            // default image of the site (path of an asset or URL), used by Open Graph, social networks cards and structured data
+            'image' => Expect::string()->nullable(),
+            // social networks, indexed by name (e.g. `twitter`, `mastodon`, `facebook`): each `url` adds a `rel=me` link
+            'social' => Expect::arrayOf(
+                self::open([
+                    'url'      => Expect::string(),
+                    'username' => Expect::string(),
+                    'site'     => Expect::string(),
+                    'creator'  => Expect::string(),
+                    'id'       => Expect::anyOf(Expect::string(), Expect::int()),
+                ]),
+                Expect::string()
+            )->nullable(),
+            // menus, indexed by name: each entry must define an `id` (other properties override the entry, `enabled: false` removes it)
+            'menus' => Expect::arrayOf(
+                Expect::arrayOf(
+                    self::open([
+                        'id'      => Expect::string()->required()->assert(fn ($value) => trim((string) $value) !== '', 'Menu entry "id" must not be empty.'),
+                        'name'    => Expect::string(),
+                        'url'     => Expect::string(),
+                        'weight'  => Expect::int(),
+                        'enabled' => Expect::bool(),
+                    ])
+                ),
+                Expect::string()
+            )->nullable(),
+            // vocabularies, paired by plural and singular name (`disabled` to disable a vocabulary)
+            'taxonomies' => Expect::arrayOf(
+                Expect::string()->assert(fn ($value) => trim((string) $value) !== '', 'Vocabulary singular name must not be empty.'),
+                Expect::string()
+            )->nullable(),
+            // SEO and social meta tags options (custom options are allowed, e.g. for themes)
+            'metatags' => self::open([
+                'title' => self::open([
+                    'divider'    => Expect::string(),
+                    'only'       => Expect::bool(),
+                    'pagination' => self::open([
+                        'shownumber' => Expect::bool(),
+                        'label'      => Expect::string(),
+                    ]),
+                ]),
+                'robots'  => Expect::string(),
+                'favicon' => self::toggle([
+                    'image' => Expect::string(),
+                    // sizes (in pixels) by `rel` variant (e.g. `icon`, `apple-touch-icon`)
+                    'sizes' => Expect::arrayOf(Expect::listOf(Expect::int()->min(1)), Expect::string()),
+                ]),
+                'navigation' => Expect::bool(),
+                'image'      => Expect::bool(),
+                'og'         => Expect::bool(),
+                // articles' section(s): a section or a list of sections
+                'articles' => Expect::anyOf(Expect::string(), Expect::listOf('string')),
+                'twitter'  => Expect::bool(),
+                'mastodon' => Expect::bool(),
+                'dc'       => Expect::bool(),
+                // JSON-LD structured data (`jsonld` is the legacy name of `data`)
+                'data'   => self::metatagsData(),
+                'jsonld' => self::metatagsData(),
+            ]),
             // `theme: <name>` shorthand or a list of theme names
             'theme' => Expect::anyOf(
                 Expect::string(),
@@ -1359,6 +1433,24 @@ class Config
             Expect::bool(),
             self::open(['enabled' => Expect::bool()] + $items)
         );
+    }
+
+    /**
+     * Returns the schema of the JSON-LD structured data options (`metatags.data`):
+     * `data: true|false` shorthand, or an open structure with an `enabled` key and the options.
+     */
+    private static function metatagsData(): AnyOf
+    {
+        return self::toggle([
+            'article'   => Expect::string(),
+            'publisher' => self::open([
+                'type'   => Expect::string(),
+                'name'   => Expect::string(),
+                'logo'   => Expect::string(),
+                'url'    => Expect::string(),
+                'sameAs' => Expect::listOf('string'),
+            ]),
+        ]);
     }
 
     /**

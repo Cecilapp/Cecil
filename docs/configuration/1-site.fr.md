@@ -2,7 +2,7 @@
 title: "Options du site"
 description: "title, baseurl, menus, taxonomies, theme, date, metatags, debug, etc."
 date: 2026-03-27
-updated: 2026-11-13
+updated: 2026-11-30
 -->
 # Options du site
 
@@ -73,6 +73,8 @@ menus:
       weight: <integer> # integer value used to sort entries (lighter first)
 ```
 
+La configuration est validée à son chargement : une entrée sans `id`, ou une propriété d’un type invalide (par exemple un `weight` non entier), arrête la génération en indiquant le chemin de l’élément invalide.
+
 _Exemple :_
 
 ```yaml
@@ -134,6 +136,8 @@ Liste des vocabulaires, associant une valeur au pluriel à une valeur au singuli
 taxonomies:
   <plural>: <singular>
 ```
+
+Chaque vocabulaire doit être une chaîne non vide (`disabled` pour désactiver un vocabulaire, par exemple déclaré par un thème).
 
 _Exemple :_
 
@@ -266,6 +270,8 @@ social:                               # used by social networks meta
     username: username                    # page author username
 ```
 
+Dans la configuration, `author` (un nom ou une structure), `image` (un chemin ou une URL) et `social` (une liste de réseaux indexés par nom, chacun étant une structure) sont validés au chargement de la configuration : une propriété d’un type invalide arrête la génération en indiquant le chemin de l’élément invalide. Les autres propriétés sont acceptées.
+
 :::tip
 Si besoin, `title` et `image` peuvent être surchargés :
 
@@ -303,6 +309,8 @@ metatags:
   dc: false                # includes Dublin Core meta tags (`false` by default)
   data: false              # includes JSON-LD structured data (`false` by default), see below for options
 ```
+
+Ces options sont validées au chargement de la configuration : une option d’un type invalide (par exemple `og: yes`, ou une taille de favicon qui n’est pas un entier) arrête la génération en indiquant le chemin de l’élément invalide. Les autres options (par exemple utilisées par un thème) sont acceptées.
 
 :::info
 Les pages dont les directives `robots` (`metatags.robots` dans le front matter, ou l’option de site `metatags.robots` par défaut) contiennent `noindex` sont exclues du sitemap XML.

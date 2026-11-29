@@ -1374,4 +1374,222 @@ class ConfigTest extends TestCase
 
         new Config(['pages' => ['schema' => ['blog' => ['links' => ['type' => 'list', 'format' => 'url']]]]]);
     }
+
+    public function testMenusAcceptValidEntries(): void
+    {
+        $config = new Config([
+            'menus' => [
+                'main' => [
+                    ['id' => 'index', 'name' => 'Home', 'weight' => -999],
+                    ['id' => 'about', 'enabled' => false],
+                    ['id' => 'author', 'name' => 'The author', 'url' => 'https://ligny.fr', 'weight' => 777],
+                ],
+                'footer' => [
+                    ['id' => '404', 'weight' => 999],
+                ],
+            ],
+        ]);
+
+        self::assertSame('author', $config->get('menus.main.2.id'));
+    }
+
+    public function testMenusEntryRequiresId(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("menus\u{a0}›\u{a0}main\u{a0}›\u{a0}0\u{a0}›\u{a0}id");
+
+        new Config(['menus' => ['main' => [['name' => 'About', 'url' => '/about/']]]]);
+    }
+
+    public function testMenusEntryRejectsEmptyId(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage('Menu entry "id" must not be empty.');
+
+        new Config(['menus' => ['main' => [['id' => ' ']]]]);
+    }
+
+    public function testMenusEntryRejectsInvalidWeightType(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("menus\u{a0}›\u{a0}main\u{a0}›\u{a0}0\u{a0}›\u{a0}weight");
+
+        new Config(['menus' => ['main' => [['id' => 'about', 'weight' => 'first']]]]);
+    }
+
+    public function testMenusRejectMenuNotDefinedAsList(): void
+    {
+        $this->expectException(ConfigException::class);
+
+        new Config(['menus' => ['main' => 'about']]);
+    }
+
+    public function testLocalizedMenusAreValidated(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("languages\u{a0}›\u{a0}1\u{a0}›\u{a0}config\u{a0}›\u{a0}menus");
+
+        new Config([
+            'languages' => [
+                ['code' => 'en', 'name' => 'English', 'locale' => 'en_US'],
+                ['code' => 'fr', 'name' => 'Français', 'locale' => 'fr_FR', 'config' => [
+                    'menus' => ['main' => [['id' => 'about', 'enabled' => 'no']]],
+                ]],
+            ],
+        ]);
+    }
+
+    public function testTaxonomiesAcceptValidVocabularies(): void
+    {
+        $config = new Config([
+            'taxonomies' => ['tags' => 'tag', 'categories' => 'category', 'tests' => 'disabled'],
+        ]);
+
+        self::assertSame('tag', $config->get('taxonomies.tags'));
+    }
+
+    public function testTaxonomiesRejectListOfVocabularies(): void
+    {
+        $this->expectException(ConfigException::class);
+
+        new Config(['taxonomies' => ['tag', 'category']]);
+    }
+
+    public function testTaxonomiesRejectInvalidSingularType(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("taxonomies\u{a0}›\u{a0}tags");
+
+        new Config(['taxonomies' => ['tags' => ['singular' => 'tag']]]);
+    }
+
+    public function testTaxonomiesRejectEmptySingular(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage('Vocabulary singular name must not be empty.');
+
+        new Config(['taxonomies' => ['tags' => '']]);
+    }
+
+    public function testMetatagsAcceptValidOptions(): void
+    {
+        $config = new Config([
+            'metatags' => [
+                'title' => ['divider' => ' | ', 'only' => false, 'pagination' => ['shownumber' => true, 'label' => 'Page %s']],
+                'robots' => 'noindex',
+                'favicon' => ['image' => 'icon.png', 'sizes' => ['icon' => [32, 192], 'apple-touch-icon' => [180]]],
+                'navigation' => false,
+                'image' => true,
+                'og' => true,
+                'articles' => ['blog', 'news'],
+                'twitter' => false,
+                'mastodon' => false,
+                'dc' => true,
+                'data' => [
+                    'article' => 'NewsArticle',
+                    'publisher' => ['type' => 'Person', 'name' => 'Jane', 'logo' => 'logo.png', 'url' => 'https://jane.tld', 'sameAs' => ['https://x.com/jane']],
+                ],
+                'custom' => ['any' => 'value'],
+            ],
+        ]);
+
+        self::assertSame('NewsArticle', $config->get('metatags.data.article'));
+    }
+
+    public function testMetatagsAcceptBooleanShorthands(): void
+    {
+        $config = new Config([
+            'metatags' => ['favicon' => false, 'data' => true, 'articles' => 'blog'],
+        ]);
+
+        self::assertFalse($config->get('metatags.favicon'));
+    }
+
+    public function testMetatagsRejectInvalidOptionType(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("metatags\u{a0}›\u{a0}og");
+
+        new Config(['metatags' => ['og' => 'yes']]);
+    }
+
+    public function testMetatagsRejectInvalidFaviconSizes(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("metatags\u{a0}›\u{a0}favicon");
+
+        new Config(['metatags' => ['favicon' => ['sizes' => ['icon' => ['32x32']]]]]);
+    }
+
+    public function testMetatagsRejectInvalidStructuredDataPublisher(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("metatags\u{a0}›\u{a0}jsonld");
+
+        new Config(['metatags' => ['jsonld' => ['publisher' => ['sameAs' => 'https://x.com/jane']]]]);
+    }
+
+    public function testAuthorAcceptsNameOrStructure(): void
+    {
+        $config = new Config(['author' => 'Jane']);
+        self::assertSame('Jane', $config->get('author'));
+
+        $config = new Config([
+            'author' => ['name' => 'Jane Doe', 'firstname' => 'Jane', 'lastname' => 'Doe', 'url' => 'https://jane.tld', 'email' => 'jane@jane.tld', 'avatar' => 'jane.png', 'custom' => true],
+        ]);
+        self::assertSame('Jane Doe', $config->get('author.name'));
+    }
+
+    public function testAuthorRejectsInvalidPropertyType(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("author\u{a0}›\u{a0}url");
+
+        new Config(['author' => ['name' => 'Jane', 'url' => ['https://jane.tld']]]);
+    }
+
+    public function testSocialAcceptsNetworks(): void
+    {
+        $config = new Config([
+            'social' => [
+                'twitter' => ['url' => 'https://x.com/jane', 'site' => 'jane', 'creator' => 'jane'],
+                'mastodon' => ['url' => 'https://mastodon.social/@jane', 'creator' => '@jane@mastodon.social'],
+                'facebook' => ['url' => 'https://facebook.com/jane', 'id' => 123456789, 'username' => 'jane'],
+                'github' => ['url' => 'https://github.com/jane'],
+            ],
+        ]);
+
+        self::assertSame(123456789, $config->get('social.facebook.id'));
+    }
+
+    public function testSocialRejectsNetworkNotDefinedAsMap(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("social\u{a0}›\u{a0}twitter");
+
+        new Config(['social' => ['twitter' => 'jane']]);
+    }
+
+    public function testSocialRejectsInvalidUrlType(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("social\u{a0}›\u{a0}github\u{a0}›\u{a0}url");
+
+        new Config(['social' => ['github' => ['url' => true]]]);
+    }
+
+    public function testImageAcceptsPath(): void
+    {
+        $config = new Config(['image' => 'images/social.png']);
+
+        self::assertSame('images/social.png', $config->get('image'));
+    }
+
+    public function testImageRejectsInvalidType(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("The item 'image' expects to be null or string, array given.");
+
+        new Config(['image' => ['src' => 'images/social.png']]);
+    }
 }

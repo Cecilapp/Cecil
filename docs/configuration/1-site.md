@@ -2,7 +2,7 @@
 title: "Site options"
 description: "title, baseurl, menus, taxonomies, theme, date, metatags, debug, etc."
 date: 2021-05-07
-updated: 2026-11-13
+updated: 2026-11-30
 -->
 # Site options
 
@@ -73,6 +73,8 @@ menus:
       weight: <integer> # integer value used to sort entries (lighter first)
 ```
 
+The configuration is validated when it is loaded: an entry without `id`, or a property of an invalid type (e.g. a non integer `weight`), stops the build with the path of the invalid item.
+
 _Example:_
 
 ```yaml
@@ -134,6 +136,8 @@ List of vocabularies, paired by plural and singular value.
 taxonomies:
   <plural>: <singular>
 ```
+
+Each vocabulary must be a non-empty string (`disabled` to disable a vocabulary, e.g. one declared by a theme).
 
 _Example:_
 
@@ -266,6 +270,8 @@ social:                               # used by social networks meta
     username: username                    # page author username
 ```
 
+In the configuration, `author` (a name or a map), `image` (a path or a URL) and `social` (a map of networks, each one being a map) are validated when the configuration is loaded: a property of an invalid type stops the build with the path of the invalid item. Other properties are allowed.
+
 :::tip
 If needed, `title` and `image` can be overridden:
 
@@ -303,6 +309,8 @@ metatags:
   dc: false                # includes Dublin Core meta tags (`false` by default)
   data: false              # includes JSON-LD structured data (`false` by default), see below for options
 ```
+
+These options are validated when the configuration is loaded: an option of an invalid type (e.g. `og: yes`, or a favicon size that is not an integer) stops the build with the path of the invalid item. Other options (e.g. used by a theme) are allowed.
 
 :::info
 Pages whose `robots` directives (`metatags.robots` in front matter, or the `metatags.robots` site option as fallback) contain `noindex` are excluded from the XML sitemap.

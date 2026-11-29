@@ -27,11 +27,11 @@ author:                         # or a plain string
   name: Jane Doe
   url: https://jane.tld
   email: jane@jane.tld
-social:                         # used by metatags; each `url` also adds a rel=me link
+social:                         # used by metatags; each `url` also adds a rel=me link; each network must be a map (validated)
   twitter:  {url: https://x.com/jane, site: jane, creator: jane}
   mastodon: {url: https://mastodon.social/@jane, creator: "@jane@mastodon.social"}
   facebook: {url: https://facebook.com/jane, id: 123456789, username: jane}
-image: images/social.png        # default social image
+image: images/social.png        # default social image (a path or a URL, validated)
 date:
   format: 'j F, Y'              # PHP date format, default format of the `date` filter (`F j, Y` by default)
   timezone: 'Europe/Paris'
@@ -48,7 +48,7 @@ Entries not linked to a page (pages join a menu with their `menu` front matter v
 ```yaml
 menus:
   main:
-    - id: about          # required and unique (an entry without id is skipped)
+    - id: about          # required and unique (an entry without id stops the build)
       name: "About"
       url: /about/       # relative or absolute URL
       weight: 1          # lighter first
@@ -82,6 +82,8 @@ taxonomies:
 ```
 
 There are no default vocabularies: declare them before using them in front matter. A vocabulary declared by a theme can be disabled with `tags: disabled`.
+
+`menus` and `taxonomies` are validated when the configuration is loaded: a menu is a list of entries with a required non-empty `id` (string), `name` and `url` (strings), `weight` (integer) and `enabled` (boolean); a vocabulary is a non-empty string. An invalid item stops the build with its path (e.g. `menus › main › 0 › id`).
 
 ## Environment Variables
 
