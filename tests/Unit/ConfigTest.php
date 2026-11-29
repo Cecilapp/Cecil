@@ -1470,4 +1470,62 @@ class ConfigTest extends TestCase
 
         new Config(['taxonomies' => ['tags' => '']]);
     }
+
+    public function testMetatagsAcceptValidOptions(): void
+    {
+        $config = new Config([
+            'metatags' => [
+                'title' => ['divider' => ' | ', 'only' => false, 'pagination' => ['shownumber' => true, 'label' => 'Page %s']],
+                'robots' => 'noindex',
+                'favicon' => ['image' => 'icon.png', 'sizes' => ['icon' => [32, 192], 'apple-touch-icon' => [180]]],
+                'navigation' => false,
+                'image' => true,
+                'og' => true,
+                'articles' => ['blog', 'news'],
+                'twitter' => false,
+                'mastodon' => false,
+                'dc' => true,
+                'data' => [
+                    'article' => 'NewsArticle',
+                    'publisher' => ['type' => 'Person', 'name' => 'Jane', 'logo' => 'logo.png', 'url' => 'https://jane.tld', 'sameAs' => ['https://x.com/jane']],
+                ],
+                'custom' => ['any' => 'value'],
+            ],
+        ]);
+
+        self::assertSame('NewsArticle', $config->get('metatags.data.article'));
+    }
+
+    public function testMetatagsAcceptBooleanShorthands(): void
+    {
+        $config = new Config([
+            'metatags' => ['favicon' => false, 'data' => true, 'articles' => 'blog'],
+        ]);
+
+        self::assertFalse($config->get('metatags.favicon'));
+    }
+
+    public function testMetatagsRejectInvalidOptionType(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("metatags\u{a0}›\u{a0}og");
+
+        new Config(['metatags' => ['og' => 'yes']]);
+    }
+
+    public function testMetatagsRejectInvalidFaviconSizes(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("metatags\u{a0}›\u{a0}favicon");
+
+        new Config(['metatags' => ['favicon' => ['sizes' => ['icon' => ['32x32']]]]]);
+    }
+
+    public function testMetatagsRejectInvalidStructuredDataPublisher(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("metatags\u{a0}›\u{a0}jsonld");
+
+        new Config(['metatags' => ['jsonld' => ['publisher' => ['sameAs' => 'https://x.com/jane']]]]);
+    }
 }
