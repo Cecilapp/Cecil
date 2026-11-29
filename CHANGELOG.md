@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [9.31.1](https://github.com/Cecilapp/Cecil/compare/9.31.0...9.31.1)
+
+> 28 November 2026
+
+- chore(deps): bump twig/intl-extra from 3.30.0 to 3.31.0 [`#2610`](https://github.com/Cecilapp/Cecil/pull/2610)
+- chore(deps): bump vlucas/phpdotenv from 5.8.0 to 5.8.1 [`#2609`](https://github.com/Cecilapp/Cecil/pull/2609)
+- chore(deps-dev): bump friendsofphp/php-cs-fixer from 3.95.31 to 3.95.32 [`#2608`](https://github.com/Cecilapp/Cecil/pull/2608)
+- chore(deps-dev): bump phpstan/phpstan from 2.3.6 to 2.3.7 [`#2607`](https://github.com/Cecilapp/Cecil/pull/2607)
+- chore(deps-dev): bump ergebnis/composer-normalize from 2.57.0 to 2.58.0 [`#2606`](https://github.com/Cecilapp/Cecil/pull/2606)
+- chore(deps-dev): bump friendsofphp/php-cs-fixer from 3.95.30 to 3.95.31 [`#2605`](https://github.com/Cecilapp/Cecil/pull/2605)
+- chore(deps-dev): bump phpstan/phpstan from 2.3.5 to 2.3.6 [`#2604`](https://github.com/Cecilapp/Cecil/pull/2604)
+- chore(deps-dev): bump vincentlanglet/twig-cs-fixer from 4.1.1 to 4.1.2 [`#2603`](https://github.com/Cecilapp/Cecil/pull/2603)
+- chore(deps-dev): bump ergebnis/composer-normalize from 2.56.0 to 2.57.0 [`#2602`](https://github.com/Cecilapp/Cecil/pull/2602)
+- Merge commit from fork [`006d3cb`](https://github.com/Cecilapp/Cecil/commit/006d3cb17c7011218a352f7ccb9c6580186c87b6)
+- chore(vscode): update window title to show repo and branch [`e70c7db`](https://github.com/Cecilapp/Cecil/commit/e70c7db79d5a93aa40a7c3662de707f4acf21b81)
+
 #### [9.31.0](https://github.com/Cecilapp/Cecil/compare/9.30.1...9.31.0)
 
 > 15 November 2026
