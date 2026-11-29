@@ -761,6 +761,8 @@ class AssetTest extends TestCase
         self::assertSame(480, $squareResized['width']);
         self::assertSame(480, $squareResized['height']);
         self::assertNotSame($originalResized['path'], $squareResized['path']);
+        self::assertSame('/thumbnails/480x/image.jpg', $originalResized['path']);
+        self::assertSame('/thumbnails/480x/532x532/image.jpg', $squareResized['path']);
         $cache = new Cache($builder, 'assets');
         self::assertNotSame(
             $cache->createKey($originalResized, tags: ['width' => 480]),

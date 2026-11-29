@@ -968,13 +968,14 @@ class Asset implements \ArrayAccess
     /**
      * Remove redondant '/thumbnails/<width(xheight)>/' in the path.
      *
-     * A previous crop ('/thumbnails/<width>x<height>/') is kept, as the resulting image differs from a resize of the original.
+     * A previous crop is kept as a sub-directory ('/thumbnails/<width>/<width>x<height>/'),
+     * as the resulting image differs from a resize of the original.
      */
     private function deduplicateThumbPath(string $path): string
     {
-        $pattern = '/(' . self::IMAGE_THUMB . '\/\d*x\d*\/)' . self::IMAGE_THUMB . '\/(?:\d+x|x\d+)\/(.*)/i';
+        $pattern = '/(' . self::IMAGE_THUMB . '\/\d*x\d*\/)' . self::IMAGE_THUMB . '\/(?:(?:\d+x|x\d+)\/|(\d+x\d+\/))(.*)/i';
 
-        if (null === $result = preg_replace($pattern, '$1$2', $path)) {
+        if (null === $result = preg_replace($pattern, '$1$2$3', $path)) {
             return $path;
         }
 
