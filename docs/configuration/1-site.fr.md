@@ -2,7 +2,7 @@
 title: "Options du site"
 description: "title, baseurl, menus, taxonomies, theme, date, metatags, debug, etc."
 date: 2026-03-27
-updated: 2026-11-13
+updated: 2026-11-29
 -->
 # Options du site
 
@@ -73,6 +73,8 @@ menus:
       weight: <integer> # integer value used to sort entries (lighter first)
 ```
 
+La configuration est validée à son chargement : une entrée sans `id`, ou une propriété d’un type invalide (par exemple un `weight` non entier), arrête la génération en indiquant le chemin de l’élément invalide.
+
 _Exemple :_
 
 ```yaml
@@ -134,6 +136,8 @@ Liste des vocabulaires, associant une valeur au pluriel à une valeur au singuli
 taxonomies:
   <plural>: <singular>
 ```
+
+Chaque vocabulaire doit être une chaîne non vide (`disabled` pour désactiver un vocabulaire, par exemple déclaré par un thème).
 
 _Exemple :_
 

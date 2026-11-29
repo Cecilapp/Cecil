@@ -83,6 +83,8 @@ taxonomies:
 
 There are no default vocabularies: declare them before using them in front matter. A vocabulary declared by a theme can be disabled with `tags: disabled`.
 
+`menus` and `taxonomies` are validated when the configuration is loaded: a menu is a list of entries with a required non-empty `id` (string), `name` and `url` (strings), `weight` (integer) and `enabled` (boolean); a vocabulary is a non-empty string. An invalid item stops the build with its path (e.g. `menus › main › 0 › id`).
+
 ## Environment Variables
 
 Any option can be set with a `CECIL_` environment variable, typically in CI or for a deployment target:
