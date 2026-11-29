@@ -20,6 +20,7 @@ use Cecil\Collection\Page\Collection as PagesCollection;
 use Cecil\Config;
 use Cecil\Exception\RuntimeException;
 use Cecil\Logger\PrintLogger;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 
@@ -721,6 +722,61 @@ class AssetTest extends TestCase
         // a single file is left unchanged
         $single = new Asset($builder, 'js/a.js', ['minify' => false, 'fingerprint' => false]);
         self::assertSame("var a = 1;\n//# sourceMappingURL=a.js.map", $single['content']);
+    }
+
+    /**
+     * @see https://github.com/Cecilapp/Cecil/issues/2611
+     */
+    #[DataProvider('resizeCroppedImageOrderProvider')]
+    public function testResizeCroppedImageDoesNotCollideWithResizedOriginal(bool $originalFirst): void
+    {
+        $assetsDir = $this->sourceDir . DIRECTORY_SEPARATOR . 'assets';
+        $this->filesystem->mkdir($assetsDir);
+        $image = imagecreatetruecolor(800, 532);
+        imagejpeg($image, $assetsDir . DIRECTORY_SEPARATOR . 'image.jpg');
+
+        $builder = new Builder([
+            'baseurl' => 'https://example.com/',
+        ], new PrintLogger(Builder::VERBOSITY_VERBOSE));
+        $builder->setSourceDir($this->sourceDir);
+        $builder->setDestinationDir($this->destinationDir);
+        $builder->setPages(new PagesCollection('pages'));
+        self::setBuildId('test');
+
+        $original = new Asset($builder, 'image.jpg', ['fingerprint' => false]);
+        $square = $original->resize(532, 532);
+        self::assertSame(532, $square['width']);
+        self::assertSame(532, $square['height']);
+
+        if ($originalFirst) {
+            $originalResized = $original->resize(480);
+            $squareResized = $square->resize(480);
+        } else {
+            $squareResized = $square->resize(480);
+            $originalResized = $original->resize(480);
+        }
+
+        self::assertSame(480, $originalResized['width']);
+        self::assertSame(319, $originalResized['height']);
+        self::assertSame(480, $squareResized['width']);
+        self::assertSame(480, $squareResized['height']);
+        self::assertNotSame($originalResized['path'], $squareResized['path']);
+        $cache = new Cache($builder, 'assets');
+        self::assertNotSame(
+            $cache->createKey($originalResized, tags: ['width' => 480]),
+            $cache->createKey($squareResized, tags: ['width' => 480])
+        );
+    }
+
+    /**
+     * @return array<string, array{bool}>
+     */
+    public static function resizeCroppedImageOrderProvider(): array
+    {
+        return [
+            'original resized first' => [true],
+            'cropped resized first'  => [false],
+        ];
     }
 
     public function testBundleOfJavaScriptAndCssFilesIsRejected(): void
