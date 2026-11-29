@@ -48,7 +48,7 @@ Entries not linked to a page (pages join a menu with their `menu` front matter v
 ```yaml
 menus:
   main:
-    - id: about          # required and unique (an entry without id is skipped)
+    - id: about          # required and unique (an entry without id stops the build)
       name: "About"
       url: /about/       # relative or absolute URL
       weight: 1          # lighter first

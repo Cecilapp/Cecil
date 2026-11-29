@@ -308,6 +308,8 @@ metatags:
   data: false              # includes JSON-LD structured data (`false` by default), see below for options
 ```
 
+Ces options sont validées au chargement de la configuration : une option d’un type invalide (par exemple `og: yes`, ou une taille de favicon qui n’est pas un entier) arrête la génération en indiquant le chemin de l’élément invalide. Les autres options (par exemple utilisées par un thème) sont acceptées.
+
 :::info
 Les pages dont les directives `robots` (`metatags.robots` dans le front matter, ou l’option de site `metatags.robots` par défaut) contiennent `noindex` sont exclues du sitemap XML.
 :::

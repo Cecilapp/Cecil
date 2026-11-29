@@ -140,6 +140,8 @@ Important:
     data: false          # JSON-LD structured data (`true` or a map of options)
   ```
 
+  The site `metatags` options are validated when the configuration is loaded (types of the options above, `favicon.sizes` as lists of integers, `data.publisher.sameAs` as a list): an invalid one stops the build. Extra keys (e.g. theme options) are allowed.
+
 - JSON-LD structured data (`metatags.data`) is a `@graph` of linked entities (`WebSite`, publisher, `WebPage`/`CollectionPage`, `BreadcrumbList`, `BlogPosting`, `VideoObject`, main menu `ItemList`). For a personal site, set the publisher as a `Person`; per page, set a specific type (`AboutPage`, `ContactPage`, etc.):
 
   ```yaml
