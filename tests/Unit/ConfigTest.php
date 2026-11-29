@@ -1528,4 +1528,53 @@ class ConfigTest extends TestCase
 
         new Config(['metatags' => ['jsonld' => ['publisher' => ['sameAs' => 'https://x.com/jane']]]]);
     }
+
+    public function testAuthorAcceptsNameOrStructure(): void
+    {
+        $config = new Config(['author' => 'Jane']);
+        self::assertSame('Jane', $config->get('author'));
+
+        $config = new Config([
+            'author' => ['name' => 'Jane Doe', 'firstname' => 'Jane', 'lastname' => 'Doe', 'url' => 'https://jane.tld', 'email' => 'jane@jane.tld', 'avatar' => 'jane.png', 'custom' => true],
+        ]);
+        self::assertSame('Jane Doe', $config->get('author.name'));
+    }
+
+    public function testAuthorRejectsInvalidPropertyType(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("author\u{a0}›\u{a0}url");
+
+        new Config(['author' => ['name' => 'Jane', 'url' => ['https://jane.tld']]]);
+    }
+
+    public function testSocialAcceptsNetworks(): void
+    {
+        $config = new Config([
+            'social' => [
+                'twitter' => ['url' => 'https://x.com/jane', 'site' => 'jane', 'creator' => 'jane'],
+                'mastodon' => ['url' => 'https://mastodon.social/@jane', 'creator' => '@jane@mastodon.social'],
+                'facebook' => ['url' => 'https://facebook.com/jane', 'id' => 123456789, 'username' => 'jane'],
+                'github' => ['url' => 'https://github.com/jane'],
+            ],
+        ]);
+
+        self::assertSame(123456789, $config->get('social.facebook.id'));
+    }
+
+    public function testSocialRejectsNetworkNotDefinedAsMap(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("social\u{a0}›\u{a0}twitter");
+
+        new Config(['social' => ['twitter' => 'jane']]);
+    }
+
+    public function testSocialRejectsInvalidUrlType(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("social\u{a0}›\u{a0}github\u{a0}›\u{a0}url");
+
+        new Config(['social' => ['github' => ['url' => true]]]);
+    }
 }

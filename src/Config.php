@@ -1065,6 +1065,32 @@ class Config
             'baseurl'      => Expect::string(),
             'canonicalurl' => Expect::bool(),
             'description'  => Expect::string(),
+            // site author: `author: <name>` shorthand or a structure (used by metatags, feeds and structured data)
+            'author' => Expect::anyOf(
+                Expect::string(),
+                self::open([
+                    'name'      => Expect::string(),
+                    'firstname' => Expect::string(),
+                    'lastname'  => Expect::string(),
+                    'url'       => Expect::string(),
+                    'email'     => Expect::string(),
+                    'image'     => Expect::string(),
+                    'avatar'    => Expect::string(),
+                    'title'     => Expect::string(),
+                    'type'      => Expect::string(),
+                ])
+            )->nullable(),
+            // social networks, indexed by name (e.g. `twitter`, `mastodon`, `facebook`): each `url` adds a `rel=me` link
+            'social' => Expect::arrayOf(
+                self::open([
+                    'url'      => Expect::string(),
+                    'username' => Expect::string(),
+                    'site'     => Expect::string(),
+                    'creator'  => Expect::string(),
+                    'id'       => Expect::anyOf(Expect::string(), Expect::int()),
+                ]),
+                Expect::string()
+            )->nullable(),
             // menus, indexed by name: each entry must define an `id` (other properties override the entry, `enabled: false` removes it)
             'menus' => Expect::arrayOf(
                 Expect::arrayOf(
