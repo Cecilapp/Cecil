@@ -1577,4 +1577,19 @@ class ConfigTest extends TestCase
 
         new Config(['social' => ['github' => ['url' => true]]]);
     }
+
+    public function testImageAcceptsPath(): void
+    {
+        $config = new Config(['image' => 'images/social.png']);
+
+        self::assertSame('images/social.png', $config->get('image'));
+    }
+
+    public function testImageRejectsInvalidType(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("The item 'image' expects to be null or string, array given.");
+
+        new Config(['image' => ['src' => 'images/social.png']]);
+    }
 }

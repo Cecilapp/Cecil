@@ -1080,6 +1080,8 @@ class Config
                     'type'      => Expect::string(),
                 ])
             )->nullable(),
+            // default image of the site (path of an asset or URL), used by Open Graph, social networks cards and structured data
+            'image' => Expect::string()->nullable(),
             // social networks, indexed by name (e.g. `twitter`, `mastodon`, `facebook`): each `url` adds a `rel=me` link
             'social' => Expect::arrayOf(
                 self::open([
