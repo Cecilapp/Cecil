@@ -1065,6 +1065,24 @@ class Config
             'baseurl'      => Expect::string(),
             'canonicalurl' => Expect::bool(),
             'description'  => Expect::string(),
+            // menus, indexed by name: each entry must define an `id` (other properties override the entry, `enabled: false` removes it)
+            'menus' => Expect::arrayOf(
+                Expect::arrayOf(
+                    self::open([
+                        'id'      => Expect::string()->required()->assert(fn ($value) => trim((string) $value) !== '', 'Menu entry "id" must not be empty.'),
+                        'name'    => Expect::string(),
+                        'url'     => Expect::string(),
+                        'weight'  => Expect::int(),
+                        'enabled' => Expect::bool(),
+                    ])
+                ),
+                Expect::string()
+            )->nullable(),
+            // vocabularies, paired by plural and singular name (`disabled` to disable a vocabulary)
+            'taxonomies' => Expect::arrayOf(
+                Expect::string()->assert(fn ($value) => trim((string) $value) !== '', 'Vocabulary singular name must not be empty.'),
+                Expect::string()
+            )->nullable(),
             // `theme: <name>` shorthand or a list of theme names
             'theme' => Expect::anyOf(
                 Expect::string(),

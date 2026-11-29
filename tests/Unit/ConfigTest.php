@@ -1374,4 +1374,100 @@ class ConfigTest extends TestCase
 
         new Config(['pages' => ['schema' => ['blog' => ['links' => ['type' => 'list', 'format' => 'url']]]]]);
     }
+
+    public function testMenusAcceptValidEntries(): void
+    {
+        $config = new Config([
+            'menus' => [
+                'main' => [
+                    ['id' => 'index', 'name' => 'Home', 'weight' => -999],
+                    ['id' => 'about', 'enabled' => false],
+                    ['id' => 'author', 'name' => 'The author', 'url' => 'https://ligny.fr', 'weight' => 777],
+                ],
+                'footer' => [
+                    ['id' => '404', 'weight' => 999],
+                ],
+            ],
+        ]);
+
+        self::assertSame('author', $config->get('menus.main.2.id'));
+    }
+
+    public function testMenusEntryRequiresId(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("menus\u{a0}›\u{a0}main\u{a0}›\u{a0}0\u{a0}›\u{a0}id");
+
+        new Config(['menus' => ['main' => [['name' => 'About', 'url' => '/about/']]]]);
+    }
+
+    public function testMenusEntryRejectsEmptyId(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage('Menu entry "id" must not be empty.');
+
+        new Config(['menus' => ['main' => [['id' => ' ']]]]);
+    }
+
+    public function testMenusEntryRejectsInvalidWeightType(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("menus\u{a0}›\u{a0}main\u{a0}›\u{a0}0\u{a0}›\u{a0}weight");
+
+        new Config(['menus' => ['main' => [['id' => 'about', 'weight' => 'first']]]]);
+    }
+
+    public function testMenusRejectMenuNotDefinedAsList(): void
+    {
+        $this->expectException(ConfigException::class);
+
+        new Config(['menus' => ['main' => 'about']]);
+    }
+
+    public function testLocalizedMenusAreValidated(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("languages\u{a0}›\u{a0}1\u{a0}›\u{a0}config\u{a0}›\u{a0}menus");
+
+        new Config([
+            'languages' => [
+                ['code' => 'en', 'name' => 'English', 'locale' => 'en_US'],
+                ['code' => 'fr', 'name' => 'Français', 'locale' => 'fr_FR', 'config' => [
+                    'menus' => ['main' => [['id' => 'about', 'enabled' => 'no']]],
+                ]],
+            ],
+        ]);
+    }
+
+    public function testTaxonomiesAcceptValidVocabularies(): void
+    {
+        $config = new Config([
+            'taxonomies' => ['tags' => 'tag', 'categories' => 'category', 'tests' => 'disabled'],
+        ]);
+
+        self::assertSame('tag', $config->get('taxonomies.tags'));
+    }
+
+    public function testTaxonomiesRejectListOfVocabularies(): void
+    {
+        $this->expectException(ConfigException::class);
+
+        new Config(['taxonomies' => ['tag', 'category']]);
+    }
+
+    public function testTaxonomiesRejectInvalidSingularType(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("taxonomies\u{a0}›\u{a0}tags");
+
+        new Config(['taxonomies' => ['tags' => ['singular' => 'tag']]]);
+    }
+
+    public function testTaxonomiesRejectEmptySingular(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage('Vocabulary singular name must not be empty.');
+
+        new Config(['taxonomies' => ['tags' => '']]);
+    }
 }
