@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [9.31.2](https://github.com/Cecilapp/Cecil/compare/9.31.1...9.31.2)
+
+> 29 November 2026
+
+- fix(assets): avoid cache collision when resizing a cropped image [`#2614`](https://github.com/Cecilapp/Cecil/pull/2614)
+- fix(cache): keep long cache keys unique instead of truncating them [`#2613`](https://github.com/Cecilapp/Cecil/pull/2613)
+- fix(assets): avoid cache collision when resizing a cropped image (#2614) [`#2611`](https://github.com/Cecilapp/Cecil/issues/2611)
+- fix(cache): keep long cache keys unique instead of truncating them (#2613) [`#2612`](https://github.com/Cecilapp/Cecil/issues/2612)
+
 #### [9.31.1](https://github.com/Cecilapp/Cecil/compare/9.31.0...9.31.1)
 
 > 28 November 2026
