@@ -537,6 +537,8 @@ class Asset implements \ArrayAccess
             $assetResized->data['width'] = $assetResized->getWidth();
             $assetResized->data['height'] = $assetResized->getHeight();
             $assetResized->data['size'] = \strlen($assetResized->data['content']);
+            // the hash identifies the resized content: avoids cache key collisions when transforming it again
+            $assetResized->data['hash'] = hash('xxh128', $assetResized->data['content']);
 
             $this->cache->set($cacheKey, $assetResized->data, $this->config->get('cache.assets.ttl'));
             $this->builder->getLogger()->debug(\sprintf('Asset resized: "%s" (%sx%s)', $assetResized->data['path'], $width, $height));
@@ -965,13 +967,15 @@ class Asset implements \ArrayAccess
 
     /**
      * Remove redondant '/thumbnails/<width(xheight)>/' in the path.
+     *
+     * A previous crop is kept as a sub-directory ('/thumbnails/<width>/<width>x<height>/'),
+     * as the resulting image differs from a resize of the original.
      */
     private function deduplicateThumbPath(string $path): string
     {
-        // https://regex101.com/r/0r7FMY/1
-        $pattern = '/(' . self::IMAGE_THUMB . '\/(\d+){0,1}x(\d+){0,1}\/)(' . self::IMAGE_THUMB . '\/(\d+){0,1}x(\d+){0,1}\/)(.*)/i';
+        $pattern = '/(' . self::IMAGE_THUMB . '\/\d*x\d*\/)' . self::IMAGE_THUMB . '\/(?:(?:\d+x|x\d+)\/|(\d+x\d+\/))(.*)/i';
 
-        if (null === $result = preg_replace($pattern, '$1$7', $path)) {
+        if (null === $result = preg_replace($pattern, '$1$2$3', $path)) {
             return $path;
         }
 
