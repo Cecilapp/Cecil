@@ -270,7 +270,7 @@ social:                               # used by social networks meta
     username: username                    # page author username
 ```
 
-In the configuration, `author` (a name or a map) and `social` (a map of networks, each one being a map) are validated when the configuration is loaded: a property of an invalid type stops the build with the path of the invalid item. Other properties are allowed.
+In the configuration, `author` (a name or a map), `image` (a path or a URL) and `social` (a map of networks, each one being a map) are validated when the configuration is loaded: a property of an invalid type stops the build with the path of the invalid item. Other properties are allowed.
 
 :::tip
 If needed, `title` and `image` can be overridden:

@@ -270,7 +270,7 @@ social:                               # used by social networks meta
     username: username                    # page author username
 ```
 
-Dans la configuration, `author` (un nom ou une structure) et `social` (une liste de réseaux indexés par nom, chacun étant une structure) sont validés au chargement de la configuration : une propriété d’un type invalide arrête la génération en indiquant le chemin de l’élément invalide. Les autres propriétés sont acceptées.
+Dans la configuration, `author` (un nom ou une structure), `image` (un chemin ou une URL) et `social` (une liste de réseaux indexés par nom, chacun étant une structure) sont validés au chargement de la configuration : une propriété d’un type invalide arrête la génération en indiquant le chemin de l’élément invalide. Les autres propriétés sont acceptées.
 
 :::tip
 Si besoin, `title` et `image` peuvent être surchargés :
