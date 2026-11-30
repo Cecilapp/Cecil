@@ -34,6 +34,7 @@ use Nette\Schema\ValidationException;
  *
  * Schemas are open: variables that are not declared are allowed.
  * The structure of maps (`fields`) and of list items (`items`) can be validated recursively.
+ * A field can be allowed only when sibling fields have given values (`when`).
  * The `label`, `description` and `format` rules describe a field to the tools that edit the front matter:
  * only the `url` and `email` formats are validated.
  */
@@ -148,6 +149,8 @@ class Schema
                 'items'    => $nested,
                 'fields'   => Expect::arrayOf($nested, Expect::string()),
                 'default'  => Expect::mixed(),
+                // condition on sibling fields: `{<field>: <value>}` or `{<field>: [<value>, <value>]}`
+                'when' => Expect::arrayOf(Expect::anyOf(Expect::scalar(), Expect::listOf('scalar')), Expect::string()),
                 // description of the field, for the tools that edit the front matter
                 'label'       => Expect::string(),
                 'description' => Expect::string(),
@@ -222,7 +225,7 @@ class Schema
         $key = ($section ?? self::ALL) . ($page !== null && isset($this->definitions[$page]) ? "\n$page" : '');
         if (!\array_key_exists($key, $this->schemas)) {
             $fields = $this->getUserFields($section, $page);
-            $this->schemas[$key] = empty($fields) ? null : self::open(array_map([self::class, 'field'], $fields));
+            $this->schemas[$key] = empty($fields) ? null : self::conditions(self::open(array_map([self::class, 'field'], $fields)), $fields);
         }
 
         return $this->schemas[$key];
@@ -270,7 +273,7 @@ class Schema
                 continue;
             }
             if (!\array_key_exists($name, $variables)) {
-                if (\array_key_exists('default', $field)) {
+                if (\array_key_exists('default', $field) && self::matches($field, $variables)) {
                     $variables[$name] = $field['default'];
                 }
                 continue;
@@ -308,7 +311,8 @@ class Schema
      *
      * A field is defined by its type (`author: string`), or by a map of rules:
      * `type`, `required`, `enum`, `pattern`, `min`, `max`, `fields` (fields of a map),
-     * `items` (type or field definition of the items of a list), `default`, and `format` (of a string).
+     * `items` (type or field definition of the items of a list), `default`, `format` (of a string),
+     * and `when` (condition on sibling fields, checked by the parent map: see `conditions()`).
      * The `label` and `description` rules are not validated.
      *
      * A list item (`$item`) can't be empty (`null`), and the `required` rule doesn't apply to it.
@@ -321,7 +325,8 @@ class Schema
             $field = ['type' => $field];
         }
         $type = (string) ($field['type'] ?? 'mixed');
-        $required = !$item && (bool) ($field['required'] ?? false);
+        // a conditional field is required only when its condition is met: checked by the parent map
+        $required = !$item && empty($field['when']) && (bool) ($field['required'] ?? false);
 
         // map with fields: an open structure (`min`, `max`, `enum` and `pattern` rules don't apply)
         if (!empty($fields = self::fields($field))) {
@@ -365,12 +370,81 @@ class Schema
      */
     protected static function map(array $fields, bool $item, bool $required): NetteSchema
     {
-        $schema = self::open(array_map(fn ($nested) => self::field($nested), $fields));
+        $schema = self::conditions(self::open(array_map(fn ($nested) => self::field($nested), $fields)), $fields);
         if ($item || $required) {
             return self::strict($schema, $required);
         }
 
         return Expect::anyOf($schema, null);
+    }
+
+    /**
+     * Checks the `when` rule of the fields of a map (or of the front matter), once the map is validated:
+     * a field set while its condition is not met is rejected, and a `required` field is missing only when its condition is met.
+     *
+     * @param array<string, mixed> $fields
+     */
+    protected static function conditions(Structure $schema, array $fields): Structure
+    {
+        $conditional = array_filter($fields, fn ($field): bool => \is_array($field) && !empty($field['when']) && \is_array($field['when']));
+        if (empty($conditional)) {
+            return $schema;
+        }
+
+        // a missing field must not be completed with its default value (e.g. an empty list), to be told apart from a set field
+        // (default values of the user schema are applied by `defaults()`, not by the validation)
+        return $schema->skipDefaults()->transform(function (mixed $value, Context $context) use ($conditional): mixed {
+            $map = (array) $value;
+            foreach ($conditional as $name => $field) {
+                $isSet = ($map[$name] ?? null) !== null;
+                $matches = self::matches($field, $map);
+                $context->path[] = $name;
+                if ($isSet && !$matches) {
+                    $context->addError('The item %path% is allowed only when %condition%.', Message::UnexpectedItem, ['condition' => self::describeCondition($field['when'])]);
+                }
+                if (!$isSet && $matches && !empty($field['required'])) {
+                    $context->addError('The mandatory item %path% is missing (required when %condition%).', Message::MissingItem, ['condition' => self::describeCondition($field['when'])]);
+                }
+                array_pop($context->path);
+            }
+
+            return $value;
+        });
+    }
+
+    /**
+     * Returns true if the `when` condition of a field (if any) is met by the values of its sibling fields:
+     * each field of the condition must have the given value, or one of the given values.
+     *
+     * @param array<string, mixed>     $field
+     * @param array<int|string, mixed> $siblings
+     */
+    protected static function matches(array $field, array $siblings): bool
+    {
+        foreach ((array) ($field['when'] ?? []) as $name => $expected) {
+            $value = Util\Str::strToBool($siblings[$name] ?? null);
+            if (!\in_array($value, (array) $expected, true)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Returns a readable condition, e.g. "'type' is 'links'" or "'type' is one of 'links', 'gallery'".
+     *
+     * @param array<string, mixed> $when
+     */
+    protected static function describeCondition(array $when): string
+    {
+        $conditions = [];
+        foreach ($when as $name => $expected) {
+            $values = array_map(fn ($v) => var_export($v, true), (array) $expected);
+            $conditions[] = \sprintf(\count($values) > 1 ? "'%s' is one of %s" : "'%s' is %s", $name, implode(', ', $values));
+        }
+
+        return implode(' and ', $conditions);
     }
 
     /**

@@ -1375,6 +1375,21 @@ class ConfigTest extends TestCase
         new Config(['pages' => ['schema' => ['blog' => ['links' => ['type' => 'list', 'format' => 'url']]]]]);
     }
 
+    public function testPagesSchemaAcceptsWhenRule(): void
+    {
+        $config = new Config(['pages' => ['schema' => ['index' => ['items' => ['type' => 'list', 'when' => ['type' => ['links', 'gallery'], 'enabled' => true]]]]]]);
+
+        self::assertSame(['type' => ['links', 'gallery'], 'enabled' => true], $config->get('pages.schema.index.items.when'));
+    }
+
+    public function testPagesSchemaRejectsInvalidWhenRule(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("'pages\u{a0}›\u{a0}schema\u{a0}›\u{a0}index\u{a0}›\u{a0}items\u{a0}›\u{a0}when'");
+
+        new Config(['pages' => ['schema' => ['index' => ['items' => ['type' => 'list', 'when' => 'links']]]]]);
+    }
+
     public function testMenusAcceptValidEntries(): void
     {
         $config = new Config([

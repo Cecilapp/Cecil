@@ -140,11 +140,21 @@ pages:
           fields:
             file: {type: string, required: true, pattern: '^[\w-]+\.(png|jpe?g|webp)$'}
             alt: {type: string, required: true, min: 20}
+    index:
+      blocks:
+        type: list
+        items:
+          type: map
+          fields:
+            type: {type: string, required: true}
+            items: {type: list, required: true, when: {type: links}}   # allowed (and required) only when `type` is `links`; `when: {type: [links, gallery]}` for one of several values
     cv:                            # a page: its ID without language (`cv.md`, `cv.en.md`), `index` for the home page, `blog/index` for the index of a section
       intro: {type: string, format: markdown, label: Introduction}   # format of a string: text, markdown, url, email or path
 ```
 
 - With `items: <type>`, `enum`/`pattern` of the list apply to items; with `items: {…}`, only the rules of the definition apply to each item (never `null`). A `map` with `fields` is open and refuses `min`, `max`, `enum` and `pattern`. Nested `default` values are applied in defined maps only. Errors give the path from `0`: `images › 1 › alt`.
+
+- `when: {<field>: <value or list of values>}` allows a field only when sibling fields (same page or same map) match, all of them: a field set otherwise is rejected (`… is allowed only when 'type' is 'links'.`), `required` applies only when the condition is met, and so does `default`.
 
 - Predefined front matter variables (`date`, `menu`, `schedule`, `output`, etc.) are always checked by a built-in schema; user schemas are open (undeclared variables are allowed) section fields override `*` fields, and page fields override both. The schema of a section applies to its pages, not to its index (`<section>/index`).
 

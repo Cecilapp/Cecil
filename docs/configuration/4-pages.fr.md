@@ -2,7 +2,7 @@
 title: "Pages"
 description: "Dossier des pages, tri, pagination, chemins, corps, pages par défaut, générateurs, etc."
 date: 2026-03-27
-updated: 2026-11-15
+updated: 2026-11-30
 -->
 # Pages
 
@@ -175,6 +175,7 @@ Chaque variable est définie par son type, ou par un ensemble de règles :
 | `items`       | Type ou définition des éléments d’une `list` (voir [listes et maps](#listes-et-maps)).                                                      |
 | `fields`      | Définitions des variables d’une `map` (voir [listes et maps](#listes-et-maps)).                                                             |
 | `default`     | Valeur appliquée lorsque la variable n’est pas définie.                                                                                     |
+| `when`        | La variable n’est autorisée que si d’autres variables du même niveau ont des valeurs données (voir [variables conditionnelles](#variables-conditionnelles)). |
 | `format`      | Ce que contient une `string` : `text`, `markdown`, `url`, `email` ou `path` (voir [description des variables](#description-des-variables)). |
 | `label`       | Nom de la variable, pour les outils qui éditent le front matter.                                                                            |
 | `description` | Texte d’aide de la variable, pour les outils qui éditent le front matter.                                                                   |
@@ -241,6 +242,32 @@ pages:
 ```
 
 Une erreur donne le chemin de la variable invalide, à partir de `0` pour le premier élément d’une liste : `The mandatory variable 'images › 1 › alt' is missing.` (texte alternatif de la deuxième image).
+
+### Variables conditionnelles
+
+La règle `when` n’autorise une variable que si d’autres variables du même niveau (la même page, ou la même map) ont des valeurs données : `when: {<variable>: <valeur>}`, ou `when: {<variable>: [<valeur>, <valeur>]}` pour une valeur parmi plusieurs. Avec plusieurs variables, toutes doivent correspondre.
+
+- Une variable définie alors que sa condition n’est pas remplie est refusée.
+- Avec `required`, la variable n’est obligatoire que si sa condition est remplie.
+- Une valeur `default` n’est appliquée que si la condition est remplie.
+
+Exemple : les blocs d’une page d’accueil, où seul un bloc `links` a des liens, et un bloc `links` ou `gallery` des options.
+
+```yaml
+pages:
+  schema:
+    index:
+      blocks:
+        type: list
+        items:
+          type: map
+          fields:
+            type: {type: string, required: true}
+            items: {type: list, required: true, when: {type: links}}
+            options: {type: map, when: {type: [links, gallery]}}
+```
+
+Un bloc `social` avec des `items` donne l’erreur `The variable 'blocks › 0 › items' is allowed only when 'type' is 'links'.`, et un bloc `links` sans `items` donne `The mandatory variable 'blocks › 0 › items' is missing (required when 'type' is 'links').`.
 
 ### Schéma d’une page
 

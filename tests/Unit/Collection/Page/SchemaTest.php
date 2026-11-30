@@ -430,4 +430,61 @@ class SchemaTest extends TestCase
         // a list: count of items
         $this->assertInvalid($schema, ['names' => ['a', 'b', 'c']], null, "The length of variable 'names' expects to be in range 1..2, 3 items given.");
     }
+
+    /**
+     * Schema of the home page blocks: only a links block can have items and options.
+     */
+    private function blocksSchema(): Schema
+    {
+        return new Schema(['index' => [
+            'blocks' => [
+                'type'  => 'list',
+                'items' => [
+                    'type'   => 'map',
+                    'fields' => [
+                        'type'    => ['type' => 'string', 'required' => true],
+                        'items'   => ['type' => 'list', 'when' => ['type' => 'links'], 'required' => true],
+                        'options' => ['type' => 'map', 'when' => ['type' => ['links', 'gallery']], 'fields' => ['color' => 'string']],
+                    ],
+                ],
+            ],
+        ]]);
+    }
+
+    public function testWhenRuleAllowsFieldOnlyIfConditionIsMet(): void
+    {
+        $schema = $this->blocksSchema();
+
+        $valid = ['blocks' => [
+            ['type' => 'content'],
+            ['type' => 'links', 'items' => [['title' => 'Cecil']], 'options' => ['color' => 'css']],
+            ['type' => 'gallery', 'options' => ['color' => 'page']],
+            ['type' => 'social', 'items' => null], // an empty field is not set
+        ]];
+        self::assertSame($valid, $schema->validate($valid, null, 'index'));
+        $this->assertInvalid($schema, ['blocks' => [['type' => 'social', 'items' => []]]], null, "The variable 'blocks\u{a0}›\u{a0}0\u{a0}›\u{a0}items' is allowed only when 'type' is 'links'.", 'index');
+        $this->assertInvalid($schema, ['blocks' => [['type' => 'content', 'options' => ['color' => 'css']]]], null, "The variable 'blocks\u{a0}›\u{a0}0\u{a0}›\u{a0}options' is allowed only when 'type' is one of 'links', 'gallery'.", 'index');
+    }
+
+    public function testWhenRuleRequiresFieldOnlyIfConditionIsMet(): void
+    {
+        $schema = $this->blocksSchema();
+
+        $this->assertInvalid($schema, ['blocks' => [['type' => 'links']]], null, "The mandatory variable 'blocks\u{a0}›\u{a0}0\u{a0}›\u{a0}items' is missing (required when 'type' is 'links').", 'index');
+        self::assertSame(['blocks' => [['type' => 'social']]], $schema->validate(['blocks' => [['type' => 'social']]], null, 'index'));
+    }
+
+    public function testWhenRuleOnFrontMatterVariables(): void
+    {
+        $schema = new Schema(['*' => [
+            'price'    => ['type' => 'number', 'when' => ['layout' => 'product', 'published' => true]],
+            'currency' => ['type' => 'string', 'when' => ['layout' => 'product'], 'default' => 'EUR'],
+        ]]);
+
+        // booleans strings are casted
+        self::assertSame(['layout' => 'product', 'published' => 'yes', 'price' => 10, 'currency' => 'EUR'], $schema->validate(['layout' => 'product', 'published' => 'yes', 'price' => 10]));
+        // the default value is applied only if the condition is met
+        self::assertSame(['layout' => 'page'], $schema->validate(['layout' => 'page']));
+        $this->assertInvalid($schema, ['layout' => 'product', 'published' => false, 'price' => 10], null, "The variable 'price' is allowed only when 'layout' is 'product' and 'published' is true.");
+    }
 }

@@ -2211,6 +2211,21 @@ Search.appendIndex(
             "summary": "Builds\u0020the\u0020schema\u0020of\u0020a\u0020map\u0020with\u0020fields\u003A\u0020an\u0020open\u0020structure.",
             "url": "classes/Cecil-Collection-Page-Schema.html#method_map"
         },                {
+            "fqsen": "\\Cecil\\Collection\\Page\\Schema\u003A\u003Aconditions\u0028\u0029",
+            "name": "conditions",
+            "summary": "Checks\u0020the\u0020\u0060when\u0060\u0020rule\u0020of\u0020the\u0020fields\u0020of\u0020a\u0020map\u0020\u0028or\u0020of\u0020the\u0020front\u0020matter\u0029,\u0020once\u0020the\u0020map\u0020is\u0020validated\u003A\na\u0020field\u0020set\u0020while\u0020its\u0020condition\u0020is\u0020not\u0020met\u0020is\u0020rejected,\u0020and\u0020a\u0020\u0060required\u0060\u0020field\u0020is\u0020missing\u0020only\u0020when\u0020its\u0020condition\u0020is\u0020met.",
+            "url": "classes/Cecil-Collection-Page-Schema.html#method_conditions"
+        },                {
+            "fqsen": "\\Cecil\\Collection\\Page\\Schema\u003A\u003Amatches\u0028\u0029",
+            "name": "matches",
+            "summary": "Returns\u0020true\u0020if\u0020the\u0020\u0060when\u0060\u0020condition\u0020of\u0020a\u0020field\u0020\u0028if\u0020any\u0029\u0020is\u0020met\u0020by\u0020the\u0020values\u0020of\u0020its\u0020sibling\u0020fields\u003A\neach\u0020field\u0020of\u0020the\u0020condition\u0020must\u0020have\u0020the\u0020given\u0020value,\u0020or\u0020one\u0020of\u0020the\u0020given\u0020values.",
+            "url": "classes/Cecil-Collection-Page-Schema.html#method_matches"
+        },                {
+            "fqsen": "\\Cecil\\Collection\\Page\\Schema\u003A\u003AdescribeCondition\u0028\u0029",
+            "name": "describeCondition",
+            "summary": "Returns\u0020a\u0020readable\u0020condition,\u0020e.g.\u0020\u0022\u0027type\u0027\u0020is\u0020\u0027links\u0027\u0022\u0020or\u0020\u0022\u0027type\u0027\u0020is\u0020one\u0020of\u0020\u0027links\u0027,\u0020\u0027gallery\u0027\u0022.",
+            "url": "classes/Cecil-Collection-Page-Schema.html#method_describeCondition"
+        },                {
             "fqsen": "\\Cecil\\Collection\\Page\\Schema\u003A\u003Alist\u0028\u0029",
             "name": "list",
             "summary": "Builds\u0020the\u0020schema\u0020of\u0020a\u0020list,\u0020with\u0020the\u0020type\u0020or\u0020the\u0020field\u0020definition\u0020of\u0020its\u0020items.",
@@ -3865,6 +3880,11 @@ Search.appendIndex(
             "name": "toggle",
             "summary": "Returns\u0020the\u0020schema\u0020of\u0020an\u0020option\u0020that\u0020can\u0020be\u0020enabled\u0020or\u0020disabled\u003A\n\u0060\u003Coption\u003E\u003A\u0020true\u007Cfalse\u0060\u0020shorthand,\u0020or\u0020an\u0020open\u0020structure\u0020with\u0020an\u0020\u0060enabled\u0060\u0020key\u0020and\u0020the\u0020given\u0020items.",
             "url": "classes/Cecil-Config.html#method_toggle"
+        },                {
+            "fqsen": "\\Cecil\\Config\u003A\u003AmetatagsData\u0028\u0029",
+            "name": "metatagsData",
+            "summary": "Returns\u0020the\u0020schema\u0020of\u0020the\u0020JSON\u002DLD\u0020structured\u0020data\u0020options\u0020\u0028\u0060metatags.data\u0060\u0029\u003A\n\u0060data\u003A\u0020true\u007Cfalse\u0060\u0020shorthand,\u0020or\u0020an\u0020open\u0020structure\u0020with\u0020an\u0020\u0060enabled\u0060\u0020key\u0020and\u0020the\u0020options.",
+            "url": "classes/Cecil-Config.html#method_metatagsData"
         },                {
             "fqsen": "\\Cecil\\Config\u003A\u003AhasUniqueValues\u0028\u0029",
             "name": "hasUniqueValues",
