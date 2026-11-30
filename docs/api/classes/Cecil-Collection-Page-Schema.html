@@ -353,7 +353,7 @@ as its ID (`blog`) is the key of the section.</dd>
                                 &nbsp;: <abbr title="\Nette\Schema\Elements\Structure">Structure</abbr>    </span>
 </dt>
 <dd>Checks the conditional fields (`when` rule) of a map, against the values of their sibling fields:
- - a field that is set (not empty) while its condition is not met is rejected;
+ - a field that is set (not `null`) while its condition is not met is rejected;
  - a required field is missing only when its condition is met.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
@@ -818,7 +818,7 @@ fields of all pages (`*`), overridden by the fields of the section, then by the 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">174</span>
+    <span class="phpdocumentor-element-found-in__line">177</span>
 
     </aside>
 
@@ -898,7 +898,7 @@ fields of all pages (`*`), overridden by the fields of the section, then by the 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">222</span>
+    <span class="phpdocumentor-element-found-in__line">225</span>
 
     </aside>
 
@@ -1084,7 +1084,7 @@ as its ID (`blog`) is the key of the section.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">667</span>
+    <span class="phpdocumentor-element-found-in__line">674</span>
 
     </aside>
 
@@ -1123,7 +1123,7 @@ as its ID (`blog`) is the key of the section.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">544</span>
+    <span class="phpdocumentor-element-found-in__line">551</span>
 
     </aside>
 
@@ -1189,12 +1189,12 @@ as its ID (`blog`) is the key of the section.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">391</span>
+    <span class="phpdocumentor-element-found-in__line">396</span>
 
     </aside>
 
         <p class="phpdocumentor-summary">Checks the conditional fields (`when` rule) of a map, against the values of their sibling fields:
- - a field that is set (not empty) while its condition is not met is rejected;
+ - a field that is set (not `null`) while its condition is not met is rejected;
  - a required field is missing only when its condition is met.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
@@ -1250,7 +1250,7 @@ as its ID (`blog`) is the key of the section.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">651</span>
+    <span class="phpdocumentor-element-found-in__line">658</span>
 
     </aside>
 
@@ -1289,7 +1289,7 @@ as its ID (`blog`) is the key of the section.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">269</span>
+    <span class="phpdocumentor-element-found-in__line">272</span>
 
     </aside>
 
@@ -1383,7 +1383,7 @@ as its ID (`blog`) is the key of the section.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">448</span>
+    <span class="phpdocumentor-element-found-in__line">455</span>
 
     </aside>
 
@@ -1432,7 +1432,7 @@ as its ID (`blog`) is the key of the section.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">323</span>
+    <span class="phpdocumentor-element-found-in__line">328</span>
 
     </aside>
 
@@ -1495,7 +1495,7 @@ The <code class="prettyprint">required</code> rule of a conditional field (<code
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">357</span>
+    <span class="phpdocumentor-element-found-in__line">362</span>
 
     </aside>
 
@@ -1544,7 +1544,7 @@ The <code class="prettyprint">required</code> rule of a conditional field (<code
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">688</span>
+    <span class="phpdocumentor-element-found-in__line">695</span>
 
     </aside>
 
@@ -1593,7 +1593,7 @@ The <code class="prettyprint">required</code> rule of a conditional field (<code
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">240</span>
+    <span class="phpdocumentor-element-found-in__line">243</span>
 
     </aside>
 
@@ -1650,7 +1650,7 @@ fields of all pages (`*`), overridden by the fields of the section, then by the 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">431</span>
+    <span class="phpdocumentor-element-found-in__line">436</span>
 
     </aside>
 
@@ -1708,7 +1708,7 @@ fields of all pages (`*`), overridden by the fields of the section, then by the 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">581</span>
+    <span class="phpdocumentor-element-found-in__line">588</span>
 
     </aside>
 
@@ -1757,7 +1757,7 @@ fields of all pages (`*`), overridden by the fields of the section, then by the 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">465</span>
+    <span class="phpdocumentor-element-found-in__line">472</span>
 
     </aside>
 
@@ -1806,7 +1806,7 @@ fields of all pages (`*`), overridden by the fields of the section, then by the 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">371</span>
+    <span class="phpdocumentor-element-found-in__line">376</span>
 
     </aside>
 
@@ -1871,7 +1871,7 @@ fields of all pages (`*`), overridden by the fields of the section, then by the 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">293</span>
+    <span class="phpdocumentor-element-found-in__line">298</span>
 
     </aside>
 
@@ -1923,7 +1923,7 @@ fields of all pages (`*`), overridden by the fields of the section, then by the 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">571</span>
+    <span class="phpdocumentor-element-found-in__line">578</span>
 
     </aside>
 
@@ -1972,7 +1972,7 @@ fields of all pages (`*`), overridden by the fields of the section, then by the 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">524</span>
+    <span class="phpdocumentor-element-found-in__line">531</span>
 
     </aside>
 
@@ -2024,7 +2024,7 @@ fields of all pages (`*`), overridden by the fields of the section, then by the 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">590</span>
+    <span class="phpdocumentor-element-found-in__line">597</span>
 
     </aside>
 
@@ -2081,7 +2081,7 @@ fields of all pages (`*`), overridden by the fields of the section, then by the 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">678</span>
+    <span class="phpdocumentor-element-found-in__line">685</span>
 
     </aside>
 
@@ -2120,7 +2120,7 @@ fields of all pages (`*`), overridden by the fields of the section, then by the 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">484</span>
+    <span class="phpdocumentor-element-found-in__line">491</span>
 
     </aside>
 
@@ -2176,7 +2176,7 @@ fields of all pages (`*`), overridden by the fields of the section, then by the 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Collection/Page/Schema.php"><a href="files/src-collection-page-schema.html"><abbr title="src/Collection/Page/Schema.php">Schema.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">600</span>
+    <span class="phpdocumentor-element-found-in__line">607</span>
 
     </aside>
 

@@ -2213,7 +2213,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Cecil\\Collection\\Page\\Schema\u003A\u003Aconditions\u0028\u0029",
             "name": "conditions",
-            "summary": "Checks\u0020the\u0020conditional\u0020fields\u0020\u0028\u0060when\u0060\u0020rule\u0029\u0020of\u0020a\u0020map,\u0020against\u0020the\u0020values\u0020of\u0020their\u0020sibling\u0020fields\u003A\n\u0020\u002D\u0020a\u0020field\u0020that\u0020is\u0020set\u0020\u0028not\u0020empty\u0029\u0020while\u0020its\u0020condition\u0020is\u0020not\u0020met\u0020is\u0020rejected\u003B\n\u0020\u002D\u0020a\u0020required\u0020field\u0020is\u0020missing\u0020only\u0020when\u0020its\u0020condition\u0020is\u0020met.",
+            "summary": "Checks\u0020the\u0020conditional\u0020fields\u0020\u0028\u0060when\u0060\u0020rule\u0029\u0020of\u0020a\u0020map,\u0020against\u0020the\u0020values\u0020of\u0020their\u0020sibling\u0020fields\u003A\n\u0020\u002D\u0020a\u0020field\u0020that\u0020is\u0020set\u0020\u0028not\u0020\u0060null\u0060\u0029\u0020while\u0020its\u0020condition\u0020is\u0020not\u0020met\u0020is\u0020rejected\u003B\n\u0020\u002D\u0020a\u0020required\u0020field\u0020is\u0020missing\u0020only\u0020when\u0020its\u0020condition\u0020is\u0020met.",
             "url": "classes/Cecil-Collection-Page-Schema.html#method_conditions"
         },                {
             "fqsen": "\\Cecil\\Collection\\Page\\Schema\u003A\u003AisMet\u0028\u0029",
