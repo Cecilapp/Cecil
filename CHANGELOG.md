@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [9.32.0](https://github.com/Cecilapp/Cecil/compare/9.31.2...9.32.0)
+
+> 30 November 2026
+
+- feat(config): validate site, menus, taxonomies and metatags options [`#2616`](https://github.com/Cecilapp/Cecil/pull/2616)
+
 #### [9.31.2](https://github.com/Cecilapp/Cecil/compare/9.31.1...9.31.2)
 
 > 29 November 2026
