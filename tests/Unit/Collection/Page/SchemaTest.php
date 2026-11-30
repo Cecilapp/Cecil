@@ -430,4 +430,74 @@ class SchemaTest extends TestCase
         // a list: count of items
         $this->assertInvalid($schema, ['names' => ['a', 'b', 'c']], null, "The length of variable 'names' expects to be in range 1..2, 3 items given.");
     }
+
+    private function blocksSchema(): Schema
+    {
+        return new Schema(['index' => [
+            'blocks' => [
+                'type'  => 'list',
+                'items' => [
+                    'type'   => 'map',
+                    'fields' => [
+                        'type'    => ['type' => 'string', 'required' => true],
+                        'items'   => ['type' => 'list', 'when' => ['type' => 'links'], 'required' => true],
+                        'options' => ['type' => 'map', 'when' => ['type' => ['links', 'gallery']], 'fields' => ['columns' => 'int']],
+                        'title'   => ['type' => 'string', 'when' => ['type' => 'links', 'featured' => true], 'default' => 'Featured'],
+                    ],
+                ],
+            ],
+        ]]);
+    }
+
+    public function testConditionalFieldsAreAllowedWhenConditionIsMet(): void
+    {
+        $schema = $this->blocksSchema();
+        $blocks = ['blocks' => [
+            ['type' => 'content'],
+            ['type' => 'links', 'items' => ['a'], 'options' => ['columns' => 2]],
+            ['type' => 'gallery', 'options' => ['columns' => 3]],
+            ['type' => 'social', 'items' => null], // an empty field is not set
+        ]];
+
+        self::assertSame($blocks, $schema->validate($blocks, null, 'index'));
+    }
+
+    public function testConditionalFieldIsRejectedWhenConditionIsNotMet(): void
+    {
+        $schema = $this->blocksSchema();
+
+        $this->assertInvalid($schema, ['blocks' => [['type' => 'content'], ['type' => 'social', 'items' => ['a']]]], null, "The variable 'blocks\u{a0}›\u{a0}1\u{a0}›\u{a0}items' is allowed only when `type` is `links`.", 'index');
+        $this->assertInvalid($schema, ['blocks' => [['type' => 'content', 'options' => ['columns' => 1]]]], null, "The variable 'blocks\u{a0}›\u{a0}0\u{a0}›\u{a0}options' is allowed only when `type` is one of `links`, `gallery`.", 'index');
+        $this->assertInvalid($schema, ['blocks' => [['type' => 'links', 'items' => [], 'title' => 'Links']]], null, "The variable 'blocks\u{a0}›\u{a0}0\u{a0}›\u{a0}title' is allowed only when `type` is `links` and `featured` is `true`.", 'index');
+    }
+
+    public function testConditionalFieldIsRequiredOnlyWhenConditionIsMet(): void
+    {
+        $schema = $this->blocksSchema();
+
+        self::assertSame(['blocks' => [['type' => 'content']]], $schema->validate(['blocks' => [['type' => 'content']]], null, 'index'));
+        $this->assertInvalid($schema, ['blocks' => [['type' => 'links']]], null, "The mandatory variable 'blocks\u{a0}›\u{a0}0\u{a0}›\u{a0}items' is missing (required when `type` is `links`).", 'index');
+        $this->assertInvalid($schema, ['blocks' => [['type' => 'links', 'items' => null]]], null, "The mandatory variable 'blocks\u{a0}›\u{a0}0\u{a0}›\u{a0}items' is missing", 'index');
+    }
+
+    public function testConditionalFieldDefaultValueIsAppliedOnlyWhenConditionIsMet(): void
+    {
+        $schema = $this->blocksSchema();
+        $blocks = ['blocks' => [
+            ['type' => 'links', 'items' => [], 'featured' => 'yes'],
+            ['type' => 'links', 'items' => []],
+        ]];
+
+        $variables = $schema->validate($blocks, null, 'index');
+        self::assertSame('Featured', $variables['blocks'][0]['title']);
+        self::assertArrayNotHasKey('title', $variables['blocks'][1]);
+    }
+
+    public function testConditionalVariableOfPage(): void
+    {
+        $schema = new Schema(['*' => ['gallery' => ['type' => 'list', 'when' => ['layout' => 'gallery']]]]);
+
+        self::assertSame(['layout' => 'gallery', 'gallery' => ['a']], $schema->validate(['layout' => 'gallery', 'gallery' => ['a']]));
+        $this->assertInvalid($schema, ['gallery' => ['a']], null, "The variable 'gallery' is allowed only when `layout` is `gallery`.");
+    }
 }

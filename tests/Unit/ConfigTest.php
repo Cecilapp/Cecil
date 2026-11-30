@@ -1359,6 +1359,26 @@ class ConfigTest extends TestCase
         self::assertSame('text', $config->get('pages.schema')['blog/index']['intro']['format']);
     }
 
+    public function testPagesSchemaAcceptsConditionalFields(): void
+    {
+        $fields = [
+            'type'    => 'string',
+            'items'   => ['type' => 'list', 'when' => ['type' => 'links'], 'required' => true],
+            'options' => ['type' => 'map', 'when' => ['type' => ['links', 'gallery'], 'featured' => true], 'fields' => ['columns' => 'int']],
+        ];
+        $config = new Config(['pages' => ['schema' => ['index' => ['blocks' => ['type' => 'list', 'items' => ['type' => 'map', 'fields' => $fields]]]]]]);
+
+        self::assertSame($fields, $config->get('pages.schema.index.blocks.items.fields'));
+    }
+
+    public function testPagesSchemaRejectsEmptyCondition(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage("'pages\u{a0}›\u{a0}schema\u{a0}›\u{a0}blog\u{a0}›\u{a0}items\u{a0}›\u{a0}when'");
+
+        new Config(['pages' => ['schema' => ['blog' => ['items' => ['type' => 'list', 'when' => []]]]]]);
+    }
+
     public function testPagesSchemaRejectsUnknownFormat(): void
     {
         $this->expectException(ConfigException::class);
