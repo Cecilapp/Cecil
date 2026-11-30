@@ -253,9 +253,11 @@ The `when` rule allows a variable only when other variables of the same map (or 
 
 Behavior:
 
-- If the variable is set (not empty) while the condition is not met, the validation fails: ``The variable 'blocks › 2 › items' is allowed only when `type` is `links`.``
+- If the variable is set (not `null`, an empty list or string is set) while the condition is not met, the validation fails: ``The variable 'blocks › 2 › items' is allowed only when `type` is `links`.``
 - The `required` rule applies only when the condition is met, and the `default` value is applied only when the condition is met.
-- The condition only looks at the other variables of the same map (or at the variables of the page, for a variable of the page): a missing or empty variable doesn't meet it. Values are compared strictly (`1` is not `'1'`).
+- The condition only looks at the other variables of the same map (or at the variables of the page, for a variable of the page), as defined in the front matter: a missing or empty (`null`) variable doesn't meet it, and the `default` values of the other variables are not taken into account. Values are compared strictly (`1` is not `'1'`), except booleans strings (`yes`, `no`, `true`, `false`, `on`, `off`), which are booleans.
+- The `when` rule is not allowed on the definition of the items of a list (`items: {…}`): it applies to the variables of a map.
+- The conditions of a map are checked once its variables are valid: a condition error can show up after the other errors of the map are fixed.
 
 Example: blocks of the home page, each one rendered by its own template; only the `links` blocks accept `items` and `options`.
 

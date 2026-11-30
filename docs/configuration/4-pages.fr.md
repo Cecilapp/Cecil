@@ -253,9 +253,11 @@ La règle `when` n’autorise une variable que lorsque d’autres variables de l
 
 Comportement :
 
-- Si la variable est définie (non vide) alors que la condition n’est pas remplie, la validation échoue : ``The variable 'blocks › 2 › items' is allowed only when `type` is `links`.``
+- Si la variable est définie (non `null` : une liste ou une chaîne vide est définie) alors que la condition n’est pas remplie, la validation échoue : ``The variable 'blocks › 2 › items' is allowed only when `type` is `links`.``
 - La règle `required` ne s’applique que lorsque la condition est remplie, et la valeur `default` n’est appliquée que lorsque la condition est remplie.
-- La condition ne porte que sur les autres variables de la même map (ou sur les variables de la page, pour une variable de la page) : une variable absente ou vide ne la remplit pas. Les valeurs sont comparées strictement (`1` n’est pas `'1'`).
+- La condition ne porte que sur les autres variables de la même map (ou sur les variables de la page, pour une variable de la page), telles que définies dans le front matter : une variable absente ou vide (`null`) ne la remplit pas, et les valeurs `default` des autres variables ne sont pas prises en compte. Les valeurs sont comparées strictement (`1` n’est pas `'1'`), sauf les chaînes booléennes (`yes`, `no`, `true`, `false`, `on`, `off`), qui valent des booléens.
+- La règle `when` n’est pas autorisée sur la définition des éléments d’une liste (`items: {…}`) : elle s’applique aux variables d’une map.
+- Les conditions d’une map sont vérifiées une fois ses variables valides : une erreur de condition peut apparaître après la correction des autres erreurs de la map.
 
 Exemple : les blocs de la page d’accueil, chacun rendu par son propre template ; seuls les blocs `links` acceptent `items` et `options`.
 

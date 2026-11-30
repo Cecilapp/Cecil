@@ -144,7 +144,7 @@ pages:
       intro: {type: string, format: markdown, label: Introduction}   # format of a string: text, markdown, url, email or path
 ```
 
-- `when: {<sibling>: <value>}` (or a list of allowed values; several keys must all match) allows a field only when sibling fields of the same map (or of the page) have these values: a set field is rejected otherwise (``… is allowed only when `type` is `links`.``), and its `required`/`default` rules apply only when the condition is met. E.g. `blocks` items with `items: {type: list, when: {type: links}}`.
+- `when: {<sibling>: <value>}` (or a list of allowed values; several keys must all match) allows a field only when sibling fields of the same map (or of the page) have these values (as defined in the front matter, not their `default`; booleans strings like `no` are booleans on both sides): a set (non-`null`) field is rejected otherwise (``… is allowed only when `type` is `links`.``), and its `required`/`default` rules apply only when the condition is met. Not allowed in a list `items: {…}` definition. E.g. `blocks` items with `items: {type: list, when: {type: links}}`.
 
 - With `items: <type>`, `enum`/`pattern` of the list apply to items; with `items: {…}`, only the rules of the definition apply to each item (never `null`). A `map` with `fields` is open and refuses `min`, `max`, `enum` and `pattern`. Nested `default` values are applied in defined maps only. Errors give the path from `0`: `images › 1 › alt`.
 
