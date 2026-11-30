@@ -191,7 +191,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Generator/ExternalBody.php"><a href="files/src-generator-externalbody.html"><abbr title="src/Generator/ExternalBody.php">ExternalBody.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">29</span>
+    <span class="phpdocumentor-element-found-in__line">30</span>
 
     </aside>
 
@@ -309,6 +309,13 @@ If an error occurs while fetching the content, it logs the error message.</p>
                                 &nbsp;: void    </span>
 </dt>
 <dd>Removes a page from the site (once the generator has run).</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/Cecil-Generator-ExternalBody.html#method_resolveSource">resolveSource()</a>
+    <span>
+                                &nbsp;: string    </span>
+</dt>
+<dd>Returns the source to read, after checking it is allowed.</dd>
 
     </dl>
 
@@ -551,7 +558,7 @@ If an error occurs while fetching the content, it logs the error message.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Generator/ExternalBody.php"><a href="files/src-generator-externalbody.html"><abbr title="src/Generator/ExternalBody.php">ExternalBody.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">34</span>
+    <span class="phpdocumentor-element-found-in__line">35</span>
 
     </aside>
 
@@ -759,6 +766,74 @@ If an error occurs while fetching the content, it logs the error message.</p>
     
     
 </article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_resolveSource">
+        resolveSource()
+        <a href="classes/Cecil-Generator-ExternalBody.html#method_resolveSource" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Generator/ExternalBody.php"><a href="files/src-generator-externalbody.html"><abbr title="src/Generator/ExternalBody.php">ExternalBody.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">72</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Returns the source to read, after checking it is allowed.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">resolveSource</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$external</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><ul>
+<li>a remote source must be an HTTP(S) URL (other stream wrappers are rejected);</li>
+<li>a local path is resolved against the site directory and must stay inside its parent directory.</li>
+</ul>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$external</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_resolveSource_tags">
+        Tags
+        <a href="classes/Cecil-Generator-ExternalBody.html#method_resolveSource_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                <span class="phpdocumentor-tag-link"><a href="classes/Cecil-Exception-RuntimeException.html"><abbr title="\Cecil\Exception\RuntimeException">RuntimeException</abbr></a></span>
+                                                                                    
+                                    </dd>
+                        </dl>
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+            </section>
+
+</article>
             </section>
 
         
@@ -797,6 +872,7 @@ If an error occurs while fetching the content, it logs the error message.</p>
                                             <li class=""><a href="classes/Cecil-Generator-AbstractGenerator.html#method_runGenerate">runGenerate()</a></li>
                                             <li class=""><a href="classes/Cecil-Generator-AbstractGenerator.html#method_getBuilder">getBuilder()</a></li>
                                             <li class=""><a href="classes/Cecil-Generator-AbstractGenerator.html#method_removePage">removePage()</a></li>
+                                            <li class=""><a href="classes/Cecil-Generator-ExternalBody.html#method_resolveSource">resolveSource()</a></li>
                                     </ul>
             </li>
                     </ul>
