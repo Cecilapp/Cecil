@@ -2,7 +2,7 @@
 title: "Pages"
 description: "Pages directory, sorting, pagination, paths, body, default pages, generators, etc."
 date: 2021-05-07
-updated: 2026-11-15
+updated: 2026-11-30
 -->
 # Pages
 
@@ -175,6 +175,7 @@ Each variable is defined by its type, or by a map of rules:
 | `items`       | Type or definition of the items of a `list` (see [lists and maps](#lists-and-maps)).                                                     |
 | `fields`      | Definitions of the variables of a `map` (see [lists and maps](#lists-and-maps)).                                                         |
 | `default`     | Value applied when the variable is not defined.                                                                                          |
+| `when`        | Condition on the values of other variables of the same map (see [conditional variables](#conditional-variables)).                        |
 | `format`      | What a `string` holds: `text`, `markdown`, `url`, `email` or `path` (see [description of the variables](#description-of-the-variables)). |
 | `label`       | Name of the variable, for the tools that edit the front matter.                                                                          |
 | `description` | Help text of the variable, for the tools that edit the front matter.                                                                     |
@@ -241,6 +242,45 @@ pages:
 ```
 
 An error gives the path of the invalid variable, from `0` for the first item of a list: `The mandatory variable 'images › 1 › alt' is missing.` (alternative text of the second image).
+
+### Conditional variables
+
+The `when` rule allows a variable only when other variables of the same map (or of the page) have the given values:
+
+- `when: {type: links}`: the variable is allowed only if `type` is `links`;
+- `when: {type: [links, gallery]}`: only if `type` is `links` or `gallery`;
+- `when: {type: links, featured: true}`: only if both conditions are met.
+
+Behavior:
+
+- If the variable is set (not empty) while the condition is not met, the validation fails: ``The variable 'blocks › 2 › items' is allowed only when `type` is `links`.``
+- The `required` rule applies only when the condition is met, and the `default` value is applied only when the condition is met.
+- The condition only looks at the other variables of the same map (or at the variables of the page, for a variable of the page): a missing or empty variable doesn't meet it. Values are compared strictly (`1` is not `'1'`).
+
+Example: blocks of the home page, each one rendered by its own template; only the `links` blocks accept `items` and `options`.
+
+```yaml
+pages:
+  schema:
+    index:
+      blocks:
+        type: list
+        items:
+          type: map
+          fields:
+            type: {type: string, required: true, enum: [content, links, social]}
+            items:
+              type: list
+              when: {type: links}
+              required: true # required for the `links` blocks only
+              items: {type: map, fields: {title: string, url: {type: string, format: url}}}
+            options:
+              type: map
+              when: {type: links}
+              fields: {columns: int}
+```
+
+Tools that edit the front matter can use the `when` rule to show only the relevant variables.
 
 ### Schema of a page
 
