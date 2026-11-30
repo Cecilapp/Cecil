@@ -493,6 +493,29 @@ class SchemaTest extends TestCase
         self::assertArrayNotHasKey('title', $variables['blocks'][1]);
     }
 
+    public function testConditionalFieldWithBooleanStringCondition(): void
+    {
+        // `no` is a string in the configuration (YAML 1.2) and a boolean in the front matter: both are casted
+        $schema = new Schema(['*' => ['reason' => ['type' => 'string', 'when' => ['display' => 'no']]]]);
+
+        self::assertSame(['display' => 'no', 'reason' => 'Draft'], $schema->validate(['display' => 'no', 'reason' => 'Draft']));
+        self::assertSame(['display' => false, 'reason' => 'Draft'], $schema->validate(['display' => false, 'reason' => 'Draft']));
+        $this->assertInvalid($schema, ['display' => 'yes', 'reason' => 'Draft'], null, "The variable 'reason' is allowed only when `display` is `no`.");
+    }
+
+    public function testConditionIgnoresDefaultValuesOfSiblings(): void
+    {
+        $schema = new Schema(['*' => [
+            'kind'  => ['type' => 'string', 'default' => 'links'],
+            'items' => ['type' => 'list', 'when' => ['kind' => 'links'], 'required' => true, 'default' => []],
+        ]]);
+
+        // validation and default values agree: the condition is not met without `kind`
+        self::assertSame(['kind' => 'links'], $schema->validate([]));
+        self::assertSame(['kind' => 'links', 'items' => []], $schema->validate(['kind' => 'links', 'items' => []]));
+        $this->assertInvalid($schema, ['items' => ['a']], null, "The variable 'items' is allowed only when `kind` is `links`.");
+    }
+
     public function testConditionalVariableOfPage(): void
     {
         $schema = new Schema(['*' => ['gallery' => ['type' => 'list', 'when' => ['layout' => 'gallery']]]]);

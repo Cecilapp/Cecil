@@ -1379,6 +1379,14 @@ class ConfigTest extends TestCase
         new Config(['pages' => ['schema' => ['blog' => ['items' => ['type' => 'list', 'when' => []]]]]]);
     }
 
+    public function testPagesSchemaRejectsConditionOnListItems(): void
+    {
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage('the `when` rule is not allowed on the items of a list');
+
+        new Config(['pages' => ['schema' => ['blog' => ['gallery' => ['type' => 'list', 'items' => ['type' => 'map', 'when' => ['layout' => 'gallery'], 'fields' => ['file' => 'string']]]]]]]);
+    }
+
     public function testPagesSchemaRejectsUnknownFormat(): void
     {
         $this->expectException(ConfigException::class);

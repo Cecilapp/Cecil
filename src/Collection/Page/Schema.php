@@ -159,6 +159,9 @@ class Schema
                 fn (object $rules): bool => !isset($rules->format) || ($rules->type ?? null) === 'string',
                 'the `format` rule expects the `string` type'
             )->assert(
+                fn (object $rules): bool => !\is_object($rules->items ?? null) || empty($rules->items->when),
+                'the `when` rule is not allowed on the items of a list'
+            )->assert(
                 fn (object $rules): bool => empty($rules->fields) || ($rules->type ?? null) === 'map',
                 'the `fields` rule expects the `map` type'
             )->assert(
@@ -268,13 +271,15 @@ class Schema
      */
     protected static function defaults(array $fields, array $variables): array
     {
+        // conditions are checked against the variables as defined, as when they are validated (not against the default values)
+        $defined = $variables;
         foreach ($fields as $name => $field) {
             if (!\is_array($field)) {
                 continue;
             }
             if (!\array_key_exists($name, $variables)) {
                 // a conditional field gets its default value only when its condition is met
-                if (\array_key_exists('default', $field) && (empty($field['when']) || self::isMet((array) $field['when'], $variables))) {
+                if (\array_key_exists('default', $field) && (empty($field['when']) || self::isMet((array) $field['when'], $defined))) {
                     $variables[$name] = $field['default'];
                 }
                 continue;
@@ -380,7 +385,7 @@ class Schema
 
     /**
      * Checks the conditional fields (`when` rule) of a map, against the values of their sibling fields:
-     *  - a field that is set (not empty) while its condition is not met is rejected;
+     *  - a field that is set (not `null`) while its condition is not met is rejected;
      *  - a required field is missing only when its condition is met.
      *
      * The structure is checked once its fields are valid. Its missing fields are not completed with their
@@ -431,8 +436,10 @@ class Schema
     protected static function isMet(array $when, array $variables): bool
     {
         foreach ($when as $name => $expected) {
+            // booleans strings ("yes", "no", etc.) are casted on both sides, as the front matter variables
             $value = Util\Str::strToBool($variables[$name] ?? null);
-            if ($value === null || !\in_array($value, (array) $expected, true)) {
+            $expected = array_map([Util\Str::class, 'strToBool'], (array) $expected);
+            if ($value === null || !\in_array($value, $expected, true)) {
                 return false;
             }
         }
