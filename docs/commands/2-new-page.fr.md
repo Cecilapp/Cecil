@@ -2,7 +2,7 @@
 title: "new:page"
 description: "Créer une nouvelle page, éventuellement à partir d’un modèle."
 date: 2026-03-27
-updated: 2026-10-16
+updated: 2026-12-01
 path: documentation/commandes/new-page
 -->
 # new:page
@@ -66,10 +66,39 @@ Vous pouvez définir vos propres modèles pour vos nouvelles pages dans le répe
 
 Une page créée dans une section sans modèle utilise le modèle intégré.
 
-Deux variables dynamiques sont disponibles :
+Un modèle est un template [Twig](https://twig.symfony.com), rendu lors de la création de la page. Les variables suivantes sont disponibles :
 
-1. `%title%` : le titre, déduit du nom du fichier (sans extension, tirets remplacés par des espaces, première lettre en majuscule)
-2. `%date%` : la date actuelle
+| Variable        | Description                                                                                                         |
+| --------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `{{ title }}`   | Le titre, déduit du nom du fichier (sans extension, tirets remplacés par des espaces, première lettre en majuscule) |
+| `{{ date }}`    | La date actuelle (`AAAA-MM-JJ`)                                                                                     |
+| `{{ name }}`    | Le nom du fichier, sans extension                                                                                   |
+| `{{ section }}` | La section (premier répertoire du chemin de la page), vide pour les pages racine                                    |
+| `{{ path }}`    | Le chemin du fichier de la page, relatif au répertoire des pages                                                    |
+| `{{ site }}`    | La configuration du site (par exemple `{{ site.author.name }}`)                                                     |
+
+Tous les filtres et fonctions natifs de Twig sont utilisables (par exemple `{{ date|date('d/m/Y') }}`), ainsi que deux filtres supplémentaires :
+
+- `yaml_encode` : encode une valeur pour le front matter, en l’entourant de guillemets si nécessaire (par exemple un titre contenant `:` ou `#`)
+- `slugify` : convertit une chaîne en slug
+
+Exemple de modèle `models/blog.md` :
+
+```twig
+---
+title: {{ title|yaml_encode }}
+date: {{ date }}
+author: {{ site.author.name|default('Anonyme') }}
+tags: [{{ section }}]
+---
+_Votre contenu ici_
+```
+
+Une variable non définie provoque une erreur. Pour conserver telle quelle une syntaxe Twig dans la page créée, entourez-la d’un bloc `{% verbatim %}`.
+
+:::info
+Les marqueurs `%title%` et `%date%` des versions précédentes sont toujours pris en charge mais dépréciés : remplacez-les par `{{ title }}` et `{{ date }}`.
+:::
 
 ## Ouvrir avec votre éditeur
 

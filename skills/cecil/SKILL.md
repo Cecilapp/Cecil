@@ -236,7 +236,7 @@ Create a page with (`-n` and `--name` in a non-interactive shell):
 php cecil.phar new:page --name=blog/my-post.md -n  # `--prefix` adds a date prefix, `--slugify` slugifies the name
 ```
 
-`new:page` uses a page model when it exists: `models/<section>.md` (e.g. `models/blog.md` for pages in `blog/`) or `models/default.md`, with the `%title%` and `%date%` placeholders. Pages can also be created directly as files in `pages/`.
+`new:page` uses a page model when it exists: `models/<section>.md` (e.g. `models/blog.md` for pages in `blog/`) or `models/default.md`, rendered with Twig: variables `{{ title }}`, `{{ date }}`, `{{ name }}`, `{{ section }}`, `{{ path }}` and `{{ site }}` (configuration), plus the `yaml_encode` and `slugify` filters (write `title: {{ title|yaml_encode }}` to keep the front matter valid). The legacy `%title%` and `%date%` placeholders still work but are deprecated. Pages can also be created directly as files in `pages/`.
 
 Then edit the generated file in `pages/`:
 
