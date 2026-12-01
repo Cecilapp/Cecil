@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [9.34.0](https://github.com/Cecilapp/Cecil/compare/9.33.0...9.34.0)
+
+> 1 December 2026
+
+- feat: render page models with Twig [`#2625`](https://github.com/Cecilapp/Cecil/pull/2625)
+- chore(deps): bump twig/cache-extra from 3.28.0 to 3.31.1 [`#2624`](https://github.com/Cecilapp/Cecil/pull/2624)
+- chore(deps-dev): bump vincentlanglet/twig-cs-fixer from 4.1.2 to 4.2.0 [`#2623`](https://github.com/Cecilapp/Cecil/pull/2623)
+- chore(deps-dev): bump ergebnis/composer-normalize from 2.58.0 to 2.59.0 [`#2622`](https://github.com/Cecilapp/Cecil/pull/2622)
+- chore(deps): bump intervention/image from 4.4.1 to 4.4.2 [`#2621`](https://github.com/Cecilapp/Cecil/pull/2621)
+
 #### [9.33.0](https://github.com/Cecilapp/Cecil/compare/9.32.0...9.33.0)
 
 > 30 November 2026
