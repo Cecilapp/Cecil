@@ -2,7 +2,7 @@
 title: "new:page"
 description: "Create a new page, optionally from a model."
 date: 2020-12-19
-updated: 2026-10-16
+updated: 2026-12-01
 -->
 # new:page
 
@@ -65,10 +65,39 @@ You can define your own models for your new pages in the `models` directory:
 
 A page created in a section without a model uses the built-in model.
 
-Two dynamic variables are available:
+A model is a [Twig](https://twig.symfony.com) template, rendered when the page is created. The following variables are available:
 
-1. `%title%`: the title, derived from the file name (without extension, dashes replaced by spaces, first letter capitalized)
-2. `%date%`: the current date
+| Variable        | Description                                                                                                    |
+| --------------- | -------------------------------------------------------------------------------------------------------------- |
+| `{{ title }}`   | The title, derived from the file name (without extension, dashes replaced by spaces, first letter capitalized) |
+| `{{ date }}`    | The current date (`YYYY-MM-DD`)                                                                                |
+| `{{ name }}`    | The file name, without extension                                                                               |
+| `{{ section }}` | The section (first directory of the page path), empty for root pages                                           |
+| `{{ path }}`    | The page file path, relative to the pages directory                                                            |
+| `{{ site }}`    | The site configuration (e.g. `{{ site.author.name }}`)                                                         |
+
+All Twig built-in filters and functions can be used (e.g. `{{ date|date('d/m/Y') }}`), as well as two additional filters:
+
+- `yaml_encode`: encodes a value for the front matter, quoting it when needed (e.g. a title containing `:` or `#`)
+- `slugify`: converts a string to a slug
+
+Example of a `models/blog.md` model:
+
+```twig
+---
+title: {{ title|yaml_encode }}
+date: {{ date }}
+author: {{ site.author.name|default('Anonymous') }}
+tags: [{{ section }}]
+---
+_Your content here_
+```
+
+An undefined variable causes an error. To keep Twig syntax as is in the created page, wrap it in a `{% verbatim %}` block.
+
+:::info
+The `%title%` and `%date%` placeholders of previous versions are still supported but deprecated: replace them with `{{ title }}` and `{{ date }}`.
+:::
 
 ## Open with your editor
 

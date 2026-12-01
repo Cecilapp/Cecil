@@ -20,6 +20,11 @@ use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Yaml\Yaml;
+use Twig\Environment;
+use Twig\Error\Error as TwigError;
+use Twig\Loader\ArrayLoader;
+use Twig\TwigFilter;
 
 /**
  * NewPage command.
@@ -135,11 +140,14 @@ EOF
             }
             // creates a new file
             $model = $this->findModel(\sprintf('%s%s', empty($dirname) ? '' : $dirname . DIRECTORY_SEPARATOR, $filename));
-            $fileContent = str_replace(
-                ['%title%', '%date%'],
-                [$title, $date],
-                $model['content']
-            );
+            $fileContent = $this->renderModel($model, [
+                'title'   => $title,
+                'date'    => $date,
+                'name'    => pathinfo($filename, PATHINFO_FILENAME),
+                'section' => (string) strstr(str_replace('\\', '/', $dirname) . '/', '/', true),
+                'path'    => str_replace('\\', '/', ltrim(\sprintf('%s/%s%s', $dirname, $datePrefix, $filename), '/')),
+                'site'    => $this->getBuilder()->getConfig()->export(),
+            ]);
             Util\File::getFS()->dumpFile($filePath, $fileContent);
             // done
             if ($output->isDecorated()) {
@@ -189,8 +197,8 @@ EOF
 
         $content = <<<'EOT'
 ---
-title: "%title%"
-date: %date%
+title: {{ title|yaml_encode }}
+date: {{ date }}
 published: true
 ---
 _Your content here_
@@ -201,5 +209,40 @@ EOT;
             'name'    => $name,
             'content' => $content,
         ];
+    }
+
+    /**
+     * Renders the page model with Twig.
+     *
+     * Legacy `%title%` and `%date%` placeholders are still supported (deprecated).
+     *
+     * @param array{name: string, content: string} $model
+     * @param array<string, mixed>                 $variables
+     *
+     * @throws RuntimeException
+     */
+    private function renderModel(array $model, array $variables): string
+    {
+        $content = $model['content'];
+        if (str_contains($content, '%title%') || str_contains($content, '%date%')) {
+            $this->io->warning(\sprintf(
+                'The "%%title%%" and "%%date%%" placeholders of the "%s" model are deprecated: use "{{ title }}" and "{{ date }}" instead.',
+                $model['name']
+            ));
+            $content = str_replace(['%title%', '%date%'], ['{{ title }}', '{{ date }}'], $content);
+        }
+
+        $twig = new Environment(new ArrayLoader([$model['name'] => $content]), [
+            'autoescape'       => false,
+            'strict_variables' => true,
+        ]);
+        $twig->addFilter(new TwigFilter('yaml_encode', fn ($value): string => Yaml::dump($value, 0)));
+        $twig->addFilter(new TwigFilter('slugify', fn (string $value): string => Util\Slugifier::slugify($value)));
+
+        try {
+            return $twig->render($model['name'], $variables);
+        } catch (TwigError $e) {
+            throw new RuntimeException(\sprintf('Unable to render the "%s" model: %s', $model['name'], $e->getMessage()));
+        }
     }
 }

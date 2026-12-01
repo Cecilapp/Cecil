@@ -3101,6 +3101,11 @@ Search.appendIndex(
             "summary": "Finds\u0020the\u0020page\u0020model\u0020and\u0020returns\u0020its\u0020\u005Bname,\u0020content\u005D.",
             "url": "classes/Cecil-Command-NewPage.html#method_findModel"
         },                {
+            "fqsen": "\\Cecil\\Command\\NewPage\u003A\u003ArenderModel\u0028\u0029",
+            "name": "renderModel",
+            "summary": "Renders\u0020the\u0020page\u0020model\u0020with\u0020Twig.",
+            "url": "classes/Cecil-Command-NewPage.html#method_renderModel"
+        },                {
             "fqsen": "\\Cecil\\Command\\NewSite",
             "name": "NewSite",
             "summary": "NewSite\u0020command.",
