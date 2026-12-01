@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [9.33.0](https://github.com/Cecilapp/Cecil/compare/9.32.0...9.33.0)
+
+> 30 November 2026
+
+- docs(agents): CHANGELOG is generated, use release notes instead [`#2620`](https://github.com/Cecilapp/Cecil/pull/2620)
+- feat(schema): add `when` rule for conditional fields [`#2619`](https://github.com/Cecilapp/Cecil/pull/2619)
+
 #### [9.32.0](https://github.com/Cecilapp/Cecil/compare/9.31.2...9.32.0)
 
 > 30 November 2026
