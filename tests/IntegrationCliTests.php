@@ -108,6 +108,24 @@ class IntegrationCliTests extends IntegrationTests
         self::assertFileExists(Util::joinFile(__DIR__, 'demo', '_site', 'feed', 'index.html'));
     }
 
+    public function testNewPageWithModel(): void
+    {
+        exec('php ./bin/cecil new:site tests/demo -n -f', $output, $retval);
+        self::assertTrue($retval < 1);
+        $fs = new Filesystem();
+        $fs->dumpFile(Util::joinFile(__DIR__, 'demo', 'models', 'blog.md'), "---\ntitle: {{ title|yaml_encode }}\nsection: {{ section }}\n---\n");
+        exec('php ./bin/cecil new:page tests/demo --name=blog/my-post.md -n', $output, $retval);
+        self::assertTrue($retval < 1);
+        $page = (string) file_get_contents(Util::joinFile(__DIR__, 'demo', 'pages', 'blog', 'my-post.md'));
+        self::assertStringContainsString("title: 'My post'", $page);
+        self::assertStringContainsString('section: blog', $page);
+        // an invalid model fails
+        $fs->dumpFile(Util::joinFile(__DIR__, 'demo', 'models', 'default.md'), "---\ntitle: {{ unknown }}\n---\n");
+        exec('php ./bin/cecil new:page tests/demo --name=broken.md -n 2>&1', $output, $retval);
+        self::assertTrue($retval > 0);
+        self::assertFileDoesNotExist(Util::joinFile(__DIR__, 'demo', 'pages', 'broken.md'));
+    }
+
     public function testBuildVerbose(): void
     {
         exec('php ./bin/cecil new:site tests/demo --demo -n -f', $output, $retval);
