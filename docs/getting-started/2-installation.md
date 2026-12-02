@@ -2,7 +2,7 @@
 title: "Installation"
 description: "Requirements, installation methods (PHAR, standalone binary, package managers, Composer), update and troubleshooting."
 date: 2026-10-05
-updated: 2026-10-16
+updated: 2026-12-02
 -->
 # Installation
 
@@ -10,7 +10,7 @@ Cecil is distributed as a single executable file, `cecil.phar`, which runs anywh
 
 ## Requirements
 
-- [PHP](https://www.php.net/manual/install.php) 8.3+
+- [PHP](https://www.php.net/manual/install.php) 8.3+ (tested with 8.3, 8.4, 8.5 and 8.6)
 - PHP extensions: `fileinfo`, `gd` and `mbstring`
 
 Check your PHP version and loaded extensions:
