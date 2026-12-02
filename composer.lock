@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9b1b77254bb7ef35963609be32494717",
+    "content-hash": "ddf819c9229ca007d26664962415a511",
     "packages": [
         {
             "name": "benjaminhoegh/parsedown-toc",
@@ -7703,7 +7703,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-19T10:31:11+00:00"
+            "time": "2026-11-19T10:31:11+00:00",
+            "published-time": "2026-11-19T10:31:27+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -10248,7 +10249,7 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.3||^8.4||^8.5",
+        "php": "^8.3||^8.4||^8.5||^8.6",
         "ext-fileinfo": "*",
         "ext-gd": "*",
         "ext-mbstring": "*"
@@ -10258,5 +10259,5 @@
         "php": "8.3.99",
         "ext-ffi": "1.0.0"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
