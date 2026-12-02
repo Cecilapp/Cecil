@@ -22,7 +22,7 @@
     "source": "https://github.com/Cecilapp/Cecil"
   },
   "require": {
-    "php": "^8.3||^8.4||^8.5",
+    "php": "^8.3||^8.4||^8.5||^8.6",
     "ext-fileinfo": "*",
     "ext-gd": "*",
     "ext-mbstring": "*",
