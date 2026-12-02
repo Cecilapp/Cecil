@@ -2,7 +2,7 @@
 title: "Installation"
 description: "Prérequis, méthodes d’installation (PHAR, binaire autonome, gestionnaires de paquets, Composer), mise à jour et dépannage."
 date: 2026-10-05
-updated: 2026-10-16
+updated: 2026-12-02
 path: documentation/bien-demarrer/installation
 -->
 # Installation
@@ -11,7 +11,7 @@ Cecil est distribué sous la forme d’un unique fichier exécutable, `cecil.pha
 
 ## Prérequis
 
-- [PHP](https://www.php.net/manual/fr/install.php) 8.3+
+- [PHP](https://www.php.net/manual/fr/install.php) 8.3+ (testé avec 8.3, 8.4, 8.5 et 8.6)
 - Extensions PHP : `fileinfo`, `gd` et `mbstring`
 
 Vérifiez votre version de PHP et les extensions chargées :
