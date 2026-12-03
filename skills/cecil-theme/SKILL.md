@@ -52,6 +52,7 @@ Resolution rules (from `src/`):
 | Translations   | Cecil internal → `themes/<theme>/translations/` (in `theme` list order, so the **last** theme wins between themes) → site `translations/` (site wins)    |
 | Data files     | Site `data/` and each `themes/<theme>/data/` are loaded into `site.data` (theme data is loaded even if the site has no `data/` directory)                |
 | Schemas        | `themes/<theme>/schemas/` (first theme wins) → themes `pages.schema` → site `schemas/` → site `pages.schema` (site wins), field definitions replaced as a whole |
+| Schemas translations | `themes/<theme>/translations/schemas.<locale>.<ext>` (first theme wins) → site `translations/schemas.<locale>.<ext>` (site wins) |
 | Configuration  | `themes/<theme>/config.yml` overrides Cecil defaults (including default pages, generators and output formats), site config always wins (first theme wins between themes) |
 
 Consequences:
@@ -366,6 +367,7 @@ Provide at least one translation file, keyed by the source string:
 
 - File names follow `messages.<locale>.<ext>` (`yml`/`yaml`, or compiled `mo`; `.po` files are not loaded), where `<locale>` is the language locale (`fr_FR`) or its first two letters (`fr`).
 - Extract strings with `php cecil.phar util:translations:extract --locale=fr --save --theme=<name>`: the file is written to the **site** `translations/` directory (`messages.fr.yaml`), move it into `themes/<name>/translations/`.
+- If the theme has `schemas/`, translate the `label` and `description` of their fields in `translations/schemas.<locale>.yml`, keyed by the text as written in the schema (e.g. `Blocks: Blocs`): tools that edit the front matter (Cecil Desktop) show them in the language of the page (Cecil 9.35+).
 
 ## Component Themes
 
