@@ -278,42 +278,7 @@ class Twig implements RendererInterface
      */
     private function getTranslationsFormatsConfig(): array
     {
-        $formatsConfig = [];
-        foreach ((array) $this->builder->getConfig()->get('layouts.translations.formats') as $format => $config) {
-            if (\is_string($config)) {
-                $formatsConfig[$config] = [
-                    'loader' => \sprintf('Symfony\\Component\\Translation\\Loader\\%sFileLoader', ucfirst($config)),
-                    'ext' => [$config],
-                ];
-
-                continue;
-            }
-            if (!\is_array($config)) {
-                continue;
-            }
-
-            $format = \is_string($format) ? $format : ($config['name'] ?? null);
-            if (!\is_string($format) || $format === '') {
-                continue;
-            }
-
-            $extensions = [];
-            foreach ((array) ($config['ext'] ?? [$format]) as $ext) {
-                if (!\is_string($ext) || $ext === '') {
-                    continue;
-                }
-                $extensions[] = $ext;
-            }
-
-            $formatsConfig[$format] = [
-                'loader' => \is_string($config['loader'] ?? null)
-                    ? $config['loader']
-                    : \sprintf('Symfony\\Component\\Translation\\Loader\\%sFileLoader', ucfirst($format)),
-                'ext' => $extensions,
-            ];
-        }
-
-        return $formatsConfig;
+        return $this->builder->getConfig()->getTranslationsFormats();
     }
 
     /**
