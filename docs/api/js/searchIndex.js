@@ -3591,6 +3591,71 @@ Search.appendIndex(
             "summary": "Extensions\u0020of\u0020the\u0020schema\u0020files.",
             "url": "classes/Cecil-Config-SchemaLoader.html#constant_EXTENSIONS"
         },                {
+            "fqsen": "\\Cecil\\Config\\SchemaTranslator",
+            "name": "SchemaTranslator",
+            "summary": "Front\u0020matter\u0020schemas\u0020translator.",
+            "url": "classes/Cecil-Config-SchemaTranslator.html"
+        },                {
+            "fqsen": "\\Cecil\\Config\\SchemaTranslator\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "",
+            "url": "classes/Cecil-Config-SchemaTranslator.html#method___construct"
+        },                {
+            "fqsen": "\\Cecil\\Config\\SchemaTranslator\u003A\u003AtranslateSchemas\u0028\u0029",
+            "name": "translateSchemas",
+            "summary": "Returns\u0020the\u0020front\u0020matter\u0020schemas\u0020\u0028\u0060pages.schema\u0060,\u0020indexed\u0020by\u0020section\u0020or\u0020by\u0020page\u0029\u0020with\u0020the\u0020\u0060label\u0060\u0020and\u0020\u0060description\u0060\nrules\u0020of\u0020their\u0020fields\u0020translated\u0020in\u0020the\u0020given\u0020language\u0020\u0028the\u0020default\u0020language\u0020if\u0020null\u0029,\u0020recursively\u0020\u0028\u0060fields\u0060\u0020and\u0020\u0060items\u0060\u0029.",
+            "url": "classes/Cecil-Config-SchemaTranslator.html#method_translateSchemas"
+        },                {
+            "fqsen": "\\Cecil\\Config\\SchemaTranslator\u003A\u003AtranslateFields\u0028\u0029",
+            "name": "translateFields",
+            "summary": "Returns\u0020fields\u0020definitions\u0020with\u0020their\u0020\u0060label\u0060\u0020and\u0020\u0060description\u0060\u0020rules\u0020translated\u0020in\u0020the\u0020given\u0020language\n\u0028the\u0020default\u0020language\u0020if\u0020null\u0029,\u0020recursively\u0020\u0028\u0060fields\u0060\u0020and\u0020\u0060items\u0060\u0029.",
+            "url": "classes/Cecil-Config-SchemaTranslator.html#method_translateFields"
+        },                {
+            "fqsen": "\\Cecil\\Config\\SchemaTranslator\u003A\u003Atrans\u0028\u0029",
+            "name": "trans",
+            "summary": "Returns\u0020the\u0020translation\u0020of\u0020a\u0020text\u0020of\u0020a\u0020schema\u0020in\u0020the\u0020given\u0020language\u0020\u0028the\u0020default\u0020language\u0020if\u0020null\u0029,\nor\u0020the\u0020text\u0020itself\u0020if\u0020it\u0020has\u0020no\u0020translation.",
+            "url": "classes/Cecil-Config-SchemaTranslator.html#method_trans"
+        },                {
+            "fqsen": "\\Cecil\\Config\\SchemaTranslator\u003A\u003AtranslateField\u0028\u0029",
+            "name": "translateField",
+            "summary": "Translates\u0020the\u0020rules\u0020of\u0020a\u0020field\u0020definition,\u0020and\u0020of\u0020its\u0020nested\u0020fields.",
+            "url": "classes/Cecil-Config-SchemaTranslator.html#method_translateField"
+        },                {
+            "fqsen": "\\Cecil\\Config\\SchemaTranslator\u003A\u003AgetLocale\u0028\u0029",
+            "name": "getLocale",
+            "summary": "Returns\u0020the\u0020locale\u0020of\u0020a\u0020language\u003A\u0020its\u0020\u0060locale\u0060\u0020property,\u0020or\u0020its\u0020code\u0020if\u0020it\u0020is\u0020not\u0020a\u0020language\u0020of\u0020the\u0020site.",
+            "url": "classes/Cecil-Config-SchemaTranslator.html#method_getLocale"
+        },                {
+            "fqsen": "\\Cecil\\Config\\SchemaTranslator\u003A\u003AgetTranslator\u0028\u0029",
+            "name": "getTranslator",
+            "summary": "Returns\u0020the\u0020translator\u0020of\u0020a\u0020locale,\u0020with\u0020the\u0020translations\u0020of\u0020the\u0020themes\u0020and\u0020of\u0020the\u0020site.",
+            "url": "classes/Cecil-Config-SchemaTranslator.html#method_getTranslator"
+        },                {
+            "fqsen": "\\Cecil\\Config\\SchemaTranslator\u003A\u003AaddResources\u0028\u0029",
+            "name": "addResources",
+            "summary": "Adds\u0020the\u0020translation\u0020files\u0020of\u0020a\u0020locale\u0020found\u0020in\u0020a\u0020directory\u003A\u0020\u0060schemas.\u003Clocale\u003E.\u003Cext\u003E\u0060,\u0020and\u0020\u0060schemas.\u003Clanguage\u003E.\u003Cext\u003E\u0060\nfor\u0020a\u0020locale\u0020with\u0020a\u0020region\u0020\u0028ie\u003A\u0020\u0060schemas.fr.yaml\u0060,\u0020then\u0020\u0060schemas.fr_FR.yaml\u0060\u0020for\u0020\u0060fr_FR\u0060\u0029.",
+            "url": "classes/Cecil-Config-SchemaTranslator.html#method_addResources"
+        },                {
+            "fqsen": "\\Cecil\\Config\\SchemaTranslator\u003A\u003ADOMAIN",
+            "name": "DOMAIN",
+            "summary": "Domain\u0020of\u0020the\u0020translations,\u0020ie\u003A\u0020name\u0020of\u0020the\u0020translation\u0020files\u0020\u0028\u0060schemas.\u003Clocale\u003E.\u003Cext\u003E\u0060\u0029.",
+            "url": "classes/Cecil-Config-SchemaTranslator.html#constant_DOMAIN"
+        },                {
+            "fqsen": "\\Cecil\\Config\\SchemaTranslator\u003A\u003ARULES",
+            "name": "RULES",
+            "summary": "Translated\u0020rules\u0020of\u0020a\u0020field.",
+            "url": "classes/Cecil-Config-SchemaTranslator.html#constant_RULES"
+        },                {
+            "fqsen": "\\Cecil\\Config\\SchemaTranslator\u003A\u003A\u0024translators",
+            "name": "translators",
+            "summary": "",
+            "url": "classes/Cecil-Config-SchemaTranslator.html#property_translators"
+        },                {
+            "fqsen": "\\Cecil\\Config\\SchemaTranslator\u003A\u003A\u0024config",
+            "name": "config",
+            "summary": "",
+            "url": "classes/Cecil-Config-SchemaTranslator.html#property_config"
+        },                {
             "fqsen": "\\Cecil\\Config",
             "name": "Config",
             "summary": "Configuration\u0020class.",
@@ -3700,6 +3765,11 @@ Search.appendIndex(
             "name": "getTranslationsPath",
             "summary": "Returns\u0020the\u0020path\u0020of\u0020translations\u0020directory.",
             "url": "classes/Cecil-Config.html#method_getTranslationsPath"
+        },                {
+            "fqsen": "\\Cecil\\Config\u003A\u003AgetTranslationsFormats\u0028\u0029",
+            "name": "getTranslationsFormats",
+            "summary": "Returns\u0020the\u0020translations\u0020formats\u0020\u0028\u0060layouts.translations.formats\u0060\u0029\u003A\u0020the\u0020loader\u0020class\u0020and\u0020the\u0020files\u0020extensions,\u0020indexed\u0020by\u0020format.",
+            "url": "classes/Cecil-Config.html#method_getTranslationsFormats"
         },                {
             "fqsen": "\\Cecil\\Config\u003A\u003AgetTranslationsInternalPath\u0028\u0029",
             "name": "getTranslationsInternalPath",
