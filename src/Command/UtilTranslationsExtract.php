@@ -154,6 +154,8 @@ EOF
     {
         $this->reader = new TranslationReader();
         $this->reader->addLoader('yaml', new YamlFileLoader());
+        // the YAML dumper writes `.yml` files
+        $this->reader->addLoader('yml', new YamlFileLoader());
         $this->reader->addLoader('po', new PoFileLoader());
         $this->writer = new TranslationWriter();
         $this->writer->addDumper('yaml', new YamlFileDumper());
