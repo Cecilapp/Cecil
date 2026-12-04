@@ -73,4 +73,5 @@ Commandes sans page dédiée, et leurs options spécifiques :
   - `--show` : affiche les messages de traduction dans la console, sous forme de liste
   - `--save` : enregistre les messages de traduction dans le fichier de traduction
   - `--format=FORMAT` : définit le format de sortie (`yaml` par défaut, ou `po`)
+  - `--extension=EXTENSION` : définit l’extension des fichiers YAML (`yml` par défaut, ou `yaml`)
   - `--theme=THEME` : fusionne les messages de traduction d’un thème donné (ses templates et son dossier `schemas`)

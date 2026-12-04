@@ -98,7 +98,7 @@ Read more: Lire la suite
 - File names follow `messages.<locale>.<ext>`, where `<locale>` is the language `locale` (`fr_FR`) or its code (`fr`).
 - Supported formats are YAML (`yml`, `yaml`) and gettext MO (`mo`), defined in `layouts.translations.formats`; `.po` files are **not** loaded (compile them to `.mo`).
 - Theme translations (`themes/<theme>/translations/`) are merged with the site ones; site translations win.
-- Extract strings from templates with `php cecil.phar util:translations:extract --locale=fr --save` (`--show` to display, `--format=po` for gettext PO, `--theme=<name>` to merge the messages of a theme).
+- Extract strings from templates with `php cecil.phar util:translations:extract --locale=fr --save` (`--show` to display, `--format=po` for gettext PO, `--extension=yaml` for `.yaml` files instead of `.yml`, `--theme=<name>` to merge the messages of a theme; the labels and descriptions of the front matter schemas are extracted too, into `schemas.<locale>.yml`).
 - Translations are cached: the cache is refreshed when a file is updated or removed, but **not when a new file is added**; run `php cecil.phar cache:clear:translations` in that case.
 
 ## Date Localization

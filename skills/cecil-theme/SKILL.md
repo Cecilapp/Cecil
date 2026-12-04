@@ -366,7 +366,7 @@ Provide at least one translation file, keyed by the source string:
 ```
 
 - File names follow `messages.<locale>.<ext>` (`yml`/`yaml`, or compiled `mo`; `.po` files are not loaded), where `<locale>` is the language locale (`fr_FR`) or its first two letters (`fr`).
-- Extract strings with `php cecil.phar util:translations:extract --locale=fr --save --theme=<name>`: the file is written to the **site** `translations/` directory (`messages.fr.yaml`), move it into `themes/<name>/translations/`.
+- Extract strings with `php cecil.phar util:translations:extract --locale=fr --save --theme=<name>`: the file is written to the **site** `translations/` directory (`messages.fr.yml`, or `messages.fr.yaml` with `--extension=yaml`), move it into `themes/<name>/translations/`.
 - If the theme has `schemas/`, translate the `label` and `description` of their fields in `translations/schemas.<locale>.yml`, keyed by the text as written in the schema (e.g. `Blocks: Blocs`; `util:translations:extract --theme=<name>` also extracts them, into `schemas.<locale>.yml`): tools that edit the front matter (Cecil Desktop) show them in the language of the page (Cecil 9.35+).
 
 ## Component Themes

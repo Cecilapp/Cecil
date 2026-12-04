@@ -75,7 +75,7 @@ You can easily extract translations from your templates with the following comma
 php cecil.phar util:translations:extract --locale=<code> --show
 ```
 
-Use `--save` instead of (or in addition to) `--show` to save the translations to a file. The `--locale` option is required. The default output format is `yaml` (use `--format=po` for gettext PO format).
+Use `--save` instead of (or in addition to) `--show` to save the translations to a file. The `--locale` option is required. The default output format is `yaml`, saved in `.yml` files (use `--extension=yaml` for `.yaml` files, or `--format=po` for gettext PO format).
 
 The labels and descriptions of the [front matter schemas](../configuration/4-pages.md#translation-of-the-descriptions) are extracted too, into the `schemas` file (e.g. `schemas.fr.yml`).
 
