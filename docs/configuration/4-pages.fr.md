@@ -445,6 +445,12 @@ Blocks: Blocs
 - Un texte sans traduction est conservé tel qu’écrit : il n’y a pas de repli sur la langue par défaut.
 - Les traductions n’ont pas d’effet sur la génération : elles sont utilisées par les outils, via la classe `Cecil\Config\SchemaTranslator`.
 
+Les textes à traduire sont extraits par la commande [`util:translations:extract`](../commands/index.fr.md), avec les chaînes des templates :
+
+```bash
+php cecil.phar util:translations:extract --locale=fr --save
+```
+
 ## pages.converter
 
 Classe utilisée pour convertir le front matter et le corps Markdown des pages (`Cecil\Converter\Converter` par défaut).

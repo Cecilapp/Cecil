@@ -2,7 +2,7 @@
 title: "Localization"
 description: "Translate texts and localize dates in templates."
 date: 2021-05-07
-updated: 2026-10-16
+updated: 2026-12-04
 -->
 # Localization
 
@@ -76,6 +76,8 @@ php cecil.phar util:translations:extract --locale=<code> --show
 ```
 
 Use `--save` instead of (or in addition to) `--show` to save the translations to a file. The `--locale` option is required. The default output format is `yaml` (use `--format=po` for gettext PO format).
+
+The labels and descriptions of the [front matter schemas](../configuration/4-pages.md#translation-of-the-descriptions) are extracted too, into the `schemas` file (e.g. `schemas.fr.yml`).
 
 :::
 

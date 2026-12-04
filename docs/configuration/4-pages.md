@@ -445,6 +445,12 @@ Blocks: Blocs
 - A text without translation is kept as written: there is no fallback on the default language.
 - The translations have no effect on the build: they are used by the tools, through the `Cecil\Config\SchemaTranslator` class.
 
+The texts to translate are extracted by the [`util:translations:extract`](../commands/index.md) command, with the strings of the templates:
+
+```bash
+php cecil.phar util:translations:extract --locale=fr --save
+```
+
 ## pages.converter
 
 Class used to convert the front matter and the Markdown body of pages (`Cecil\Converter\Converter` by default).
