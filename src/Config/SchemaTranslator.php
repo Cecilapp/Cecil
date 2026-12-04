@@ -75,6 +75,44 @@ final class SchemaTranslator
     }
 
     /**
+     * Returns the texts to translate of the front matter schemas (`pages.schema`, indexed by section or by page):
+     * the `label` and `description` rules of their fields, recursively (`fields` and `items`), without duplicates.
+     *
+     * @param array<string, mixed> $schemas
+     *
+     * @return list<string>
+     */
+    public static function texts(array $schemas): array
+    {
+        $texts = [];
+        $collect = function (array $fields) use (&$collect, &$texts): void {
+            foreach ($fields as $field) {
+                if (!\is_array($field)) {
+                    continue;
+                }
+                foreach (self::RULES as $rule) {
+                    if (\is_string($field[$rule] ?? null) && trim($field[$rule]) !== '') {
+                        $texts[$field[$rule]] = true;
+                    }
+                }
+                if (\is_array($field['fields'] ?? null)) {
+                    $collect($field['fields']);
+                }
+                if (\is_array($field['items'] ?? null)) {
+                    $collect([$field['items']]);
+                }
+            }
+        };
+        foreach ($schemas as $fields) {
+            if (\is_array($fields)) {
+                $collect($fields);
+            }
+        }
+
+        return array_map('strval', array_keys($texts));
+    }
+
+    /**
      * Returns the translation of a text of a schema in the given language (the default language if null),
      * or the text itself if it has no translation.
      */

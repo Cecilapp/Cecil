@@ -3431,6 +3431,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Cecil-Command-UtilTranslationsExtract.html#method_extractMessages"
         },                {
+            "fqsen": "\\Cecil\\Command\\UtilTranslationsExtract\u003A\u003AextractSchemasMessages\u0028\u0029",
+            "name": "extractSchemasMessages",
+            "summary": "Adds\u0020the\u0020labels\u0020and\u0020descriptions\u0020of\u0020the\u0020front\u0020matter\u0020schemas\u0020\u0028\u0060pages.schema\u0060\u003A\u0020those\u0020of\u0020the\u0020site\u0020and\u0020of\u0020its\u0020themes\u0029\nto\u0020the\u0020catalogue,\u0020in\u0020the\u0020\u0060schemas\u0060\u0020domain,\u0020and\u0020those\u0020of\u0020the\u0020\u0060schemas\u0060\u0020directory\u0020of\u0020the\u0020given\u0020theme.",
+            "url": "classes/Cecil-Command-UtilTranslationsExtract.html#method_extractSchemasMessages"
+        },                {
             "fqsen": "\\Cecil\\Command\\UtilTranslationsExtract\u003A\u003AloadCurrentMessages\u0028\u0029",
             "name": "loadCurrentMessages",
             "summary": "",
@@ -3610,6 +3615,11 @@ Search.appendIndex(
             "name": "translateFields",
             "summary": "Returns\u0020fields\u0020definitions\u0020with\u0020their\u0020\u0060label\u0060\u0020and\u0020\u0060description\u0060\u0020rules\u0020translated\u0020in\u0020the\u0020given\u0020language\n\u0028the\u0020default\u0020language\u0020if\u0020null\u0029,\u0020recursively\u0020\u0028\u0060fields\u0060\u0020and\u0020\u0060items\u0060\u0029.",
             "url": "classes/Cecil-Config-SchemaTranslator.html#method_translateFields"
+        },                {
+            "fqsen": "\\Cecil\\Config\\SchemaTranslator\u003A\u003Atexts\u0028\u0029",
+            "name": "texts",
+            "summary": "Returns\u0020the\u0020texts\u0020to\u0020translate\u0020of\u0020the\u0020front\u0020matter\u0020schemas\u0020\u0028\u0060pages.schema\u0060,\u0020indexed\u0020by\u0020section\u0020or\u0020by\u0020page\u0029\u003A\nthe\u0020\u0060label\u0060\u0020and\u0020\u0060description\u0060\u0020rules\u0020of\u0020their\u0020fields,\u0020recursively\u0020\u0028\u0060fields\u0060\u0020and\u0020\u0060items\u0060\u0029,\u0020without\u0020duplicates.",
+            "url": "classes/Cecil-Config-SchemaTranslator.html#method_texts"
         },                {
             "fqsen": "\\Cecil\\Config\\SchemaTranslator\u003A\u003Atrans\u0028\u0029",
             "name": "trans",

@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace Cecil\Command;
 
+use Cecil\Config\SchemaLoader;
+use Cecil\Config\SchemaTranslator;
 use Cecil\Exception\RuntimeException;
 use Symfony\Bridge\Twig\Translation\TwigExtractor;
 use Symfony\Component\Console\Command\Command;
@@ -35,7 +37,8 @@ use Symfony\Component\Translation\Loader\YamlFileLoader;
 /**
  * UtilTranslationsExtract command.
  *
- * This command extracts translation strings from templates and allows saving them into a translation file.
+ * This command extracts translation strings from templates (`messages` domain) and from the labels and descriptions
+ * of the front matter schemas (`schemas` domain), and allows saving them into the translation files.
  * It can also display the extracted messages in the console.
  */
 class UtilTranslationsExtract extends AbstractCommand
@@ -49,7 +52,7 @@ class UtilTranslationsExtract extends AbstractCommand
     {
         $this
             ->setName('util:translations:extract')
-            ->setDescription('Extracts translations from templates')
+            ->setDescription('Extracts translations from templates and front matter schemas')
             ->setDefinition([
                 new InputArgument('path', InputArgument::OPTIONAL, 'Use the given path as working directory'),
                 new InputOption('locale', null, InputOption::VALUE_REQUIRED, 'Set the locale'),
@@ -60,7 +63,8 @@ class UtilTranslationsExtract extends AbstractCommand
             ])
             ->setHelp(
                 <<<'EOF'
-The <info>%command.name%</> command extracts translation strings from your templates.
+The <info>%command.name%</> command extracts translation strings from your templates, and the labels and descriptions
+of your front matter schemas (saved into the <comment>schemas</comment> translation file).
 
   <info>%command.full_name% --locale=code --show</>
   <info>%command.full_name% --locale=code --show path/to/the/working/directory</>
@@ -87,7 +91,7 @@ EOF
         $layoutsPath = $config->getLayoutsPath();
         $translationsPath = $config->getTranslationsPath();
 
-        $this->io->title('Extract translations from templates');
+        $this->io->title('Extract translations from templates and front matter schemas');
 
         $this->initTranslationComponents();
 
@@ -103,6 +107,9 @@ EOF
 
         $output->writeln('Parsing templates...');
         $extractedCatalogue = $this->extractMessages($input->getOption('locale'), $layoutsPath, 'NEW_');
+
+        $output->writeln('Parsing front matter schemas...');
+        $this->extractSchemasMessages($extractedCatalogue, $input->getOption('theme'), 'NEW_');
 
         $output->writeln('Loading translation file...');
         $currentCatalogue = $this->loadCurrentMessages($input->getOption('locale'), $translationsPath);
@@ -186,6 +193,22 @@ EOF
         return $extractedCatalogue;
     }
 
+    /**
+     * Adds the labels and descriptions of the front matter schemas (`pages.schema`: those of the site and of its themes)
+     * to the catalogue, in the `schemas` domain, and those of the `schemas` directory of the given theme.
+     */
+    private function extractSchemasMessages(MessageCatalogue $catalogue, ?string $theme, string $prefix): void
+    {
+        $config = $this->getBuilder()->getConfig();
+        $schemas = (array) ($config->get('pages.schema') ?? []);
+        if ($theme !== null) {
+            $schemas = SchemaLoader::merge(SchemaLoader::load($config->getThemeDirPath($theme, SchemaLoader::DIR)), $schemas);
+        }
+        foreach (SchemaTranslator::texts($schemas) as $text) {
+            $catalogue->set($text, $prefix . $text, SchemaTranslator::DOMAIN);
+        }
+    }
+
     private function loadCurrentMessages(string $locale, string $translationsPath): MessageCatalogue
     {
         $currentCatalogue = new MessageCatalogue($locale);
@@ -210,7 +233,11 @@ EOF
     {
         $messagesCount = 0;
         $this->io->newLine();
-        foreach ($operation->getDomains() as $domain) {
+        $domains = $operation->getDomains();
+        foreach ($domains as $domain) {
+            if (\count($domains) > 1) {
+                $this->io->section($domain);
+            }
             $newKeys = array_keys($operation->getNewMessages($domain));
             $allKeys = array_keys($operation->getMessages($domain));
             $list = array_merge(

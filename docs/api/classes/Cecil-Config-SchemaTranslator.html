@@ -274,6 +274,14 @@ A text without translation is kept as written.</p>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Cecil-Config-SchemaTranslator.html#method_texts">texts()</a>
+    <span>
+                                &nbsp;: array&lt;int, string&gt;    </span>
+</dt>
+<dd>Returns the texts to translate of the front matter schemas (`pages.schema`, indexed by section or by page):
+the `label` and `description` rules of their fields, recursively (`fields` and `items`), without duplicates.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Cecil-Config-SchemaTranslator.html#method_trans">trans()</a>
     <span>
                                 &nbsp;: string    </span>
@@ -540,6 +548,56 @@ for a locale with a region (ie: `schemas.fr.yaml`, then `schemas.fr_FR.yaml` for
         class="phpdocumentor-element
             -method
             -public
+                                    -static                    "
+>
+    <h4 class="phpdocumentor-element__name" id="method_texts">
+        texts()
+        <a href="classes/Cecil-Config-SchemaTranslator.html#method_texts" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Config/SchemaTranslator.php"><a href="files/src-config-schematranslator.html"><abbr title="src/Config/SchemaTranslator.php">SchemaTranslator.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">85</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Returns the texts to translate of the front matter schemas (`pages.schema`, indexed by section or by page):
+the `label` and `description` rules of their fields, recursively (`fields` and `items`), without duplicates.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">texts</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$schemas</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;int, string&gt;</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$schemas</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, mixed&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;int, string&gt;</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
                                                         "
 >
     <h4 class="phpdocumentor-element__name" id="method_trans">
@@ -550,7 +608,7 @@ for a locale with a region (ie: `schemas.fr.yaml`, then `schemas.fr_FR.yaml` for
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Config/SchemaTranslator.php"><a href="files/src-config-schematranslator.html"><abbr title="src/Config/SchemaTranslator.php">SchemaTranslator.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">81</span>
+    <span class="phpdocumentor-element-found-in__line">119</span>
 
     </aside>
 
@@ -721,7 +779,7 @@ rules of their fields translated in the given language (the default language if 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Config/SchemaTranslator.php"><a href="files/src-config-schematranslator.html"><abbr title="src/Config/SchemaTranslator.php">SchemaTranslator.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">160</span>
+    <span class="phpdocumentor-element-found-in__line">198</span>
 
     </aside>
 
@@ -788,7 +846,7 @@ for a locale with a region (ie: `schemas.fr.yaml`, then `schemas.fr_FR.yaml` for
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Config/SchemaTranslator.php"><a href="files/src-config-schematranslator.html"><abbr title="src/Config/SchemaTranslator.php">SchemaTranslator.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">117</span>
+    <span class="phpdocumentor-element-found-in__line">155</span>
 
     </aside>
 
@@ -837,7 +895,7 @@ for a locale with a region (ie: `schemas.fr.yaml`, then `schemas.fr_FR.yaml` for
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Config/SchemaTranslator.php"><a href="files/src-config-schematranslator.html"><abbr title="src/Config/SchemaTranslator.php">SchemaTranslator.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">129</span>
+    <span class="phpdocumentor-element-found-in__line">167</span>
 
     </aside>
 
@@ -888,7 +946,7 @@ for a locale with a region (ie: `schemas.fr.yaml`, then `schemas.fr_FR.yaml` for
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Config/SchemaTranslator.php"><a href="files/src-config-schematranslator.html"><abbr title="src/Config/SchemaTranslator.php">SchemaTranslator.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">97</span>
+    <span class="phpdocumentor-element-found-in__line">135</span>
 
     </aside>
 
@@ -969,6 +1027,7 @@ for a locale with a region (ie: `schemas.fr.yaml`, then `schemas.fr_FR.yaml` for
             <li>
                 <ul class="phpdocumentor-list -clean">
                                             <li class=""><a href="classes/Cecil-Config-SchemaTranslator.html#method___construct">__construct()</a></li>
+                                            <li class=""><a href="classes/Cecil-Config-SchemaTranslator.html#method_texts">texts()</a></li>
                                             <li class=""><a href="classes/Cecil-Config-SchemaTranslator.html#method_trans">trans()</a></li>
                                             <li class=""><a href="classes/Cecil-Config-SchemaTranslator.html#method_translateFields">translateFields()</a></li>
                                             <li class=""><a href="classes/Cecil-Config-SchemaTranslator.html#method_translateSchemas">translateSchemas()</a></li>
