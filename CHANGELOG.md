@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [9.35.0](https://github.com/Cecilapp/Cecil/compare/9.34.0...9.35.0)
+
+> 4 December 2026
+
+- feat(schema): translate labels and descriptions of front matter schemas [`#2630`](https://github.com/Cecilapp/Cecil/pull/2630)
+- docs(skills): mention PHP versions tested, including 8.6 [`#2629`](https://github.com/Cecilapp/Cecil/pull/2629)
+- docs: mention PHP versions tested, including 8.6 [`#2628`](https://github.com/Cecilapp/Cecil/pull/2628)
+- chore: add PHP 8.6 support in composer.json [`#2627`](https://github.com/Cecilapp/Cecil/pull/2627)
+- ci: add PHP 8.6 to the test matrix [`#2626`](https://github.com/Cecilapp/Cecil/pull/2626)
+- chore(vscode): remove window title setting [`fb921e8`](https://github.com/Cecilapp/Cecil/commit/fb921e838608fcf8d5b054e542e7fad4bef578bc)
+
 #### [9.34.0](https://github.com/Cecilapp/Cecil/compare/9.33.0...9.34.0)
 
 > 1 December 2026
