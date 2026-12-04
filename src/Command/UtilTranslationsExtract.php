@@ -44,6 +44,11 @@ use Symfony\Component\Translation\Loader\YamlFileLoader;
  */
 class UtilTranslationsExtract extends AbstractCommand
 {
+    /**
+     * Extensions of the YAML translation files.
+     */
+    private const array YAML_EXTENSIONS = ['yml', 'yaml'];
+
     private TranslationWriter $writer;
     private TranslationReader $reader;
     private TwigExtractor $extractor;
@@ -60,6 +65,7 @@ class UtilTranslationsExtract extends AbstractCommand
                 new InputOption('show', null, InputOption::VALUE_NONE, 'Display translation messages in the console, as a list'),
                 new InputOption('save', null, InputOption::VALUE_NONE, 'Save translation messages into the translation file'),
                 new InputOption('format', null, InputOption::VALUE_REQUIRED, 'Set the output format (yaml, po)', 'yaml'),
+                new InputOption('extension', null, InputOption::VALUE_REQUIRED, 'Set the extension of the YAML files (yml, yaml)', 'yml'),
                 new InputOption('theme', null, InputOption::VALUE_REQUIRED, 'Merge translation messages from a given theme'),
             ])
             ->setHelp(
@@ -77,6 +83,10 @@ To <comment>save</comment> translations into the translation file, run:
 To save translations into a specific <comment>format</comment>, run:
 
   <info>%command.full_name% --locale=code --save --format=po</>
+
+To save YAML translations with the <comment>extension</comment> <comment>.yaml</comment> (<comment>.yml</comment> by default), run:
+
+  <info>%command.full_name% --locale=code --save --extension=yaml</>
 
 To extract and merge translations from a specific <comment>theme</comment>, run:
 
@@ -97,6 +107,9 @@ EOF
         $this->initTranslationComponents();
 
         $this->checkOptions($input);
+
+        // YAML files written with the given extension (an existing file with the other one is read, but not replaced)
+        $this->writer->addDumper('yaml', new YamlFileDumper($input->getOption('extension')));
 
         if ($input->getOption('theme')) {
             if (!is_dir(Util::joinFile($config->getThemesPath(), $input->getOption('theme')))) {
@@ -161,14 +174,20 @@ EOF
         if (!\in_array($input->getOption('format'), $this->writer->getFormats(), true)) {
             throw new RuntimeException(\sprintf('Supported formats are: %s', implode(', ', $this->writer->getFormats())));
         }
+        if (!\in_array($input->getOption('extension'), self::YAML_EXTENSIONS, true)) {
+            throw new RuntimeException(\sprintf('Supported extensions of the YAML files are: %s', implode(', ', self::YAML_EXTENSIONS)));
+        }
+        if ($input->getOption('format') !== 'yaml' && $input->getOption('extension') !== 'yml') {
+            throw new RuntimeException('The `--extension` option only applies to the `yaml` format');
+        }
     }
 
     private function initTranslationComponents(): void
     {
         $this->reader = new TranslationReader();
-        $this->reader->addLoader('yaml', new YamlFileLoader());
-        // the YAML dumper writes `.yml` files
-        $this->reader->addLoader('yml', new YamlFileLoader());
+        foreach (self::YAML_EXTENSIONS as $extension) {
+            $this->reader->addLoader($extension, new YamlFileLoader());
+        }
         $this->reader->addLoader('po', new PoFileLoader());
         $this->writer = new TranslationWriter();
         $this->writer->addDumper('yaml', new YamlFileDumper());

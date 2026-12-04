@@ -88,6 +88,35 @@ class UtilTranslationsExtractTest extends TestCase
         self::assertSame('NEW_Cover', $this->translations('schemas.fr.yml')['Cover']);
     }
 
+    public function testYamlFilesCanBeSavedWithTheYamlExtension(): void
+    {
+        $this->fs->rename($this->path('translations/schemas.fr.yml'), $this->path('translations/schemas.fr.yaml'));
+
+        $this->execute(['--save' => true, '--extension' => 'yaml']);
+
+        self::assertFileDoesNotExist($this->path('translations/schemas.fr.yml'));
+        self::assertSame('Auteur', $this->translations('schemas.fr.yaml')['Author']); // existing translations are kept
+        self::assertArrayNotHasKey('Old', $this->translations('schemas.fr.yaml'));
+        self::assertSame(['Hello' => 'NEW_Hello'], $this->translations('messages.fr.yaml'));
+    }
+
+    public function testInvalidExtensionIsRejected(): void
+    {
+        foreach ([['--extension' => 'json'], ['--extension' => 'yaml', '--format' => 'po']] as $options) {
+            try {
+                $this->tester->execute(
+                    ['path' => $this->tmpDir, '--locale' => 'fr', '--save' => true, ...$options],
+                    ['verbosity' => OutputInterface::VERBOSITY_DEBUG]
+                );
+                self::fail('A RuntimeException should have been thrown.');
+            } catch (RuntimeException $e) {
+                self::assertStringContainsString('extension', $e->getMessage());
+            } finally {
+                putenv('CECIL_DEBUG');
+            }
+        }
+    }
+
     public function testUnknownThemeIsRejected(): void
     {
         try {

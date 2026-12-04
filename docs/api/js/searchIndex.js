@@ -3451,6 +3451,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Cecil-Command-UtilTranslationsExtract.html#method_dumpMessages"
         },                {
+            "fqsen": "\\Cecil\\Command\\UtilTranslationsExtract\u003A\u003AYAML_EXTENSIONS",
+            "name": "YAML_EXTENSIONS",
+            "summary": "Extensions\u0020of\u0020the\u0020YAML\u0020translation\u0020files.",
+            "url": "classes/Cecil-Command-UtilTranslationsExtract.html#constant_YAML_EXTENSIONS"
+        },                {
             "fqsen": "\\Cecil\\Command\\UtilTranslationsExtract\u003A\u003A\u0024writer",
             "name": "writer",
             "summary": "",
