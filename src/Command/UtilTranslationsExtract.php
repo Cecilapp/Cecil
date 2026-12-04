@@ -16,6 +16,7 @@ namespace Cecil\Command;
 use Cecil\Config\SchemaLoader;
 use Cecil\Config\SchemaTranslator;
 use Cecil\Exception\RuntimeException;
+use Cecil\Util;
 use Symfony\Bridge\Twig\Translation\TwigExtractor;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -88,7 +89,7 @@ EOF
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $config = $this->getBuilder()->getConfig();
-        $layoutsPath = $config->getLayoutsPath();
+        $layoutsPath = [$config->getLayoutsPath()];
         $translationsPath = $config->getTranslationsPath();
 
         $this->io->title('Extract translations from templates and front matter schemas');
@@ -98,8 +99,13 @@ EOF
         $this->checkOptions($input);
 
         if ($input->getOption('theme')) {
-            $layoutsPath = [$layoutsPath, $config->getThemeDirPath($input->getOption('theme'))];
+            if (!is_dir(Util::joinFile($config->getThemesPath(), $input->getOption('theme')))) {
+                throw new RuntimeException(\sprintf('The theme "%s" does not exist in the "themes" directory', $input->getOption('theme')));
+            }
+            $layoutsPath[] = $config->getThemeDirPath($input->getOption('theme'));
         }
+        // a site or a theme can have no templates (e.g. a theme with front matter schemas only)
+        $layoutsPath = array_values(array_filter($layoutsPath, 'is_dir'));
 
         $this->initTwigExtractor($layoutsPath);
 

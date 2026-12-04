@@ -14,7 +14,9 @@ declare(strict_types=1);
 namespace Cecil\Test\Unit\Command;
 
 use Cecil\Application;
+use Cecil\Exception\RuntimeException;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Yaml\Yaml;
@@ -65,6 +67,40 @@ class UtilTranslationsExtractTest extends TestCase
         $translations = $this->translations('schemas.fr.yml');
         self::assertSame('NEW_Blocks', $translations['Blocks']);
         self::assertSame('Ancien', $translations['Old']); // merged: obsolete messages are kept
+    }
+
+    public function testThemeWithoutLayoutsIsAccepted(): void
+    {
+        $this->fs->dumpFile($this->path('themes/schemas-only/schemas/index.yml'), "blocks: {type: list, label: Blocks}\n");
+
+        $this->execute(['--save' => true, '--theme' => 'schemas-only']);
+
+        self::assertSame('NEW_Blocks', $this->translations('schemas.fr.yml')['Blocks']);
+        self::assertSame(['Hello' => 'NEW_Hello'], $this->translations('messages.fr.yml'));
+    }
+
+    public function testSiteWithoutLayoutsIsAccepted(): void
+    {
+        $this->fs->remove($this->path('layouts'));
+
+        $this->execute(['--save' => true]);
+
+        self::assertSame('NEW_Cover', $this->translations('schemas.fr.yml')['Cover']);
+    }
+
+    public function testUnknownThemeIsRejected(): void
+    {
+        try {
+            $this->tester->execute(
+                ['path' => $this->tmpDir, '--locale' => 'fr', '--show' => true, '--theme' => 'unknown'],
+                ['verbosity' => OutputInterface::VERBOSITY_DEBUG]
+            );
+            self::fail('A RuntimeException should have been thrown.');
+        } catch (RuntimeException $e) {
+            self::assertStringContainsString('The theme "unknown" does not exist', $e->getMessage());
+        } finally {
+            putenv('CECIL_DEBUG');
+        }
     }
 
     public function testMessagesAreShownByDomain(): void
