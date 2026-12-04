@@ -2,7 +2,7 @@
 title: "Commands"
 description: "Reference of Cecil CLI commands and options."
 date: 2020-12-19
-updated: 2026-10-26
+updated: 2026-12-04
 weight: 6
 sortby: weight
 -->
@@ -46,7 +46,7 @@ Available commands:
   show:content               Shows content as tree
  util
   util:templates:extract     Extracts built-in templates
-  util:translations:extract  Extracts translations from templates
+  util:translations:extract  Extracts translations from templates and front matter schemas
 ```
 
 :::info
@@ -67,9 +67,10 @@ Commands without a dedicated page, and their specific options:
 - `cache:clear`: removes all cache files; `cache:clear:assets`, `cache:clear:templates` and `cache:clear:translations` remove a single cache. `cache:clear:templates --fragments` removes the templates fragments cache only.
 - `show:config`: shows the configuration in YAML format (`-k, --key=KEY` shows only the given key, in dot notation, e.g. `--key=pages.dir`); `show:content` shows the content as a tree. Both accept `-c, --config=CONFIG` to add an extra configuration file.
 - `util:templates:extract`: extracts built-in templates into the `layouts` directory (`-f, --force` overrides existing files).
-- `util:translations:extract`: extracts translations from templates, with the following options:
+- `util:translations:extract`: extracts translations from templates (`messages` file) and the labels and descriptions of the [front matter schemas](../configuration/4-pages.md#translation-of-the-descriptions) (`schemas` file), with the following options:
   - `--locale=LOCALE`: sets the locale
   - `--show`: displays translation messages in the console, as a list
   - `--save`: saves translation messages into the translation file
   - `--format=FORMAT`: sets the output format (`yaml` by default, or `po`)
-  - `--theme=THEME`: merges translation messages from a given theme
+  - `--extension=EXTENSION`: sets the extension of the YAML files (`yml` by default, or `yaml`)
+  - `--theme=THEME`: merges translation messages from a given theme (its templates and its `schemas` directory)

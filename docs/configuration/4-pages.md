@@ -2,7 +2,7 @@
 title: "Pages"
 description: "Pages directory, sorting, pagination, paths, body, default pages, generators, etc."
 date: 2021-05-07
-updated: 2026-11-30
+updated: 2026-12-04
 -->
 # Pages
 
@@ -419,6 +419,37 @@ pages:
 :::info
 With `cecil serve`, a change in a `schemas` directory rebuilds the whole site with the schemas loaded again.
 :::
+
+### Translation of the descriptions
+
+The `label` and `description` rules can be translated, for the tools that edit the front matter of a page in another language (e.g. a theme whose schemas are written in English, used by a site in French).
+
+The text of a rule, as written in the schema, is the key of its translation in a `schemas.<locale>.<ext>` file (e.g. `schemas.fr.yaml`) of the [`translations`](7-layouts.md#layouts-translations) directory of the site or of a theme: a separate domain from the `messages` of the templates.
+
+```yaml
+# themes/links/schemas/index.yml
+blocks:
+  type: list
+  label: Blocks
+  description: Blocks of the page, rendered in order.
+```
+
+```yaml
+# themes/links/translations/schemas.fr.yaml
+Blocks: Blocs
+'Blocks of the page, rendered in order.': Blocs de la page, affichés dans l’ordre.
+```
+
+- As for the templates, the `schemas.<language>.<ext>` file is also loaded for a locale with a region (`schemas.fr.yaml` for `fr_FR`).
+- The site overrides the themes, and a theme overrides the themes after it in the list.
+- A text without translation is kept as written: there is no fallback on the default language.
+- The translations have no effect on the build: they are used by the tools, through the `Cecil\Config\SchemaTranslator` class.
+
+The texts to translate are extracted by the [`util:translations:extract`](../commands/index.md) command, with the strings of the templates:
+
+```bash
+php cecil.phar util:translations:extract --locale=fr --save
+```
 
 ## pages.converter
 

@@ -499,6 +499,51 @@ class Config
     }
 
     /**
+     * Returns the translations formats (`layouts.translations.formats`): the loader class and the files extensions, indexed by format.
+     *
+     * @return array<string, array{loader: string, ext: array<string>}>
+     */
+    public function getTranslationsFormats(): array
+    {
+        $formats = [];
+        foreach ((array) $this->get('layouts.translations.formats') as $format => $config) {
+            if (\is_string($config)) {
+                $formats[$config] = [
+                    'loader' => \sprintf('Symfony\\Component\\Translation\\Loader\\%sFileLoader', ucfirst($config)),
+                    'ext'    => [$config],
+                ];
+
+                continue;
+            }
+            if (!\is_array($config)) {
+                continue;
+            }
+
+            $format = \is_string($format) ? $format : ($config['name'] ?? null);
+            if (!\is_string($format) || $format === '') {
+                continue;
+            }
+
+            $extensions = [];
+            foreach ((array) ($config['ext'] ?? [$format]) as $ext) {
+                if (!\is_string($ext) || $ext === '') {
+                    continue;
+                }
+                $extensions[] = $ext;
+            }
+
+            $formats[$format] = [
+                'loader' => \is_string($config['loader'] ?? null)
+                    ? $config['loader']
+                    : \sprintf('Symfony\\Component\\Translation\\Loader\\%sFileLoader', ucfirst($format)),
+                'ext' => $extensions,
+            ];
+        }
+
+        return $formats;
+    }
+
+    /**
      * Returns the path of internal translations directory.
      */
     public function getTranslationsInternalPath(): string

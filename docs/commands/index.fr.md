@@ -2,7 +2,7 @@
 title: "Commandes"
 description: "Référence des commandes et options de la CLI de Cecil."
 date: 2026-03-27
-updated: 2026-10-26
+updated: 2026-12-04
 weight: 6
 sortby: weight
 path: documentation/commandes
@@ -47,7 +47,7 @@ Available commands:
   show:content               Shows content as tree
  util
   util:templates:extract     Extracts built-in templates
-  util:translations:extract  Extracts translations from templates
+  util:translations:extract  Extracts translations from templates and front matter schemas
 ```
 
 :::info
@@ -68,9 +68,10 @@ Commandes sans page dédiée, et leurs options spécifiques :
 - `cache:clear` : supprime tous les fichiers de cache ; `cache:clear:assets`, `cache:clear:templates` et `cache:clear:translations` suppriment un seul cache. `cache:clear:templates --fragments` supprime uniquement le cache des fragments de templates.
 - `show:config` : affiche la configuration au format YAML (`-k, --key=KEY` affiche uniquement la clé donnée, en notation pointée, par ex. `--key=pages.dir`) ; `show:content` affiche le contenu sous forme d’arborescence. Les deux acceptent `-c, --config=CONFIG` pour ajouter un fichier de configuration supplémentaire.
 - `util:templates:extract` : extrait les templates intégrés dans le répertoire `layouts` (`-f, --force` écrase les fichiers existants).
-- `util:translations:extract` : extrait les traductions des templates, avec les options suivantes :
+- `util:translations:extract` : extrait les traductions des templates (fichier `messages`) et les labels et descriptions des [schémas du front matter](../configuration/4-pages.fr.md#traduction-des-descriptions) (fichier `schemas`), avec les options suivantes :
   - `--locale=LOCALE` : définit la locale
   - `--show` : affiche les messages de traduction dans la console, sous forme de liste
   - `--save` : enregistre les messages de traduction dans le fichier de traduction
   - `--format=FORMAT` : définit le format de sortie (`yaml` par défaut, ou `po`)
-  - `--theme=THEME` : fusionne les messages de traduction d’un thème donné
+  - `--extension=EXTENSION` : définit l’extension des fichiers YAML (`yml` par défaut, ou `yaml`)
+  - `--theme=THEME` : fusionne les messages de traduction d’un thème donné (ses templates et son dossier `schemas`)

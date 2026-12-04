@@ -13,7 +13,10 @@ declare(strict_types=1);
 
 namespace Cecil\Command;
 
+use Cecil\Config\SchemaLoader;
+use Cecil\Config\SchemaTranslator;
 use Cecil\Exception\RuntimeException;
+use Cecil\Util;
 use Symfony\Bridge\Twig\Translation\TwigExtractor;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -35,11 +38,17 @@ use Symfony\Component\Translation\Loader\YamlFileLoader;
 /**
  * UtilTranslationsExtract command.
  *
- * This command extracts translation strings from templates and allows saving them into a translation file.
+ * This command extracts translation strings from templates (`messages` domain) and from the labels and descriptions
+ * of the front matter schemas (`schemas` domain), and allows saving them into the translation files.
  * It can also display the extracted messages in the console.
  */
 class UtilTranslationsExtract extends AbstractCommand
 {
+    /**
+     * Extensions of the YAML translation files.
+     */
+    private const array YAML_EXTENSIONS = ['yml', 'yaml'];
+
     private TranslationWriter $writer;
     private TranslationReader $reader;
     private TwigExtractor $extractor;
@@ -49,18 +58,20 @@ class UtilTranslationsExtract extends AbstractCommand
     {
         $this
             ->setName('util:translations:extract')
-            ->setDescription('Extracts translations from templates')
+            ->setDescription('Extracts translations from templates and front matter schemas')
             ->setDefinition([
                 new InputArgument('path', InputArgument::OPTIONAL, 'Use the given path as working directory'),
                 new InputOption('locale', null, InputOption::VALUE_REQUIRED, 'Set the locale'),
                 new InputOption('show', null, InputOption::VALUE_NONE, 'Display translation messages in the console, as a list'),
                 new InputOption('save', null, InputOption::VALUE_NONE, 'Save translation messages into the translation file'),
                 new InputOption('format', null, InputOption::VALUE_REQUIRED, 'Set the output format (yaml, po)', 'yaml'),
+                new InputOption('extension', null, InputOption::VALUE_REQUIRED, 'Set the extension of the YAML files (yml, yaml)', 'yml'),
                 new InputOption('theme', null, InputOption::VALUE_REQUIRED, 'Merge translation messages from a given theme'),
             ])
             ->setHelp(
                 <<<'EOF'
-The <info>%command.name%</> command extracts translation strings from your templates.
+The <info>%command.name%</> command extracts translation strings from your templates, and the labels and descriptions
+of your front matter schemas (saved into the <comment>schemas</comment> translation file).
 
   <info>%command.full_name% --locale=code --show</>
   <info>%command.full_name% --locale=code --show path/to/the/working/directory</>
@@ -73,6 +84,10 @@ To save translations into a specific <comment>format</comment>, run:
 
   <info>%command.full_name% --locale=code --save --format=po</>
 
+To save YAML translations with the <comment>extension</comment> <comment>.yaml</comment> (<comment>.yml</comment> by default), run:
+
+  <info>%command.full_name% --locale=code --save --extension=yaml</>
+
 To extract and merge translations from a specific <comment>theme</comment>, run:
 
   <info>%command.full_name% --locale=code --save --theme=theme-name</>
@@ -84,18 +99,26 @@ EOF
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $config = $this->getBuilder()->getConfig();
-        $layoutsPath = $config->getLayoutsPath();
+        $layoutsPath = [$config->getLayoutsPath()];
         $translationsPath = $config->getTranslationsPath();
 
-        $this->io->title('Extract translations from templates');
+        $this->io->title('Extract translations from templates and front matter schemas');
 
         $this->initTranslationComponents();
 
         $this->checkOptions($input);
 
+        // YAML files written with the given extension (an existing file with the other one is read, but not replaced)
+        $this->writer->addDumper('yaml', new YamlFileDumper($input->getOption('extension')));
+
         if ($input->getOption('theme')) {
-            $layoutsPath = [$layoutsPath, $config->getThemeDirPath($input->getOption('theme'))];
+            if (!is_dir(Util::joinFile($config->getThemesPath(), $input->getOption('theme')))) {
+                throw new RuntimeException(\sprintf('The theme "%s" does not exist in the "themes" directory', $input->getOption('theme')));
+            }
+            $layoutsPath[] = $config->getThemeDirPath($input->getOption('theme'));
         }
+        // a site or a theme can have no templates (e.g. a theme with front matter schemas only)
+        $layoutsPath = array_values(array_filter($layoutsPath, 'is_dir'));
 
         $this->initTwigExtractor($layoutsPath);
 
@@ -103,6 +126,9 @@ EOF
 
         $output->writeln('Parsing templates...');
         $extractedCatalogue = $this->extractMessages($input->getOption('locale'), $layoutsPath, 'NEW_');
+
+        $output->writeln('Parsing front matter schemas...');
+        $this->extractSchemasMessages($extractedCatalogue, $input->getOption('theme'), 'NEW_');
 
         $output->writeln('Loading translation file...');
         $currentCatalogue = $this->loadCurrentMessages($input->getOption('locale'), $translationsPath);
@@ -148,12 +174,20 @@ EOF
         if (!\in_array($input->getOption('format'), $this->writer->getFormats(), true)) {
             throw new RuntimeException(\sprintf('Supported formats are: %s', implode(', ', $this->writer->getFormats())));
         }
+        if (!\in_array($input->getOption('extension'), self::YAML_EXTENSIONS, true)) {
+            throw new RuntimeException(\sprintf('Supported extensions of the YAML files are: %s', implode(', ', self::YAML_EXTENSIONS)));
+        }
+        if ($input->getOption('format') !== 'yaml' && $input->getOption('extension') !== 'yml') {
+            throw new RuntimeException('The `--extension` option only applies to the `yaml` format');
+        }
     }
 
     private function initTranslationComponents(): void
     {
         $this->reader = new TranslationReader();
-        $this->reader->addLoader('yaml', new YamlFileLoader());
+        foreach (self::YAML_EXTENSIONS as $extension) {
+            $this->reader->addLoader($extension, new YamlFileLoader());
+        }
         $this->reader->addLoader('po', new PoFileLoader());
         $this->writer = new TranslationWriter();
         $this->writer->addDumper('yaml', new YamlFileDumper());
@@ -184,6 +218,22 @@ EOF
         return $extractedCatalogue;
     }
 
+    /**
+     * Adds the labels and descriptions of the front matter schemas (`pages.schema`: those of the site and of its themes)
+     * to the catalogue, in the `schemas` domain, and those of the `schemas` directory of the given theme.
+     */
+    private function extractSchemasMessages(MessageCatalogue $catalogue, ?string $theme, string $prefix): void
+    {
+        $config = $this->getBuilder()->getConfig();
+        $schemas = (array) ($config->get('pages.schema') ?? []);
+        if ($theme !== null) {
+            $schemas = SchemaLoader::merge(SchemaLoader::load($config->getThemeDirPath($theme, SchemaLoader::DIR)), $schemas);
+        }
+        foreach (SchemaTranslator::texts($schemas) as $text) {
+            $catalogue->set($text, $prefix . $text, SchemaTranslator::DOMAIN);
+        }
+    }
+
     private function loadCurrentMessages(string $locale, string $translationsPath): MessageCatalogue
     {
         $currentCatalogue = new MessageCatalogue($locale);
@@ -208,7 +258,11 @@ EOF
     {
         $messagesCount = 0;
         $this->io->newLine();
-        foreach ($operation->getDomains() as $domain) {
+        $domains = $operation->getDomains();
+        foreach ($domains as $domain) {
+            if (\count($domains) > 1) {
+                $this->io->section($domain);
+            }
             $newKeys = array_keys($operation->getNewMessages($domain));
             $allKeys = array_keys($operation->getMessages($domain));
             $list = array_merge(

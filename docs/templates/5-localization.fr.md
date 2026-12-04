@@ -2,7 +2,7 @@
 title: "Localisation"
 description: "Traduisez les textes et localisez les dates dans les templates."
 date: 2026-05-26
-updated: 2026-10-16
+updated: 2026-12-04
 path: documentation/templates/localisation
 -->
 # Localisation
@@ -76,7 +76,9 @@ Vous pouvez facilement extraire les traductions de vos templates avec la command
 php cecil.phar util:translations:extract --locale=<code> --show
 ```
 
-Utilisez `--save` à la place (ou en plus) de `--show` pour enregistrer les traductions dans un fichier. L’option `--locale` est obligatoire. Le format de sortie par défaut est `yaml` (utilisez `--format=po` pour le format gettext PO).
+Utilisez `--save` à la place (ou en plus) de `--show` pour enregistrer les traductions dans un fichier. L’option `--locale` est obligatoire. Le format de sortie par défaut est `yaml`, enregistré dans des fichiers `.yml` (utilisez `--extension=yaml` pour des fichiers `.yaml`, ou `--format=po` pour le format gettext PO).
+
+Les labels et descriptions des [schémas du front matter](../configuration/4-pages.fr.md#traduction-des-descriptions) sont aussi extraits, dans le fichier `schemas` (ex. `schemas.fr.yml`).
 
 :::
 
