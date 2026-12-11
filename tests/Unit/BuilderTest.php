@@ -77,6 +77,27 @@ class BuilderTest extends TestCase
         self::assertSame(['/css/app.css', '/js/app.js'], $builder->getAssetsList());
     }
 
+    public function testAssetsListIsResetOnEachBuild(): void
+    {
+        $sourceDir = Util::joinFile(sys_get_temp_dir(), 'cecil-assets-list-' . uniqid());
+        (new Filesystem())->mkdir($sourceDir);
+        $builder = (new Builder(['baseurl' => 'https://example.com/'], new NullLogger()))->setSourceDir($sourceDir);
+
+        try {
+            $builder->addToAssetsList('/css/app.css');
+            $builder->build(['dry-run' => true]);
+
+            // assets of a previous build do not leak into the next one
+            self::assertSame([], $builder->getAssetsList());
+
+            // the deduplication index is reset too: a path seen in a previous build is listed again
+            $builder->addToAssetsList('/css/app.css');
+            self::assertSame(['/css/app.css'], $builder->getAssetsList());
+        } finally {
+            (new Filesystem())->remove($sourceDir);
+        }
+    }
+
     public function testRememberAssetTracksHitsAndMisses(): void
     {
         $builder = new Builder(['baseurl' => 'https://example.com/']);
