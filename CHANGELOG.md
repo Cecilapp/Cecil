@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [9.36.1](https://github.com/Cecilapp/Cecil/compare/9.36.0...9.36.1)
+
+> 11 December 2026
+
+- fix(generator): remove no-op SplPriorityQueue::top() call [`#2642`](https://github.com/Cecilapp/Cecil/pull/2642)
+- fix(new:page): use section model for pages in subfolders on Windows [`#2641`](https://github.com/Cecilapp/Cecil/pull/2641)
+- fix(asset): shorten the whole local path of remote assets [`#2640`](https://github.com/Cecilapp/Cecil/pull/2640)
+- fix(new:page): use section model for pages in subfolders on Windows (#2641) [`#2631`](https://github.com/Cecilapp/Cecil/issues/2631)
+- fix(asset): shorten the whole local path of remote assets (#2640) [`#2615`](https://github.com/Cecilapp/Cecil/issues/2615)
+- chore(deps): update composer dependencies [`13a02de`](https://github.com/Cecilapp/Cecil/commit/13a02de9ee05c373ebc43e6842b5006860df0c33)
+
 #### [9.36.0](https://github.com/Cecilapp/Cecil/compare/9.35.1...9.36.0)
 
 > 11 December 2026
