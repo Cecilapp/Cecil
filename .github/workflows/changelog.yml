@@ -24,7 +24,7 @@ jobs:
       - name: Install auto-changelog
         run: npm install -g auto-changelog
       - name: Run auto-changelog
-        run: auto-changelog --ignore-commit-pattern "^[Uu]pdate.*"
+        run: auto-changelog --ignore-commit-pattern "^Update CHANGELOG"
       - name: Commit changelog
         run: |
           git config --global user.name 'Arnaud Ligny'
