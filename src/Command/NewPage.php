@@ -139,12 +139,13 @@ EOF
                 }
             }
             // creates a new file
-            $model = $this->findModel(\sprintf('%s%s', empty($dirname) ? '' : $dirname . DIRECTORY_SEPARATOR, $filename));
+            $section = (string) strstr(str_replace('\\', '/', $dirname) . '/', '/', true);
+            $model = $this->findModel($section);
             $fileContent = $this->renderModel($model, [
                 'title'   => $title,
                 'date'    => $date,
                 'name'    => pathinfo($filename, PATHINFO_FILENAME),
-                'section' => (string) strstr(str_replace('\\', '/', $dirname) . '/', '/', true),
+                'section' => $section,
                 'path'    => str_replace('\\', '/', ltrim(\sprintf('%s/%s%s', $dirname, $datePrefix, $filename), '/')),
                 'site'    => $this->getBuilder()->getConfig()->export(),
             ]);
@@ -175,15 +176,15 @@ EOF
     }
 
     /**
-     * Finds the page model and returns its [name, content].
+     * Finds the page model of the section and returns its [name, content].
      *
      * @return array{name: string, content: string}
      *
      * @throws RuntimeException
      */
-    private function findModel(string $name): array
+    private function findModel(string $section): array
     {
-        $name = strstr($name, DIRECTORY_SEPARATOR, true) ?: 'default';
+        $name = $section ?: 'default';
         if (file_exists($model = Util::joinFile($this->getPath(), 'models', "$name.md"))) {
             if (false === $content = Util\File::fileGetContents($model)) {
                 throw new RuntimeException(\sprintf('Unable to read model file "%s".', $model));
