@@ -47,7 +47,7 @@ if ((empty(pathinfo($path, \PATHINFO_EXTENSION)) || $path[-1] == '/') && file_ex
 $filename = $_SERVER['DOCUMENT_ROOT'] . $path;
 
 // HTTP response: 404
-if ((realpath($filename) === false || strpos(realpath($filename), realpath($_SERVER['DOCUMENT_ROOT'])) !== 0) || !file_exists($filename) || is_dir($filename)) {
+if (!isInDocumentRoot($filename) || !is_file($filename)) {
     http_response_code(404);
 
     // favicon.ico
@@ -67,7 +67,7 @@ if ((realpath($filename) === false || strpos(realpath($filename), realpath($_SER
     $pathAsArray = explode('/', $path);
     if (\count($pathAsArray) > 2) {
         $subDir = '/' . $pathAsArray[1];
-        if (file_exists($_SERVER['DOCUMENT_ROOT'] . $subDir . ERROR_404)) {
+        if (isInDocumentRoot($_SERVER['DOCUMENT_ROOT'] . $subDir . ERROR_404)) {
             $path404 = $subDir . ERROR_404;
         }
     }
@@ -182,6 +182,18 @@ function logger(bool $return): bool
     );
 
     return $return;
+}
+
+// checks that the file exists inside the document root (prevents path traversal)
+function isInDocumentRoot(string $filename): bool
+{
+    $documentRoot = realpath($_SERVER['DOCUMENT_ROOT']);
+    $realFilename = realpath($filename);
+    if ($documentRoot === false || $realFilename === false) {
+        return false;
+    }
+
+    return str_starts_with($realFilename, rtrim($documentRoot, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR);
 }
 
 function detectSystemTimezone(): ?string
