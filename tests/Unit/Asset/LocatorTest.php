@@ -228,7 +228,7 @@ class LocatorTest extends TestCase
         ini_set('default_socket_timeout', '1');
 
         try {
-            $locator = new Locator($this->createBuilder());
+            $locator = new Locator($this->createBuilder(['assets' => ['remote' => ['allowed_hosts' => ['127.0.0.1']]]]));
 
             $this->expectException(RuntimeException::class);
             $this->expectExceptionMessage('Unable to get content of remote file');
@@ -239,6 +239,16 @@ class LocatorTest extends TestCase
                 ini_set('default_socket_timeout', (string) $previousTimeout);
             }
         }
+    }
+
+    public function testLocateRemoteRejectsNonPublicHost(): void
+    {
+        $locator = new Locator($this->createBuilder());
+
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('non-public IP address');
+
+        $locator->locate('http://169.254.169.254/latest/meta-data/iam/security-credentials/');
     }
 
     private function createBuilder(array $config = []): Builder

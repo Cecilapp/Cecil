@@ -153,6 +153,8 @@ assets:
       default: "Mozilla/5.0 …"
 ```
 
+Remote assets (and `external` pages) are not fetched from hosts resolving to a non-public IP address (loopback, private, link-local, reserved), even after a redirect; list such hosts (e.g. `localhost`) in `assets.remote.allowed_hosts` to allow them.
+
 ## Code Syntax Highlighting
 
 Fenced code blocks are highlighted at build time (`pages.body.highlight: true` by default, `false` to disable). The engine can be changed:

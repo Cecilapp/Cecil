@@ -42,7 +42,10 @@ class ExternalBody extends AbstractGenerator implements GeneratorInterface
         /** @var Page $page */
         foreach ($filteredPages as $page) {
             try {
-                $pageContent = Util\File::fileGetContents($this->resolveSource((string) $page->getVariable('external')));
+                $pageContent = Util\File::fileGetContents(
+                    $this->resolveSource((string) $page->getVariable('external')),
+                    allowedHosts: (array) ($this->builder->getConfig()->get('assets.remote.allowed_hosts') ?? [])
+                );
                 if ($pageContent === false) {
                     throw new RuntimeException(\sprintf('Unable to get external contents from "%s".', $page->getVariable('external')));
                 }

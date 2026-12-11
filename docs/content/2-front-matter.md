@@ -2,7 +2,7 @@
 title: "Front matter"
 description: "Custom and predefined page variables: menu, taxonomy, schedule, redirect, alias, output, etc."
 date: 2021-05-07
-updated: 2026-11-28
+updated: 2026-12-11
 -->
 # Front matter
 
@@ -243,7 +243,7 @@ external: "https://raw.githubusercontent.com/Cecilapp/Cecil/main/README.md"
 
 The resource can be:
 
-- a remote file, with an `http://` or `https://` URL (other schemes, like `file://` or `php://`, are not allowed);
+- a remote file, with an `http://` or `https://` URL (other schemes, like `file://` or `php://`, are not allowed), from a host resolving to a public IP address (see [`assets.remote.allowed_hosts`](../configuration/6-assets.md#assets-remote-allowed-hosts));
 - a local file, with a path relative to the site directory (e.g.: `../README.md`), that must be inside the parent directory of the site.
 
 ## excluded

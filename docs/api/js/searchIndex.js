@@ -7271,6 +7271,26 @@ Search.appendIndex(
             "summary": "file_get_contents\u0028\u0029\u0020function\u0020with\u0020error\u0020handler.",
             "url": "classes/Cecil-Util-File.html#method_fileGetContents"
         },                {
+            "fqsen": "\\Cecil\\Util\\File\u003A\u003AassertRemoteHostAllowed\u0028\u0029",
+            "name": "assertRemoteHostAllowed",
+            "summary": "Checks\u0020that\u0020the\u0020host\u0020of\u0020a\u0020remote\u0020URL\u0020is\u0020allowed\u003A\nlisted\u0020in\u0020\u0024allowedHosts,\u0020or\u0020resolving\u0020only\u0020to\u0020public\u0020IP\u0020addresses\n\u0028not\u0020loopback,\u0020private,\u0020link\u002Dlocal\u0020or\u0020reserved,\u0020like\u0020cloud\u0020metadata\u0020services\u0029.",
+            "url": "classes/Cecil-Util-File.html#method_assertRemoteHostAllowed"
+        },                {
+            "fqsen": "\\Cecil\\Util\\File\u003A\u003AresolveHost\u0028\u0029",
+            "name": "resolveHost",
+            "summary": "Returns\u0020the\u0020IP\u0020addresses\u0020\u0028IPv4\u0020and\u0020IPv6\u0029\u0020of\u0020a\u0020host.",
+            "url": "classes/Cecil-Util-File.html#method_resolveHost"
+        },                {
+            "fqsen": "\\Cecil\\Util\\File\u003A\u003AgetRedirectLocation\u0028\u0029",
+            "name": "getRedirectLocation",
+            "summary": "Returns\u0020the\u0020\u0022Location\u0022\u0020header\u0020of\u0020an\u0020HTTP\u0020redirect\u0020response,\u0020or\u0020null.",
+            "url": "classes/Cecil-Util-File.html#method_getRedirectLocation"
+        },                {
+            "fqsen": "\\Cecil\\Util\\File\u003A\u003AresolveUrl\u0028\u0029",
+            "name": "resolveUrl",
+            "summary": "Resolves\u0020a\u0020redirect\u0020location\u0020against\u0020the\u0020URL\u0020of\u0020the\u0020request.",
+            "url": "classes/Cecil-Util-File.html#method_resolveUrl"
+        },                {
             "fqsen": "\\Cecil\\Util\\File\u003A\u003AgetMediaType\u0028\u0029",
             "name": "getMediaType",
             "summary": "Returns\u0020the\u0020media\u0020type\u0020and\u0020subtype\u0020of\u0020a\u0020file.",
@@ -7295,6 +7315,11 @@ Search.appendIndex(
             "name": "isRemote",
             "summary": "Tests\u0020if\u0020a\u0020file\u0020path\u0020is\u0020remote.",
             "url": "classes/Cecil-Util-File.html#method_isRemote"
+        },                {
+            "fqsen": "\\Cecil\\Util\\File\u003A\u003AREMOTE_MAX_REDIRECTS",
+            "name": "REMOTE_MAX_REDIRECTS",
+            "summary": "Maximum\u0020number\u0020of\u0020HTTP\u0020redirects\u0020followed\u0020when\u0020fetching\u0020a\u0020remote\u0020file.",
+            "url": "classes/Cecil-Util-File.html#constant_REMOTE_MAX_REDIRECTS"
         },                {
             "fqsen": "\\Cecil\\Util\\File\u003A\u003A\u0024fs",
             "name": "fs",

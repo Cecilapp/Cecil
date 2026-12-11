@@ -151,7 +151,7 @@ Front matter is YAML by default (`pages.frontmatter` also accepts `ini`, `toml` 
 | `menu`                       | Add the page to a menu (e.g. `menu: main`, `menu: [main, footer]` or `menu: {main: {weight: 10}, footer: {name: "Short"}}`; entry name defaults to `title`) |
 | `<vocabulary>`               | Taxonomy terms, with the plural key declared in `taxonomies` (e.g. `tags: [PHP, Twig]` → `/tags/` and `/tags/php/` pages) |
 | `redirect`, `alias`          | Redirect the page to a URL; generate redirections from old paths to the page (e.g. `alias: [contact]`)    |
-| `external`                   | `http(s)` URL, or local path relative to the site (confined to its parent dir), of a file used as the page body |
+| `external`                   | `http(s)` URL (public hosts only, see `assets.remote.allowed_hosts`), or local path relative to the site (confined to its parent dir), of a file used as the page body |
 | `output`                     | Output format(s) of the page (e.g. `[html, json]`)                                                        |
 | `uglyurl`                    | `true` to output `page.html` instead of `page/index.html`                                                 |
 | `excluded`                   | `true` to hide the page from lists, sitemap and feeds (formerly `exclude`)                                |

@@ -233,6 +233,7 @@ return [
                 'modern' => 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0.3 Safari/605.1.15',
             ],
             'timeout' => 30, // HTTP timeout in seconds for remote asset downloads
+            'allowed_hosts' => [], // hosts allowed even if they resolve to a private or reserved IP address (e.g.: `localhost`)
         ],
         'images' => [
             'optimize' => false, // enables images optimization with JpegOptim, Optipng, Pngquant 2, SVGO 1, Gifsicle, cwebp, avifenc

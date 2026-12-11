@@ -217,7 +217,8 @@ class Locator
         if (str_starts_with($path, 'https://') && !\extension_loaded('openssl')) {
             throw new RuntimeException('The OpenSSL PHP extension is required to get HTTPS remote files.');
         }
-        if (false === $content = Util\File::fileGetContents($path, $userAgent, $timeout)) {
+        $allowedHosts = (array) ($this->config->get('assets.remote.allowed_hosts') ?? []);
+        if (false === $content = Util\File::fileGetContents($path, $userAgent, $timeout, $allowedHosts)) {
             throw new RuntimeException(\sprintf('Unable to get content of remote file "%s".', $path));
         }
         if (\strlen($content) <= 1) {

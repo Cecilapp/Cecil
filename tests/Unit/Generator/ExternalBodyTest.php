@@ -83,6 +83,9 @@ class ExternalBodyTest extends TestCase
             'phar wrapper' => ['phar://archive.phar/file.md'],
             'missing file' => ['missing.md'],
             'directory' => ['content'],
+            'loopback host' => ['http://127.0.0.1:9/creds'],
+            'cloud metadata host' => ['http://169.254.169.254/latest/meta-data/'],
+            'private host' => ['https://10.0.0.1/'],
         ];
     }
 

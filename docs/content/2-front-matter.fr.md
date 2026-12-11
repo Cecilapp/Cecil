@@ -2,7 +2,7 @@
 title: "Front matter"
 description: "Variables de page personnalisées et prédéfinies : menu, taxonomie, planification, redirection, alias, sortie, etc."
 date: 2026-03-27
-updated: 2026-11-28
+updated: 2026-12-11
 path: documentation/contenu/front-matter
 -->
 # Front matter
@@ -244,7 +244,7 @@ external: "https://raw.githubusercontent.com/Cecilapp/Cecil/main/README.md"
 
 La ressource peut être :
 
-- un fichier distant, avec une URL `http://` ou `https://` (les autres schémas, comme `file://` ou `php://`, ne sont pas autorisés) ;
+- un fichier distant, avec une URL `http://` ou `https://` (les autres schémas, comme `file://` ou `php://`, ne sont pas autorisés), depuis un hôte dont l’adresse IP est publique (voir [`assets.remote.allowed_hosts`](../configuration/6-assets.fr.md#assets-remote-allowed-hosts)) ;
 - un fichier local, avec un chemin relatif au répertoire du site (ex. : `../README.md`), qui doit se trouver dans le répertoire parent du site.
 
 ## excluded
