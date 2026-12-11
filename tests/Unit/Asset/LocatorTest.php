@@ -81,13 +81,57 @@ class LocatorTest extends TestCase
     {
         $url = 'https://cdn.example.com/v/t51/476101375_n.jpg?stp=dst-jpg_s100x100&' . str_repeat('param=' . str_repeat('x', 40) . '&', 10) . 'oe=6AC06BBB';
         $result = Locator::buildPathFromUrl($url);
-        $name = basename($result);
-        self::assertStringStartsWith('cdn.example.com/v/t51/', $result);
-        self::assertLessThanOrEqual(Locator::MAX_FILENAME_LENGTH, \strlen($name));
-        self::assertStringEndsWith('-' . hash('xxh32', $url) . '.jpg', $name);
+        self::assertStringStartsWith('cdn.example.com/v/t51/476101375_n', $result);
+        self::assertLessThanOrEqual(Locator::MAX_PATH_LENGTH, \strlen($result));
+        self::assertStringEndsWith('-' . hash('xxh64', $url) . '.jpg', $result);
         // stable and unique
         self::assertSame($result, Locator::buildPathFromUrl($url));
         self::assertNotSame($result, Locator::buildPathFromUrl($url . '1'));
+    }
+
+    public function testBuildPathFromUrlInstagramCdn(): void
+    {
+        // real case from #2612 / #2615
+        $url = 'https://scontent-cdg4-2.cdninstagram.com/v/t51.2885-19/46895304_480855602319062_7138451072921632768_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GMIQYwLwtL3RvbUbAAAAAABU3XBJbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=10d13b&oh=00_AfXyZ&oe=6AC06BBB';
+        $result = Locator::buildPathFromUrl($url);
+        self::assertSame(
+            'scontent-cdg4-2.cdninstagram.com/v/t51.2885-19/46895304_480855602319062_7138451-' . hash('xxh64', $url) . '.jpg',
+            $result
+        );
+        self::assertLessThanOrEqual(Locator::MAX_PATH_LENGTH, \strlen($result));
+    }
+
+    public function testBuildPathFromUrlWithLongDirectories(): void
+    {
+        $url = 'https://example.com/' . str_repeat(str_repeat('d', 40) . '/', 8) . 'image.png';
+        $result = Locator::buildPathFromUrl($url);
+        self::assertStringStartsWith('example.com/dddd', $result);
+        self::assertLessThanOrEqual(Locator::MAX_PATH_LENGTH, \strlen($result));
+        self::assertStringEndsWith('-' . hash('xxh64', $url) . '.png', $result);
+        self::assertStringNotContainsString('/-', $result);
+    }
+
+    public function testBuildPathFromUrlWithLongSegment(): void
+    {
+        // a path segment longer than the file systems limit (255 characters)
+        $url = 'https://example.com/' . str_repeat('s', 300) . '/file.js';
+        $result = Locator::buildPathFromUrl($url);
+        self::assertLessThanOrEqual(Locator::MAX_PATH_LENGTH, \strlen($result));
+        self::assertStringEndsWith('.js', $result);
+    }
+
+    public function testBuildPathFromUrlWithLongExtension(): void
+    {
+        $url = 'https://example.com/' . str_repeat('a', 120) . '.' . str_repeat('e', 50);
+        $result = Locator::buildPathFromUrl($url);
+        self::assertLessThanOrEqual(Locator::MAX_PATH_LENGTH, \strlen($result));
+        self::assertStringEndsWith('-' . hash('xxh64', $url), $result);
+    }
+
+    public function testBuildPathFromUrlShortPathUnchanged(): void
+    {
+        $url = 'https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.3.1/anchor.min.js';
+        self::assertSame('cdnjs.cloudflare.com/ajax/libs/anchor-js/4.3.1/anchor.min.js', Locator::buildPathFromUrl($url));
     }
 
     public function testBuildPathFromUrlShortQueryUnchanged(): void
