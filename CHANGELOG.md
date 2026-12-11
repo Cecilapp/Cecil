@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [9.35.1](https://github.com/Cecilapp/Cecil/compare/9.35.0...9.35.1)
+
+> 11 December 2026
+
+- Merge commit from fork [`ed74ed9`](https://github.com/Cecilapp/Cecil/commit/ed74ed93076a064ddeda22997e0425cdd095c3c1)
+
 #### [9.35.0](https://github.com/Cecilapp/Cecil/compare/9.34.0...9.35.0)
 
 > 4 December 2026
@@ -262,7 +268,14 @@ All notable changes to this project will be documented in this file. Dates are d
 
 > 19 October 2026
 
+- Update generated list pages in place instead of cloning them [`#2539`](https://github.com/Cecilapp/Cecil/pull/2539)
 - chore(deps): update intervention/image packages [`a6e3913`](https://github.com/Cecilapp/Cecil/commit/a6e3913ebb804c2dcef5646883f3f8d46c92f076)
+
+#### [9.19.1](https://github.com/Cecilapp/Cecil/compare/9.19.0...9.19.1)
+
+> 19 October 2026
+
+- Update redirect pages in place instead of cloning them [`#2538`](https://github.com/Cecilapp/Cecil/pull/2538)
 
 #### [9.19.0](https://github.com/Cecilapp/Cecil/compare/9.18.2...9.19.0)
 
@@ -624,6 +637,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore(deps): bump twig/intl-extra from 3.26.0 to 3.29.0 [`#2471`](https://github.com/Cecilapp/Cecil/pull/2471)
 - feat(feed): add dark mode support [`ef59097`](https://github.com/Cecilapp/Cecil/commit/ef5909780e624c1b85997243a591b708237c4eaa)
 - chore(deps): update twig and php-cs-fixer [`a6e060b`](https://github.com/Cecilapp/Cecil/commit/a6e060b3d541cbf1503eab7cf7c6bc20974ae0d2)
+- Update README.md [`5be79ad`](https://github.com/Cecilapp/Cecil/commit/5be79adafbcc5f0c99745ab6f1cf8b5862b70dd3)
 - chore(circleci): upgrade config to version 2.1 [`2b56a23`](https://github.com/Cecilapp/Cecil/commit/2b56a23b9afe6c94d4cb3a60fec6d0c51ddba924)
 - chore(builder): update version to 9.x-dev [`b70db29`](https://github.com/Cecilapp/Cecil/commit/b70db29686eb6b727489da94c57372b04c4807e9)
 
@@ -650,6 +664,8 @@ All notable changes to this project will be documented in this file. Dates are d
 - perf: Cache front matter format lookup [`#2460`](https://github.com/Cecilapp/Cecil/pull/2460)
 - chore: update deps [`a9c438f`](https://github.com/Cecilapp/Cecil/commit/a9c438f23d66b96bc34523e8e79b6fb7b620304a)
 - refactor(home): add recursive page listing macros [`c2c003d`](https://github.com/Cecilapp/Cecil/commit/c2c003da27cde5f450f5a006462a01a7502f062b)
+- Update all-contributors table and config [`f619e78`](https://github.com/Cecilapp/Cecil/commit/f619e78115e75f93615f91aad6aa141b0f373d57)
+- Update all-contributors docs [`459f943`](https://github.com/Cecilapp/Cecil/commit/459f9436ec0ceb7307f65ccb7045f46cba25e9d2)
 - Clarify README licensing information [`e0d643f`](https://github.com/Cecilapp/Cecil/commit/e0d643fab702740d171e5f8e319d38c4072aad6d)
 
 #### [9.1.0](https://github.com/Cecilapp/Cecil/compare/9.0.3...9.1.0)
@@ -846,6 +862,8 @@ All notable changes to this project will be documented in this file. Dates are d
 - Optimize page loader sorting path comparisons [`#2426`](https://github.com/Cecilapp/Cecil/pull/2426)
 - chore(deps): bump spatie/image-optimizer from 1.9.0 to 1.10.0 [`#2425`](https://github.com/Cecilapp/Cecil/pull/2425)
 - chore: update deps [`d9e3cc1`](https://github.com/Cecilapp/Cecil/commit/d9e3cc1aba648c0162cfd0e841391f74347fafd9)
+- Update SKILL.md [`17756a3`](https://github.com/Cecilapp/Cecil/commit/17756a37f0aeac948ab0e09d63ccb7859a4b0a37)
+- Update Scoop manifest license to EUPL-1.2 [`386d32f`](https://github.com/Cecilapp/Cecil/commit/386d32f1c9f7ac633b77033df2a7403be3b163ce)
 
 #### [8.112.1](https://github.com/Cecilapp/Cecil/compare/8.112.0...8.112.1)
 
@@ -1043,6 +1061,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - refactor: remove log file redirection from detached server start [`fa2ea99`](https://github.com/Cecilapp/Cecil/commit/fa2ea99ab6071897f767acf4dc2ed5f9659cda7c)
 - test: Make CLI tests Windows-compatible [`c4e9aaf`](https://github.com/Cecilapp/Cecil/commit/c4e9aafdc800a834115700ec3df71fc646b93c0a)
 - chore: update deps [`37281bb`](https://github.com/Cecilapp/Cecil/commit/37281bb3e6194b831916d305a7664b832d3c3105)
+- Update AGENTS.md with workflow and docs rules [`63a06a5`](https://github.com/Cecilapp/Cecil/commit/63a06a573977e53ecb212323c3b0fefdaf046fe9)
 - fix: remove explicit nohup output redirection [`1ce3c49`](https://github.com/Cecilapp/Cecil/commit/1ce3c4995f05f0e06823e74cd1d744d2c0401eb6)
 - test: skip flaky serve background test in CI [`a3358d5`](https://github.com/Cecilapp/Cecil/commit/a3358d5f5cf3fcdd2fadcbb788ba28d76e7d6ea3)
 
@@ -1089,6 +1108,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Doctor, improve cache cleanup and config validation [`#2396`](https://github.com/Cecilapp/Cecil/pull/2396)
 - feat: add commit message generation instructions for Copilot [`4b45f1f`](https://github.com/Cecilapp/Cecil/commit/4b45f1fb1c98a4fab675ec2fc4b5052acebf6ec0)
+- Update demo GIFs [`c401fd8`](https://github.com/Cecilapp/Cecil/commit/c401fd851620f7accd3c80abac6fe5c1a2278aa1)
 - doc: Update demo media assets [`c3c0717`](https://github.com/Cecilapp/Cecil/commit/c3c0717b6e508f482ea11bb2101e994056d2bacc)
 
 #### [8.99.0](https://github.com/Cecilapp/Cecil/compare/8.98.0...8.99.0)
@@ -1101,12 +1121,14 @@ All notable changes to this project will be documented in this file. Dates are d
 - Add Cecil review agent, PHP rules & PR workflow [`f6800fd`](https://github.com/Cecilapp/Cecil/commit/f6800fd1dfd9fdbdfc221785f0b53254333d2d77)
 - test: add Collection tests; bump scripts [`cbe5a71`](https://github.com/Cecilapp/Cecil/commit/cbe5a71557483812ccd14139b8620e8b05edf9c6)
 - refactor: use single Cache instance in Asset [`d6d8d0a`](https://github.com/Cecilapp/Cecil/commit/d6d8d0aa468622dac88bf3370ac7895af3ab4ffe)
+- Update README.md [`c25fa57`](https://github.com/Cecilapp/Cecil/commit/c25fa575f3817b61322291b1abcdf738730234a8)
 - Create AGENTS.md [`45ad28d`](https://github.com/Cecilapp/Cecil/commit/45ad28d2763c01c69aee1c277197c48211e9050c)
 - Delete AGENTS.md [`7ba7c7a`](https://github.com/Cecilapp/Cecil/commit/7ba7c7adb41044bd9d1b33d0468d12face2efc29)
 - refactor: rebuild missing asset cache file [`1718d9e`](https://github.com/Cecilapp/Cecil/commit/1718d9e26701503492a1bb40455a6bef8b93afa9)
 - refactor: consolidate asset cache logic [`bbadfaa`](https://github.com/Cecilapp/Cecil/commit/bbadfaa5524966af303e9e7f4fdd0c5ba041d496)
 - chore: update deps [`2ca01f8`](https://github.com/Cecilapp/Cecil/commit/2ca01f8b27868d3357c7e6a7d8394d86842af334)
 - Enhance PR response skill template [`0f2110c`](https://github.com/Cecilapp/Cecil/commit/0f2110c6de4250605397002fb2c8dc982df945c3)
+- Update dependabot.yml [`fb909f4`](https://github.com/Cecilapp/Cecil/commit/fb909f474fa8c9e0152cd9ef48ad0fa2535008cd)
 - Set review agent to strict mode and expand checks [`6473689`](https://github.com/Cecilapp/Cecil/commit/6473689978c96d1e85ca8b07222bc45b2b6b5f43)
 - Refactor release section and update sponsor links [`77f872c`](https://github.com/Cecilapp/Cecil/commit/77f872c8f2019aaa6ca7d781b7900b3c6581dca4)
 - refactor: remove ReturnTypeWillChange attributes [`d57e3a9`](https://github.com/Cecilapp/Cecil/commit/d57e3a94d2aefa446c3762b2fb9a6945b57add3f)
@@ -1163,7 +1185,9 @@ All notable changes to this project will be documented in this file. Dates are d
 
 > 25 May 2026
 
+- Update composer.json and composer.lock [`139478b`](https://github.com/Cecilapp/Cecil/commit/139478b4a1c6a5824119e03f49b2e1019228ee5e)
 - fix: Write config after mkdir and chmod subdirs [`7a7666e`](https://github.com/Cecilapp/Cecil/commit/7a7666e78a2d424ffdcaf33fc5c455b2f4857578)
+- Update cecil-newsite.png [`68dd5b4`](https://github.com/Cecilapp/Cecil/commit/68dd5b4f759560012f42e49a2fce8c99acce80f7)
 
 #### [8.94.4](https://github.com/Cecilapp/Cecil/compare/8.94.3...8.94.4)
 
@@ -1277,6 +1301,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: update deps [`f29c273`](https://github.com/Cecilapp/Cecil/commit/f29c27360e730f22de5c17a5762a12626b785a6e)
 - docs: some fix [`939d731`](https://github.com/Cecilapp/Cecil/commit/939d731e9ed6b1665962fa629c3eda6a1ffe86d9)
 - ci: remove contact info from CI commit messages [`96f5c5e`](https://github.com/Cecilapp/Cecil/commit/96f5c5e0403b3874f6e038d3a1492b50d410dc27)
+- Update blog fixture date and tags [`4cccecb`](https://github.com/Cecilapp/Cecil/commit/4cccecb7566da0cd50549a5ae2e3ce94ca2b05e1)
 
 #### [8.88.1](https://github.com/Cecilapp/Cecil/compare/8.88.0...8.88.1)
 
@@ -1389,6 +1414,12 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Improve editor handling, parsing, and output [`2c0df24`](https://github.com/Cecilapp/Cecil/commit/2c0df24b3e974675eaa88a898014776fbecb9278)
 
+#### [8.85.2](https://github.com/Cecilapp/Cecil/compare/8.85.1...8.85.2)
+
+> 23 February 2026
+
+- Update prompt messages for new:site|page creation [`#2293`](https://github.com/Cecilapp/Cecil/pull/2293)
+
 #### [8.85.1](https://github.com/Cecilapp/Cecil/compare/8.85.0...8.85.1)
 
 > 23 February 2026
@@ -1400,6 +1431,8 @@ All notable changes to this project will be documented in this file. Dates are d
 > 23 February 2026
 
 - chore(deps-dev): bump friendsofphp/php-cs-fixer from 3.94.0 to 3.94.1 [`#2319`](https://github.com/Cecilapp/Cecil/pull/2319)
+- Update Parsedown packages and converter [`0cc467d`](https://github.com/Cecilapp/Cecil/commit/0cc467d81f50f0d9ec34b550853375aa1737c169)
+- Update composer.lock [`32151e7`](https://github.com/Cecilapp/Cecil/commit/32151e778b5a780d8e597d167e1f47ae0f3dfb09)
 
 #### [8.84.1](https://github.com/Cecilapp/Cecil/compare/8.84.0...8.84.1)
 
@@ -1510,6 +1543,9 @@ All notable changes to this project will be documented in this file. Dates are d
 > 3 February 2026
 
 - Include build id in caches and expose build ID [`#2309`](https://github.com/Cecilapp/Cecil/pull/2309)
+- Update 1-Quick Start.fr.md [`859f048`](https://github.com/Cecilapp/Cecil/commit/859f048bf7a147889c223d5620a0b19f6c2e49ee)
+- Update 1-Quick Start.md [`93b7af8`](https://github.com/Cecilapp/Cecil/commit/93b7af88094bdda6aad5d5d7dc9d232fdcd97e1f)
+- Update 2-Content.md [`14f12bd`](https://github.com/Cecilapp/Cecil/commit/14f12bd9b3898f2f90c0ba93e822db05154e22c9)
 
 #### [8.80.1](https://github.com/Cecilapp/Cecil/compare/8.80.0...8.80.1)
 
@@ -1530,6 +1566,12 @@ All notable changes to this project will be documented in this file. Dates are d
 > 28 January 2026
 
 - Refactor and enhance asset preload handling [`b7eb05b`](https://github.com/Cecilapp/Cecil/commit/b7eb05bd1687d79eae9ae0fea2d6b68da28122c9)
+
+#### [8.79.5](https://github.com/Cecilapp/Cecil/compare/8.79.4...8.79.5)
+
+> 28 January 2026
+
+- Update assets target directory to empty string [`c77fab2`](https://github.com/Cecilapp/Cecil/commit/c77fab2b52890b69b571fca56692061fbc2a8bd0)
 
 #### [8.79.4](https://github.com/Cecilapp/Cecil/compare/8.79.3...8.79.4)
 
@@ -1569,6 +1611,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: update deps [`a374c29`](https://github.com/Cecilapp/Cecil/commit/a374c29379c2a424a62409c09b307a62e5dda33c)
 - feat: add URL option to desktop notifications [`2c01131`](https://github.com/Cecilapp/Cecil/commit/2c011316a921514bd528be625297cf31413c1236)
 - fix: favicon link tags for broader compatibility [`8b13d2f`](https://github.com/Cecilapp/Cecil/commit/8b13d2f2bf21716e25315f416bc7d9bb64a02ca2)
+- Update release workflow update instructions [`878eab6`](https://github.com/Cecilapp/Cecil/commit/878eab64033b19fa8533afbfc785ba2bd5484864)
 
 #### [8.79.0](https://github.com/Cecilapp/Cecil/compare/8.78.1...8.79.0)
 
@@ -1638,6 +1681,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore(deps-dev): bump friendsofphp/php-cs-fixer from 3.92.2 to 3.92.3 [`#2268`](https://github.com/Cecilapp/Cecil/pull/2268)
 - docs: minor updates [`84d9ed5`](https://github.com/Cecilapp/Cecil/commit/84d9ed5da78d91aba97602ca0a5b8919ba18d074)
 - docs: update ToC filter description [`6bb0164`](https://github.com/Cecilapp/Cecil/commit/6bb01641d4adf9e11553b8d9b121e298416305fd)
+- Update composer.lock [`f672493`](https://github.com/Cecilapp/Cecil/commit/f672493c77c47c48903ba7a8ddb7076fd760b08e)
 - chore: update deps [`a260d6a`](https://github.com/Cecilapp/Cecil/commit/a260d6a4912c7c00d8a700efda408134d7004c6a)
 - fix CI [`33dd992`](https://github.com/Cecilapp/Cecil/commit/33dd992cba9fa2db2b5f8614bcd954b30bcc1c01)
 
@@ -1670,7 +1714,12 @@ All notable changes to this project will be documented in this file. Dates are d
 
 > 13 December 2025
 
+- Update 3-Templates.md [`17cf279`](https://github.com/Cecilapp/Cecil/commit/17cf279afca4ebb0e113ad650d332653da4a22c7)
+- Update 4-Configuration.md [`4adef6d`](https://github.com/Cecilapp/Cecil/commit/4adef6db9187442ea5a8b7a5ba2a565a67d46321)
+- Update 3-Templates.md [`30cadaf`](https://github.com/Cecilapp/Cecil/commit/30cadaf525b7749b7e8ac99f7ad17316a2b420e2)
+- Update 4-Configuration.md [`dd0a319`](https://github.com/Cecilapp/Cecil/commit/dd0a3199f76fb6f176fd2ba99ee6b5376617caa9)
 - fix: template resolution order for section pages [`4b6869c`](https://github.com/Cecilapp/Cecil/commit/4b6869c012d36df1f27295fa15c4f413bc056ea1)
+- Update 3-Templates.md [`a6a07f1`](https://github.com/Cecilapp/Cecil/commit/a6a07f1fd05263fb368d7c12094d0a65c1e7f996)
 
 #### [8.75.0](https://github.com/Cecilapp/Cecil/compare/8.74.1...8.75.0)
 
@@ -1699,6 +1748,8 @@ All notable changes to this project will be documented in this file. Dates are d
 - fix docs markdown [`e7fd6e1`](https://github.com/Cecilapp/Cecil/commit/e7fd6e13a95ad55f60fa2184ef1d7f8f46a41fe4)
 - refactor: better code [`16a8bc3`](https://github.com/Cecilapp/Cecil/commit/16a8bc31c68192883fba854c3de8d650015e0e42)
 - chore: update deps [`1e2dfb3`](https://github.com/Cecilapp/Cecil/commit/1e2dfb330b737d7b126af063c4b191292c679093)
+- Update 2-Content.md [`ed034b1`](https://github.com/Cecilapp/Cecil/commit/ed034b17e6ae115360767531ac25cd293155b60f)
+- Update 3-Templates.md [`d122a4a`](https://github.com/Cecilapp/Cecil/commit/d122a4a44a7fb54fcda3019339751acd8804b915)
 
 #### [8.73.0](https://github.com/Cecilapp/Cecil/compare/8.72.3...8.73.0)
 
@@ -1709,8 +1760,12 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore(deps): bump actions/checkout from 5 to 6 [`#2251`](https://github.com/Cecilapp/Cecil/pull/2251)
 - chore(deps-dev): bump friendsofphp/php-cs-fixer from 3.89.2 to 3.90.0 [`#2250`](https://github.com/Cecilapp/Cecil/pull/2250)
 - chore: update deps [`e13cf79`](https://github.com/Cecilapp/Cecil/commit/e13cf79ae5f0bb55d26ab045f42045725758f606)
+- Update 1-Quick Start.md [`5b229d1`](https://github.com/Cecilapp/Cecil/commit/5b229d1500bd3795af857d3ccdfad52a1f144e89)
+- Update 1-Quick Start.fr.md [`79c373b`](https://github.com/Cecilapp/Cecil/commit/79c373b4f146f2c5c8d57c933e56c35bdc300aaf)
 - chore: update deps [`fdb471c`](https://github.com/Cecilapp/Cecil/commit/fdb471c2722125c9dd88e8b9f08fee3c37cbb989)
 - test: update video asset URLs in test fixture [`a7bd1a9`](https://github.com/Cecilapp/Cecil/commit/a7bd1a94c6210101d44b3ddfef0d7e6a081e19f0)
+- Update continuous-integration.yml [`de3aa8e`](https://github.com/Cecilapp/Cecil/commit/de3aa8e8031775b3cf44dbe903d4985b0db84c03)
+- Update continuous-integration.yml [`1044058`](https://github.com/Cecilapp/Cecil/commit/1044058647080bfda958b97e49e9e32d6364dd62)
 - feat: Add label option to language switcher [`99be560`](https://github.com/Cecilapp/Cecil/commit/99be560a15f8b62d1e3eb74a61e58f9d9fa39c6b)
 - chore: update composer lock [`d5727be`](https://github.com/Cecilapp/Cecil/commit/d5727becb0b5acf0d162d0ca47d0c188d0ac24c8)
 - Add PHP 8.5 support in composer.json [`0bbdc6d`](https://github.com/Cecilapp/Cecil/commit/0bbdc6d10ce4edb2e2b806ae2243ab8f2c958a98)
@@ -1753,6 +1808,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - feat: pixels density support for responsive images [`#2244`](https://github.com/Cecilapp/Cecil/pull/2244)
 - chore: update deps [`c5d9f5e`](https://github.com/Cecilapp/Cecil/commit/c5d9f5ef9aa74813957014f15c69ce8a2a157581)
+- Update .php-cs-fixer.php [`cc3fad1`](https://github.com/Cecilapp/Cecil/commit/cc3fad18a105fc6aaebbcf2acf7eefc49c7b0974)
 
 #### [8.70.5](https://github.com/Cecilapp/Cecil/compare/8.70.4...8.70.5)
 
@@ -1787,6 +1843,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore(deps): bump actions/upload-artifact from 6 to 7 [`#2323`](https://github.com/Cecilapp/Cecil/pull/2323)
 - chore(deps): bump actions/attest-build-provenance from 3 to 4 [`#2322`](https://github.com/Cecilapp/Cecil/pull/2322)
 - chore(deps-dev): bump phpstan/phpstan from 2.1.39 to 2.1.40 [`#2320`](https://github.com/Cecilapp/Cecil/pull/2320)
+- Update prompt messages for new:site|page creation [`#2293`](https://github.com/Cecilapp/Cecil/pull/2293)
 - chore(deps-dev): bump friendsofphp/php-cs-fixer from 3.94.0 to 3.94.1 [`#2319`](https://github.com/Cecilapp/Cecil/pull/2319)
 - chore(deps-dev): bump friendsofphp/php-cs-fixer from 3.93.1 to 3.94.0 [`#2318`](https://github.com/Cecilapp/Cecil/pull/2318)
 - Fix asset de-duplication and ensure temp directory exists [`#2315`](https://github.com/Cecilapp/Cecil/pull/2315)
@@ -1859,17 +1916,24 @@ All notable changes to this project will be documented in this file. Dates are d
 - feat: add video support to html function [`dc3f7ed`](https://github.com/Cecilapp/Cecil/commit/dc3f7ed6e54ef3159c4106f777a20e19d4534faf)
 - Add Copilot instructions file [`e433745`](https://github.com/Cecilapp/Cecil/commit/e43374570299398945fea43d2e77c2ef4f2e6010)
 - fix: temporary downgrade league/uri [`2cbc4b0`](https://github.com/Cecilapp/Cecil/commit/2cbc4b05dd1a4ef6f8b3be0ea927c53024f45727)
+- Update Parsedown packages and converter [`0cc467d`](https://github.com/Cecilapp/Cecil/commit/0cc467d81f50f0d9ec34b550853375aa1737c169)
 - doc: minor changes [`1cc28f2`](https://github.com/Cecilapp/Cecil/commit/1cc28f20960c574b0f8b815572ea7174fc305a24)
 - fix: do not stop render html() if SVG [`df0d17b`](https://github.com/Cecilapp/Cecil/commit/df0d17bdd3a1e3e42fc3fabbb7a65ff0a89ef984)
 - chore: update deps [`c6b04bb`](https://github.com/Cecilapp/Cecil/commit/c6b04bb8c596e867d526c859dad8f446712685c3)
 - Add PHP development skill guide [`e78ea37`](https://github.com/Cecilapp/Cecil/commit/e78ea37a0ce0e4bf6b098de911cfc0ea754262a2)
 - chore: update deps [`eef8ca4`](https://github.com/Cecilapp/Cecil/commit/eef8ca443d5bc52796c1546637ac3cd7bcda2035)
+- Update 3-Templates.md [`17cf279`](https://github.com/Cecilapp/Cecil/commit/17cf279afca4ebb0e113ad650d332653da4a22c7)
 - refactor: normalize cache keys in templates [`a431b37`](https://github.com/Cecilapp/Cecil/commit/a431b37cf5049a52365cc5e75660ff55e01b83b0)
 - refactor: centralize TMP_DIR in Builder [`b83f650`](https://github.com/Cecilapp/Cecil/commit/b83f65051e4bd6516c032fe39bdfb91a069226eb)
 - chore: update deps [`6465fef`](https://github.com/Cecilapp/Cecil/commit/6465fef154a3760f827abf8a640cb1ff4501a215)
 - chore: update deps [`c5d9f5e`](https://github.com/Cecilapp/Cecil/commit/c5d9f5ef9aa74813957014f15c69ce8a2a157581)
+- Update 4-Configuration.md [`4adef6d`](https://github.com/Cecilapp/Cecil/commit/4adef6db9187442ea5a8b7a5ba2a565a67d46321)
 - fix: better way to handle image formats [`c42ddc3`](https://github.com/Cecilapp/Cecil/commit/c42ddc35a6a68f659867a381bad496b5d2ce744b)
 - docs: clarify showable pages [`d08f2d8`](https://github.com/Cecilapp/Cecil/commit/d08f2d8cd0f73591bb38be9e9315e1fb303e9667)
+- Update 3-Templates.md [`30cadaf`](https://github.com/Cecilapp/Cecil/commit/30cadaf525b7749b7e8ac99f7ad17316a2b420e2)
+- Update 1-Quick Start.md [`5b229d1`](https://github.com/Cecilapp/Cecil/commit/5b229d1500bd3795af857d3ccdfad52a1f144e89)
+- Update 1-Quick Start.fr.md [`79c373b`](https://github.com/Cecilapp/Cecil/commit/79c373b4f146f2c5c8d57c933e56c35bdc300aaf)
+- Update composer.lock [`32151e7`](https://github.com/Cecilapp/Cecil/commit/32151e778b5a780d8e597d167e1f47ae0f3dfb09)
 - chore: update deps [`f502cee`](https://github.com/Cecilapp/Cecil/commit/f502cee0804138d08aad1ea398e9f0b2cce61b89)
 - refactor: add site.build and switch cache keys [`669b5aa`](https://github.com/Cecilapp/Cecil/commit/669b5aace7aef450f5a9433ad2e5e5fe45cc3bdc)
 - feat: add support of Dailymotion embed [`3fa5154`](https://github.com/Cecilapp/Cecil/commit/3fa5154d9cab4ea7401917355273925e1ff35b6a)
@@ -1907,14 +1971,17 @@ All notable changes to this project will be documented in this file. Dates are d
 - Add isMissing() helper to Asset [`5abb967`](https://github.com/Cecilapp/Cecil/commit/5abb967634bf78e4de9c603b47a21116a52306c2)
 - chore: update deps [`6a3cdfc`](https://github.com/Cecilapp/Cecil/commit/6a3cdfc47da34661ed45ec4a0e39138f2c7cec48)
 - chore: update deps [`a374c29`](https://github.com/Cecilapp/Cecil/commit/a374c29379c2a424a62409c09b307a62e5dda33c)
+- Update composer.lock [`f672493`](https://github.com/Cecilapp/Cecil/commit/f672493c77c47c48903ba7a8ddb7076fd760b08e)
 - Support alpha/beta tags and mark prereleases [`4f38b8a`](https://github.com/Cecilapp/Cecil/commit/4f38b8a992a5838eed1611e8313a590a1fb1971c)
 - chore: update deps [`db74b6d`](https://github.com/Cecilapp/Cecil/commit/db74b6d6ecf6856407ddf41d5a4b225906ad04ee)
 - fix: refine image resize logic in Asset class [`739cf18`](https://github.com/Cecilapp/Cecil/commit/739cf188148d38799e1341a1433423a258367526)
 - chore: update deps [`0b11581`](https://github.com/Cecilapp/Cecil/commit/0b115818bf91b0dc44519ae403e23c3e00b5fb71)
+- Update 4-Configuration.md [`dd0a319`](https://github.com/Cecilapp/Cecil/commit/dd0a3199f76fb6f176fd2ba99ee6b5376617caa9)
 - test: update video asset URLs in test fixture [`a7bd1a9`](https://github.com/Cecilapp/Cecil/commit/a7bd1a94c6210101d44b3ddfef0d7e6a081e19f0)
 - refactor: sort srcset images [`c8652ec`](https://github.com/Cecilapp/Cecil/commit/c8652ec36531dfa7598b96e713dd8ac6e2f9165f)
 - chore: Skip git user config; append on-behalf note [`69a1773`](https://github.com/Cecilapp/Cecil/commit/69a17730c1ff628acda34fb85b14478d6d46ca9e)
 - fix: template resolution order for section pages [`4b6869c`](https://github.com/Cecilapp/Cecil/commit/4b6869c012d36df1f27295fa15c4f413bc056ea1)
+- Update 3-Templates.md [`a6a07f1`](https://github.com/Cecilapp/Cecil/commit/a6a07f1fd05263fb368d7c12094d0a65c1e7f996)
 - chore: update translations [`95493c3`](https://github.com/Cecilapp/Cecil/commit/95493c30351882aadb20fb7783e6b884486843ea)
 - doc: update deployment docs for PHP version [`896557e`](https://github.com/Cecilapp/Cecil/commit/896557e92e5ddf2d8bd3644f497058e5c6e0bab7)
 - fix: add 'cover' Twig filter as alias for 'resize' [`04232a4`](https://github.com/Cecilapp/Cecil/commit/04232a4973b7acb8c5af8f882de03265e31ad2b5)
@@ -1933,35 +2000,52 @@ All notable changes to this project will be documented in this file. Dates are d
 - Use GitHub Actions actor for git config [`f5eca82`](https://github.com/Cecilapp/Cecil/commit/f5eca82b5c141f435bece8200400d55b16cbb80b)
 - Require pages.parallel for pcntl-based conversion [`d32e30e`](https://github.com/Cecilapp/Cecil/commit/d32e30eebfda3facaad58698876912795cf207aa)
 - chore: cleaning code [`9cfdf4a`](https://github.com/Cecilapp/Cecil/commit/9cfdf4a0d2b127737287c7deca09e0c151793648)
+- Update continuous-integration.yml [`de3aa8e`](https://github.com/Cecilapp/Cecil/commit/de3aa8e8031775b3cf44dbe903d4985b0db84c03)
+- Update continuous-integration.yml [`1044058`](https://github.com/Cecilapp/Cecil/commit/1044058647080bfda958b97e49e9e32d6364dd62)
 - fix: html function [`cb61595`](https://github.com/Cecilapp/Cecil/commit/cb615950a98d851b90557bfcbc8de24b4567dc1f)
+- Update .php-cs-fixer.php [`cc3fad1`](https://github.com/Cecilapp/Cecil/commit/cc3fad18a105fc6aaebbcf2acf7eefc49c7b0974)
 - docs: Format robots.txt example in docs [`6d6244f`](https://github.com/Cecilapp/Cecil/commit/6d6244f1736a2c58c2cf8b75bf3889ec7ed7e354)
 - chore: Tidy Twig templates: trim whitespace [`6b1c0b8`](https://github.com/Cecilapp/Cecil/commit/6b1c0b8c54811fe2f552c9382a021de96ad687db)
 - Fix remote asset caching logic [`d70b685`](https://github.com/Cecilapp/Cecil/commit/d70b685526048f2c08ac1addaff7526911bfeb75)
 - Modify cecil-build.sh for new hosting and caching [`54f6655`](https://github.com/Cecilapp/Cecil/commit/54f665530a6a33befb1cae71368c4f4d80c5135d)
 - fix: add lazy loading to embedded iframes [`91d765a`](https://github.com/Cecilapp/Cecil/commit/91d765a813152af547e7ee0969d9773920b142e2)
 - feat: Add label option to language switcher [`99be560`](https://github.com/Cecilapp/Cecil/commit/99be560a15f8b62d1e3eb74a61e58f9d9fa39c6b)
+- Update deploy-documentation.sh [`f021d51`](https://github.com/Cecilapp/Cecil/commit/f021d51434425a85a21d401ad79954c43453840c)
 - Use GitHub Actions env vars for git config [`83cbe57`](https://github.com/Cecilapp/Cecil/commit/83cbe57f28e28127f89160730500fa647898ee4d)
 - fix: Handle root path parse_url results [`935fb9b`](https://github.com/Cecilapp/Cecil/commit/935fb9b0b65a04177d880bb0edf13c2fd3b4e1c6)
 - Use xxh128 for asset hashing [`57f7e8f`](https://github.com/Cecilapp/Cecil/commit/57f7e8fcca3d0c9978f47461e283f73b8676181c)
 - Change default hash algo to xxh128 [`d09987e`](https://github.com/Cecilapp/Cecil/commit/d09987e72833389527f98819a27b1dbf37882b35)
 - refactor: use Adler-32 hash for build ID [`36b9b2d`](https://github.com/Cecilapp/Cecil/commit/36b9b2d2cca9b79a9dcfdbbfc8adce64e346103f)
+- Update 1-Quick Start.fr.md [`859f048`](https://github.com/Cecilapp/Cecil/commit/859f048bf7a147889c223d5620a0b19f6c2e49ee)
+- Update 1-Quick Start.md [`93b7af8`](https://github.com/Cecilapp/Cecil/commit/93b7af88094bdda6aad5d5d7dc9d232fdcd97e1f)
 - chore: update deps [`a260d6a`](https://github.com/Cecilapp/Cecil/commit/a260d6a4912c7c00d8a700efda408134d7004c6a)
 - refactor: better code [`16a8bc3`](https://github.com/Cecilapp/Cecil/commit/16a8bc31c68192883fba854c3de8d650015e0e42)
 - chore: update deps [`1e2dfb3`](https://github.com/Cecilapp/Cecil/commit/1e2dfb330b737d7b126af063c4b191292c679093)
 - refactor: cleaning code [`41c18e9`](https://github.com/Cecilapp/Cecil/commit/41c18e91e742158bb901e1c2c7daff274069faa4)
+- Update deploy-documentation.sh [`ee58873`](https://github.com/Cecilapp/Cecil/commit/ee588736abda5642e92eb5a1f607ce2226788441)
 - fix: favicon link tags for broader compatibility [`8b13d2f`](https://github.com/Cecilapp/Cecil/commit/8b13d2f2bf21716e25315f416bc7d9bb64a02ca2)
 - Add condition for GitLab CI environment [`2d4ce94`](https://github.com/Cecilapp/Cecil/commit/2d4ce944f915763da4f2d177a375cbfc33708b15)
 - Use cecil-preview for preview Formula [`7560b6e`](https://github.com/Cecilapp/Cecil/commit/7560b6e765e8ac408751628157d0865d82603b59)
 - fix Cache getFile [`c0ff729`](https://github.com/Cecilapp/Cecil/commit/c0ff7291d896e8e4945822ba05133e21bc9150ed)
 - Remove MD5 mention from Asset hash comment [`883785c`](https://github.com/Cecilapp/Cecil/commit/883785c412f488c9178bd4a3d00c40f9e7154969)
 - Use xxh128 for ETag hashing [`2b38091`](https://github.com/Cecilapp/Cecil/commit/2b380919d41d24b9e0605fab8f19b277d02d21e7)
+- Update 2-Content.md [`14f12bd`](https://github.com/Cecilapp/Cecil/commit/14f12bd9b3898f2f90c0ba93e822db05154e22c9)
+- Update assets target directory to empty string [`c77fab2`](https://github.com/Cecilapp/Cecil/commit/c77fab2b52890b69b571fca56692061fbc2a8bd0)
+- Update release workflow update instructions [`878eab6`](https://github.com/Cecilapp/Cecil/commit/878eab64033b19fa8533afbfc785ba2bd5484864)
 - fix CI [`33dd992`](https://github.com/Cecilapp/Cecil/commit/33dd992cba9fa2db2b5f8614bcd954b30bcc1c01)
 - chore: rollback "@"... [`a65903c`](https://github.com/Cecilapp/Cecil/commit/a65903cb656b7abae3ce776ec1fa807e6d76e3ac)
+- Update 2-Content.md [`ed034b1`](https://github.com/Cecilapp/Cecil/commit/ed034b17e6ae115360767531ac25cd293155b60f)
+- Update 3-Templates.md [`d122a4a`](https://github.com/Cecilapp/Cecil/commit/d122a4a44a7fb54fcda3019339751acd8804b915)
 - chore: update composer lock [`d5727be`](https://github.com/Cecilapp/Cecil/commit/d5727becb0b5acf0d162d0ca47d0c188d0ac24c8)
 - Add PHP 8.5 support in composer.json [`0bbdc6d`](https://github.com/Cecilapp/Cecil/commit/0bbdc6d10ce4edb2e2b806ae2243ab8f2c958a98)
 - chore: update dev deps [`0a9706c`](https://github.com/Cecilapp/Cecil/commit/0a9706c312f655bac975310c4c554ccd36b0ea6f)
 - fix: embed no cookies YouTube video [`9547461`](https://github.com/Cecilapp/Cecil/commit/9547461d25574d2964fc378d56268a27c2ac411a)
 - fix: minor regression [`2a58b89`](https://github.com/Cecilapp/Cecil/commit/2a58b898abb79201a34d1481dd2530e23e9d0812)
+- Update deploy-documentation.sh [`407750d`](https://github.com/Cecilapp/Cecil/commit/407750d4390d8418999f1856053d5b50e9365320)
+- Update deploy-documentation.sh [`a08a204`](https://github.com/Cecilapp/Cecil/commit/a08a204da41204ff738727ad9a935c71f80bcd80)
+- Update deploy-documentation.sh [`61408a9`](https://github.com/Cecilapp/Cecil/commit/61408a97142a8bdb1151d73501841d4be55ef98e)
+- Update deploy-documentation.sh [`506435e`](https://github.com/Cecilapp/Cecil/commit/506435e0d844de813c3ddfaac42186ee58355684)
+- Update deploy-documentation.sh [`e57ce26`](https://github.com/Cecilapp/Cecil/commit/e57ce260170c6b5092a70422928064fff3e2f18d)
 - Remove debug log when adding assets [`be5969e`](https://github.com/Cecilapp/Cecil/commit/be5969e14ddd417b58259fd10d3336aa669292d8)
 - Add Last-Modified header for served files [`8d9ba2c`](https://github.com/Cecilapp/Cecil/commit/8d9ba2c29d73d1f38b642e0b0d20faade4d6b35f)
 - Remove PHIVE installation option from Quick Start [`58477cd`](https://github.com/Cecilapp/Cecil/commit/58477cdf5e0a079dd40170173cecb1ed86040f4a)
@@ -2007,6 +2091,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - refactor: better error/warning messages [`9e6b455`](https://github.com/Cecilapp/Cecil/commit/9e6b455d71c3525b7ccfe252e076bf704b7ee7e7)
 - chore: update deps [`470baf6`](https://github.com/Cecilapp/Cecil/commit/470baf6d522d49e7a2a8988288bde9290c82c6b9)
 - docs: update deploy page [`c204d88`](https://github.com/Cecilapp/Cecil/commit/c204d884f3609cc7eb8e21ff4cb6aeeb63da4f1f)
+- Update 4-Configuration.md [`f843998`](https://github.com/Cecilapp/Cecil/commit/f843998800778272072d9391bd7a3425c82cd9a5)
 - fix: SAPI warning message [`b270353`](https://github.com/Cecilapp/Cecil/commit/b27035366e560b3310b2fd8db140c7a35c213cf1)
 
 #### [8.68.0](https://github.com/Cecilapp/Cecil/compare/8.67.0...8.68.0)
@@ -2022,6 +2107,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - feat: add support of video to static files load [`bd20b09`](https://github.com/Cecilapp/Cecil/commit/bd20b09a9b6abe31e513ea4b6d04fc2afedcceee)
 - chore: update deps [`a8b7c9d`](https://github.com/Cecilapp/Cecil/commit/a8b7c9de2bbd404d7c47c4f0dd2b43ef74fb5b70)
 - refactor: minor changes [`0d8ca4c`](https://github.com/Cecilapp/Cecil/commit/0d8ca4cb1ae9125651b30b68339856d2916e12a7)
+- Update 3-Templates.md [`27fc9ec`](https://github.com/Cecilapp/Cecil/commit/27fc9ec3973927c14a5f2915bf37663de5be3a47)
 
 #### [8.66.6](https://github.com/Cecilapp/Cecil/compare/8.66.5...8.66.6)
 
@@ -2051,6 +2137,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: update deps [`4ccc4ce`](https://github.com/Cecilapp/Cecil/commit/4ccc4ce999de71b45a0de5e5bfe581776e70322e)
 - ci: quicker clone? [`3ea2464`](https://github.com/Cecilapp/Cecil/commit/3ea24640df2988f94b5d69cf62bdfab91a0c932a)
 - ci: update release actions [`1f1b860`](https://github.com/Cecilapp/Cecil/commit/1f1b8601d84f58186e5ec4ef1734b03122aae681)
+- Update deploy-release.sh [`79413b4`](https://github.com/Cecilapp/Cecil/commit/79413b49938770db1e6a4a01724b63ca5ee91259)
 
 #### [8.66.2](https://github.com/Cecilapp/Cecil/compare/8.66.1...8.66.2)
 
@@ -2078,6 +2165,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - ci: rollback [`0353f35`](https://github.com/Cecilapp/Cecil/commit/0353f358005e0001c609ef77d65131186721e09a)
 - ci: test bis [`0d3ee8f`](https://github.com/Cecilapp/Cecil/commit/0d3ee8f3daa6001b9fffdcaea09e2228ab53c831)
 - ci: GPG_SIGNATURE [`8815d1a`](https://github.com/Cecilapp/Cecil/commit/8815d1ab50851c621ca49ae7a0c74cfb49098763)
+- Update release.yml [`b15bd0c`](https://github.com/Cecilapp/Cecil/commit/b15bd0cf934681a68c07e1a4fce1153d389207c9)
 
 #### [8.66.0](https://github.com/Cecilapp/Cecil/compare/8.65.3...8.66.0)
 
@@ -2087,10 +2175,19 @@ All notable changes to this project will be documented in this file. Dates are d
 - feat: add Twig string filters [`c6c94d7`](https://github.com/Cecilapp/Cecil/commit/c6c94d7ee9764478928f8444c27569863d4fd902)
 - Delete .travis.yml.disabled [`5109290`](https://github.com/Cecilapp/Cecil/commit/510929095fd000329dea1d0232b41c8cdb2ac166)
 - ci: remove Vercel libs [`a689391`](https://github.com/Cecilapp/Cecil/commit/a689391c063d62bdbbafaf0d865eac4592076909)
+- Update cecil-build.sh [`48e1dbd`](https://github.com/Cecilapp/Cecil/commit/48e1dbd833d6da32ee5b747ed0ce13029cb2d116)
+- Update cecil-build.sh [`699a039`](https://github.com/Cecilapp/Cecil/commit/699a039bbb66ba1f7a183fba7cc24dd05897facd)
 - Delete .github/tap-release.yaml [`2df0c2f`](https://github.com/Cecilapp/Cecil/commit/2df0c2ff67bca31068aad37771b784e7011bd878)
+- Update cecil-build.sh [`e4dc3b2`](https://github.com/Cecilapp/Cecil/commit/e4dc3b2298e1938d004620968093785c443314b8)
 - doc: update deploy [`b47e0b8`](https://github.com/Cecilapp/Cecil/commit/b47e0b8af025615db622b9e3e49688d7e36f3a51)
 - doc: minor fix [`2225f1f`](https://github.com/Cecilapp/Cecil/commit/2225f1fa409fc540b3e98de456758d341c334fd0)
+- Update cecil-build.sh [`a446ab3`](https://github.com/Cecilapp/Cecil/commit/a446ab3d5fbfce0edca55ac534a280dd6236997d)
+- Update cecil-build.sh [`a4f5ccd`](https://github.com/Cecilapp/Cecil/commit/a4f5ccd7db9db67e667fe8acb8eb36d28ff524eb)
 - chore: rename script files [`92cb101`](https://github.com/Cecilapp/Cecil/commit/92cb101929900184f3773169ac5978ee6b32d5a3)
+- Update cecil-build.sh [`b2118bd`](https://github.com/Cecilapp/Cecil/commit/b2118bd5eb53c7a21de9f971b85a4bd1ef9d3841)
+- Update cecil-build.sh [`6ccd590`](https://github.com/Cecilapp/Cecil/commit/6ccd590901053529afbcd15544f124edb67acab4)
+- Update cecil-build.sh [`a6a2d86`](https://github.com/Cecilapp/Cecil/commit/a6a2d860dc7290226d240d492f7cf5107cabb190)
+- Update cecil-build.sh [`f0cd7b7`](https://github.com/Cecilapp/Cecil/commit/f0cd7b7b4f32b79e4f91118d7a04f902425312c9)
 
 #### [8.65.3](https://github.com/Cecilapp/Cecil/compare/8.65.2...8.65.3)
 
@@ -2100,12 +2197,20 @@ All notable changes to this project will be documented in this file. Dates are d
 - refactor: better handle of image convertion [`6e0f4d2`](https://github.com/Cecilapp/Cecil/commit/6e0f4d23912dc0d1bc29cb4727563161eff98472)
 - ci: update Bew formula bumper [`2a393be`](https://github.com/Cecilapp/Cecil/commit/2a393be3bb50306650b372cfdf460147cdba7507)
 - fix CI [`9f9a24c`](https://github.com/Cecilapp/Cecil/commit/9f9a24ca0c1d379d395ee9e43aaccb61aa75fd2c)
+- Update deploy-dist.sh [`5a96b9a`](https://github.com/Cecilapp/Cecil/commit/5a96b9a536b972549a46c5a1b43f61b9c2fdfe60)
 - ci: add prerelease support [`3fce828`](https://github.com/Cecilapp/Cecil/commit/3fce828810a5358ca7d4b0196b37096c93f01007)
 - chore: update dev deps [`3d70119`](https://github.com/Cecilapp/Cecil/commit/3d701197142cf5455a002b11d6dff829e107ad3a)
 - chore: update deps [`e873bbc`](https://github.com/Cecilapp/Cecil/commit/e873bbc5e28629d07c01f3fbc9b4793835ba790b)
+- Update release.yml [`fc0ab53`](https://github.com/Cecilapp/Cecil/commit/fc0ab53e19912ce5a4bf6a1efbd1efe6141cb1d3)
 - ci: minor change about version [`da6f728`](https://github.com/Cecilapp/Cecil/commit/da6f728e62cd7c95633a3bc0c3863b34456e1d0f)
 - fix CI [`08b59f6`](https://github.com/Cecilapp/Cecil/commit/08b59f6d54dc81aa6a84215ac841050baa34ff17)
+- Update release.yml [`6d09b62`](https://github.com/Cecilapp/Cecil/commit/6d09b629ba239c407eeab2a9d9f3d1b1820a2e1f)
+- Update changelog.yml [`a01fd39`](https://github.com/Cecilapp/Cecil/commit/a01fd39c7d210bec206b341dab6d03e123a5c294)
+- Update deploy-dist.sh [`471edf2`](https://github.com/Cecilapp/Cecil/commit/471edf254ea1274abeaa4ea3e0c7f66c7b070c1d)
+- Update deploy-dist.sh [`bb4aa1e`](https://github.com/Cecilapp/Cecil/commit/bb4aa1ebd6d572f136bf3703dd7c8fd016c77f4d)
+- Update release.yml [`769ed11`](https://github.com/Cecilapp/Cecil/commit/769ed11e19dafeab2eec4e6b8e49c3a873f631e4)
 - fix deploy site [`099402c`](https://github.com/Cecilapp/Cecil/commit/099402c447c7d4597193fe92bd502fe0417934fd)
+- Update tag-to-release.yml [`f1ae9d4`](https://github.com/Cecilapp/Cecil/commit/f1ae9d406aeedcfd365ed16cd14c90d75b837a04)
 - fix deploy Scoop file [`7130bba`](https://github.com/Cecilapp/Cecil/commit/7130bba0e0c959be450ee5e62044837a30f1286a)
 
 #### [8.65.2](https://github.com/Cecilapp/Cecil/compare/8.65.1...8.65.2)
@@ -2116,6 +2221,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - refactor: better and clean code [`f689ab3`](https://github.com/Cecilapp/Cecil/commit/f689ab38a7910750cb72b3a467d28aea9d51ca83)
 - chore: update deps [`7e1d501`](https://github.com/Cecilapp/Cecil/commit/7e1d501cf1889afc68c26b8b27ddabdddcb29ced)
 - chore: update deps [`791b9aa`](https://github.com/Cecilapp/Cecil/commit/791b9aa6b52c98a69b715fa581d659041956b31a)
+- Update cecil-build.sh [`58b5669`](https://github.com/Cecilapp/Cecil/commit/58b566944f4b97aaf48c5e06ea4f12bd2f8e6542)
 
 #### [8.65.1](https://github.com/Cecilapp/Cecil/compare/8.65.0...8.65.1)
 
@@ -2153,6 +2259,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore(deps): bump actions/download-artifact from 4 to 5 [`#2206`](https://github.com/Cecilapp/Cecil/pull/2206)
 - chore(deps): bump actions/attest-build-provenance from 2 to 3 [`#2212`](https://github.com/Cecilapp/Cecil/pull/2212)
 - chore(deps): bump actions/checkout from 4 to 5 [`#2208`](https://github.com/Cecilapp/Cecil/pull/2208)
+- Update .symfony.insight.yaml [`3717486`](https://github.com/Cecilapp/Cecil/commit/3717486e73cc84fec4336b10d796ddff868614b7)
 
 #### [8.63.2](https://github.com/Cecilapp/Cecil/compare/8.63.1...8.63.2)
 
@@ -2166,6 +2273,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 29 August 2025
 
 - refactor: better code [`a893617`](https://github.com/Cecilapp/Cecil/commit/a8936172e383bff0a40183874af2e92f58e21d6a)
+- Update 2-Content.md [`0d7fba1`](https://github.com/Cecilapp/Cecil/commit/0d7fba1de64a77e43dd0e4d3daf16fceeac4afe9)
 
 #### [8.63.0](https://github.com/Cecilapp/Cecil/compare/8.62.1...8.63.0)
 
@@ -2179,6 +2287,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - refactor: minify inline CSS and JS in embed tpl [`2c25f83`](https://github.com/Cecilapp/Cecil/commit/2c25f83ede36a8876e5fc437bdc0aae83e639df6)
 - fix: refine README to index renaming logic [`52d28af`](https://github.com/Cecilapp/Cecil/commit/52d28afee7d26c314a319f8aa8b94abc6b858cbc)
+- Update CONTRIBUTING.md [`ee013c3`](https://github.com/Cecilapp/Cecil/commit/ee013c3ae29fd56566afe23428e8e017ed3f42a8)
 
 #### [8.62.0](https://github.com/Cecilapp/Cecil/compare/8.61.5...8.62.0)
 
@@ -2426,6 +2535,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - feat: better oembed [`526e03d`](https://github.com/Cecilapp/Cecil/commit/526e03d83721ef432b5e4668b9d4419542cdfeb0)
 - doc: better `output` documentation [`162cfb6`](https://github.com/Cecilapp/Cecil/commit/162cfb6de8230a29718aec6a8b19ed75665cfab9)
+- Update 3-Templates.md [`40bc3cd`](https://github.com/Cecilapp/Cecil/commit/40bc3cdaad8548a972d896f5728b8113d07a47eb)
 
 #### [8.55.2](https://github.com/Cecilapp/Cecil/compare/8.55.1...8.55.2)
 
@@ -2638,10 +2748,20 @@ All notable changes to this project will be documented in this file. Dates are d
 - refactor: better code [`5d5ac8d`](https://github.com/Cecilapp/Cecil/commit/5d5ac8da31180ff789faf1802a2c25db3c8ad4cb)
 - Create .codacy.yml [`22d29a6`](https://github.com/Cecilapp/Cecil/commit/22d29a6995bb392f79c0ba4533e9b1b77944310a)
 - refactor: better code [`419a202`](https://github.com/Cecilapp/Cecil/commit/419a202bebf8c6e0ab068601c346500f5314355e)
+- Update deploy-docs.sh [`9ac81e5`](https://github.com/Cecilapp/Cecil/commit/9ac81e5bd1a28a8fab271e8f35ebbc379d195e57)
+- Update phpdoc.xml [`178283d`](https://github.com/Cecilapp/Cecil/commit/178283da120b6266bd2ecbb6b0ed3d1608043063)
 - refactor: Build steps list as constant [`2e1e04b`](https://github.com/Cecilapp/Cecil/commit/2e1e04be2c10fb0306bd0b8bb23abdb4fb1133bc)
+- Update deploy-docs.sh [`cce5727`](https://github.com/Cecilapp/Cecil/commit/cce572763699715089e9474fb3cc668accaa4f15)
 - refactor: code quality [`44febc8`](https://github.com/Cecilapp/Cecil/commit/44febc8a92922f3759832b6a2035ea162e2cc3f0)
 - fix: getBuilId -&gt; getBuildId [`7f1af23`](https://github.com/Cecilapp/Cecil/commit/7f1af237482140cd111a463d8ceb238f951e1447)
+- Update README.md [`3d96257`](https://github.com/Cecilapp/Cecil/commit/3d96257456ac28bc681e67c5fa5946cd5a1aeecf)
+- Update 8-Library.md [`bec7ddb`](https://github.com/Cecilapp/Cecil/commit/bec7ddb5ca6ad23be02a7c62388921ba01c7caf0)
 - doc: update library [`77fce9c`](https://github.com/Cecilapp/Cecil/commit/77fce9cbc745bb3602ff116c42dd306639a6d179)
+- Update cecil-build.sh [`6c65e7a`](https://github.com/Cecilapp/Cecil/commit/6c65e7aba5a2618d4115c35cc8a9b590e5681f9e)
+- Update 8-Library.md [`f0c2e46`](https://github.com/Cecilapp/Cecil/commit/f0c2e46bf33e14996958f1e6fa44c29fd701fcd5)
+- Update deploy-docs.sh [`89b6db6`](https://github.com/Cecilapp/Cecil/commit/89b6db67228935c4845a541f18574a15e72d01bd)
+- Update documentation.yml [`ac0f12a`](https://github.com/Cecilapp/Cecil/commit/ac0f12ae446b705aebffb9100b2ea9e58cd048a9)
+- Update documentation.yml [`bba13f1`](https://github.com/Cecilapp/Cecil/commit/bba13f1255302d42494b4408df66d89dedfc9b95)
 
 #### [8.50.2](https://github.com/Cecilapp/Cecil/compare/8.50.1...8.50.2)
 
@@ -2656,6 +2776,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - fix: asset cache key with content hash [`#2189`](https://github.com/Cecilapp/Cecil/pull/2189)
 - chore(deps): bump matthiasmullie/minify from 1.3.73 to 1.3.74 [`#2188`](https://github.com/Cecilapp/Cecil/pull/2188)
+- Update README.md [`f680a00`](https://github.com/Cecilapp/Cecil/commit/f680a00293b47178ce42fa94a1464ecdaa528b38)
 - refactor: better asset log messages [`dfd7ada`](https://github.com/Cecilapp/Cecil/commit/dfd7ada862a52777975e5b15738089b6adc57833)
 
 #### [8.50.0](https://github.com/Cecilapp/Cecil/compare/8.49.0...8.50.0)
@@ -2666,6 +2787,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - feat: add article:* meta properties [`a9f9332`](https://github.com/Cecilapp/Cecil/commit/a9f9332ca2086ce7f7b317593fd3c3cc96ee2fd3)
 - ci: disable optimizers for profiling [`33a03ce`](https://github.com/Cecilapp/Cecil/commit/33a03ceb5237c72c0075c27ed13dbd0202506b00)
 - Revert "Update continuous-integration.yml" [`755e509`](https://github.com/Cecilapp/Cecil/commit/755e509316dcc468e8d6ba13497185588435a7bd)
+- Update continuous-integration.yml [`564d7a1`](https://github.com/Cecilapp/Cecil/commit/564d7a16915614e99bec972a3807b1c050cb98f7)
 - doc: update "updated" date [`323b5f8`](https://github.com/Cecilapp/Cecil/commit/323b5f8eee48356acffecce6d36a465fc037afcf)
 
 #### [8.49.0](https://github.com/Cecilapp/Cecil/compare/8.48.0...8.49.0)
@@ -2682,6 +2804,12 @@ All notable changes to this project will be documented in this file. Dates are d
 - feat: option to disable server watcher [`#2185`](https://github.com/Cecilapp/Cecil/pull/2185)
 - Delete .github/ISSUE_TEMPLATE/bug_report.md [`e741fe8`](https://github.com/Cecilapp/Cecil/commit/e741fe8e7cd11e986339eaf45f6e1ae5d653de58)
 - Delete .github/ISSUE_TEMPLATE/feature_request.md [`da9bbf9`](https://github.com/Cecilapp/Cecil/commit/da9bbf967eb16350f9a2ea6175016edd4337514e)
+- Update SECURITY.md [`384eb46`](https://github.com/Cecilapp/Cecil/commit/384eb462ddfa6b0f751fcb148356ceb1aed5ecd5)
+- Update bug_report.yml [`394a10f`](https://github.com/Cecilapp/Cecil/commit/394a10fa29c06b68af320f000ac1bfcea2da0825)
+- Update feature_request.yml [`bf9920e`](https://github.com/Cecilapp/Cecil/commit/bf9920edb20cd20524a0850b1fd117b0ee6e0dfd)
+- Update bug_report.yml [`c22ae6c`](https://github.com/Cecilapp/Cecil/commit/c22ae6c5d8b936869d0938af2f897e48c6e52b08)
+- Update feature_request.yml [`3d13ce2`](https://github.com/Cecilapp/Cecil/commit/3d13ce2bb9d511b78db8a08e37970889f311233d)
+- Update bug_report.yml [`ffc0c35`](https://github.com/Cecilapp/Cecil/commit/ffc0c357bb855044d3b38756edd3bc2efd811c81)
 
 #### [8.47.10](https://github.com/Cecilapp/Cecil/compare/8.47.9...8.47.10)
 
@@ -2833,7 +2961,10 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - ci: Vercel: switching to dnf [`89d727d`](https://github.com/Cecilapp/Cecil/commit/89d727d5610630f8f35a4b9c4989250fc3a38427)
 - fix: do not block image conversion in Markdown [`5131964`](https://github.com/Cecilapp/Cecil/commit/51319644288c020c4a1b38784ee073f23d8cd368)
+- Update cecil-build.sh [`9d2a1cd`](https://github.com/Cecilapp/Cecil/commit/9d2a1cdc02e9e32a50c84bbebe6be43d2bd66985)
+- Update cecil-build.sh [`f3ee68a`](https://github.com/Cecilapp/Cecil/commit/f3ee68aab999a809c0f5ab2db9302684f4225419)
 - ci: minor fix [`525a044`](https://github.com/Cecilapp/Cecil/commit/525a044f6a85eedc1e3e86997a557913521a6acd)
+- Update cecil-build.sh [`1ae0b9b`](https://github.com/Cecilapp/Cecil/commit/1ae0b9b564edf65f6d3ad71c17b1afcd8d7bc8a7)
 
 #### [8.45.0](https://github.com/Cecilapp/Cecil/compare/8.44.1...8.45.0)
 
@@ -2955,6 +3086,8 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - fix: handle external inline links [`1c3f973`](https://github.com/Cecilapp/Cecil/commit/1c3f973a4b0d00fa7d7b9b62d632e10df417116d)
 - chore: better code quality [`752f2d4`](https://github.com/Cecilapp/Cecil/commit/752f2d4fd087a2801cae02855219d92b73b2aeba)
+- Update README.md [`cbd9447`](https://github.com/Cecilapp/Cecil/commit/cbd944786647899f0fea8b8e8a5615eeb61b23e0)
+- Update README.md [`4409ada`](https://github.com/Cecilapp/Cecil/commit/4409adae585ec516442d2f927d33fa7cbf17e495)
 
 #### [8.39.5](https://github.com/Cecilapp/Cecil/compare/8.39.4...8.39.5)
 
@@ -2974,6 +3107,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: update deps [`45b0e7a`](https://github.com/Cecilapp/Cecil/commit/45b0e7a00e0b1c5e3cabf95079073446503cc0bf)
 - fix: remote cache TTL [`3115dd0`](https://github.com/Cecilapp/Cecil/commit/3115dd02fcad8504a4561b7b9fc4195a809d3ef6)
 - fix: Page getFileName if file is null [`7020b28`](https://github.com/Cecilapp/Cecil/commit/7020b28840d89783aca27c1a0a28ddfa4bd20b24)
+- Update README.md [`e753956`](https://github.com/Cecilapp/Cecil/commit/e753956b65360a9045d96b743786e28d099c81c1)
 - fix: asset cache with empty path [`3b2ffc6`](https://github.com/Cecilapp/Cecil/commit/3b2ffc6da2751dd8f74a5b03ba3de690da0f24b3)
 
 #### [8.39.3](https://github.com/Cecilapp/Cecil/compare/8.39.2...8.39.3)
@@ -3021,6 +3155,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - fix: pages.paths localization [`fbe27d2`](https://github.com/Cecilapp/Cecil/commit/fbe27d2394048fccce025fd55a5ac36b5f5c8499)
 - doc: minor fix [`4a8d435`](https://github.com/Cecilapp/Cecil/commit/4a8d435a15499c7f018f9d9d375b29cd0a3be26f)
 - doc: minor fix [`dadcb45`](https://github.com/Cecilapp/Cecil/commit/dadcb45df9d03acd38bdc98f4e8b8e5bfa34790d)
+- Update README.md [`e753956`](https://github.com/Cecilapp/Cecil/commit/e753956b65360a9045d96b743786e28d099c81c1)
 
 #### [8.37.1](https://github.com/Cecilapp/Cecil/compare/8.37.0...8.37.1)
 
@@ -3068,6 +3203,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore(deps-dev): bump friendsofphp/php-cs-fixer from 3.72.0 to 3.73.1 [`#2145`](https://github.com/Cecilapp/Cecil/pull/2145)
 - feat: Twig filter to convert "a value" to iterable [`980c600`](https://github.com/Cecilapp/Cecil/commit/980c6005b42d174042337690d29bf061a9271717)
 - doc: minor changes [`3da3d7e`](https://github.com/Cecilapp/Cecil/commit/3da3d7e706eaea189453301f19f3d7b208bf43f3)
+- Update IntegrationTests.php [`3f3ad5e`](https://github.com/Cecilapp/Cecil/commit/3f3ad5ee4c88032f080896491c32f72e0d4ccc49)
 
 #### [8.34.4](https://github.com/Cecilapp/Cecil/compare/8.34.3...8.34.4)
 
@@ -3132,6 +3268,8 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - doc: minor update [`133180d`](https://github.com/Cecilapp/Cecil/commit/133180da343ee905510e609b5d0c90b4025e028d)
 - refactor: remove deprecated hash function [`da900a0`](https://github.com/Cecilapp/Cecil/commit/da900a0f8e1f9a9be5b94d587339bb2933b74a15)
+- Update deploy-dist.sh [`541a208`](https://github.com/Cecilapp/Cecil/commit/541a2088e3750d2a88c130947a9d0efb0d586355)
+- Update deploy-dist.sh [`65a909f`](https://github.com/Cecilapp/Cecil/commit/65a909f16b6af1ce093702877635194ef88c3134)
 
 #### [8.33.1](https://github.com/Cecilapp/Cecil/compare/8.33.0...8.33.1)
 
@@ -3140,7 +3278,9 @@ All notable changes to this project will be documented in this file. Dates are d
 - doc: fix typo [`319372e`](https://github.com/Cecilapp/Cecil/commit/319372e864c3e187ff320eca555d8b900001a252)
 - refactor: debug data moved in .cecil dir [`ec55022`](https://github.com/Cecilapp/Cecil/commit/ec550225198b0adf7aff469f34397fc45f76c526)
 - doc: update about cache [`83eb9be`](https://github.com/Cecilapp/Cecil/commit/83eb9be61d3d9f3a752ba296e9349a0059df9357)
+- Update deploy-dist.sh [`14197db`](https://github.com/Cecilapp/Cecil/commit/14197db9452512087f957a31b5098876cb9bc90c)
 - Revert "Update deploy-dist.sh" [`dece2df`](https://github.com/Cecilapp/Cecil/commit/dece2dfee66796eb9a31d3f0ada8c31fa1b220f2)
+- Update deploy-dist.sh [`2bd951e`](https://github.com/Cecilapp/Cecil/commit/2bd951eca3b8527a337f6da8a3b9c6a20388c311)
 
 #### [8.33.0](https://github.com/Cecilapp/Cecil/compare/8.32.3...8.33.0)
 
@@ -3159,10 +3299,12 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: update deps [`a9fd56a`](https://github.com/Cecilapp/Cecil/commit/a9fd56ab785ae23b16a8dc88d67c3d69311a2865)
 - refactor: prepareKey -&gt; sanitizeKey [`d6653d3`](https://github.com/Cecilapp/Cecil/commit/d6653d3b5da3b4c0aaa81e1c5606c67ea99b2e73)
 - refactor: rebuild optimize asset [`dd49def`](https://github.com/Cecilapp/Cecil/commit/dd49defb4e6f87f395e87076b12427498a252f93)
+- Update 3-Templates.md [`3352c56`](https://github.com/Cecilapp/Cecil/commit/3352c569442eac478903d66a056eb3099e4f8e25)
 - doc: clarify menus management [`a1b13c8`](https://github.com/Cecilapp/Cecil/commit/a1b13c84a97e5c9a18ce5c4ed781ee3b83e23699)
 - local cache instead of temp dir [`c1ece62`](https://github.com/Cecilapp/Cecil/commit/c1ece62ce9013079c715d07a136ff7e0b2e1727e)
 - refactor: cleaning code [`dda6721`](https://github.com/Cecilapp/Cecil/commit/dda672128757f4a872f54e494f256b259caffd70)
 - fix remote assets dir [`9d02463`](https://github.com/Cecilapp/Cecil/commit/9d0246386c3fd42e90bb09a7da62f691abd43d75)
+- Update CacheClearTemplates.php [`644892e`](https://github.com/Cecilapp/Cecil/commit/644892eed1cfd1b2ddbbcd9d4d905da58b1a1e59)
 - refactor: minor changes [`6bc5baf`](https://github.com/Cecilapp/Cecil/commit/6bc5baf850411adc76bb3ba30f807c359c4de3fb)
 - refactor: remove asset "source" [`c9a97d8`](https://github.com/Cecilapp/Cecil/commit/c9a97d8dce03bc442cfff83d29ed2dffa82b6c16)
 - refactor: better orphelan cache management [`7052a74`](https://github.com/Cecilapp/Cecil/commit/7052a743ff6728003d72c81c7b39d94b533e9416)
@@ -3170,18 +3312,33 @@ All notable changes to this project will be documented in this file. Dates are d
 - refactor: move remote assets in files dir [`022c8c9`](https://github.com/Cecilapp/Cecil/commit/022c8c900c802d04357019d395b384034f160216)
 - doc: enhance Configuration [`c02d85e`](https://github.com/Cecilapp/Cecil/commit/c02d85e97d243f1d1c5335e64be57cc40ba45923)
 - refactor: move cache content in a dedicated file [`9fab097`](https://github.com/Cecilapp/Cecil/commit/9fab0971f135d5a0d5a2cc1fb1fc920dce5bd854)
+- Update 3-Templates.md [`8b3e319`](https://github.com/Cecilapp/Cecil/commit/8b3e3195f76395a16b2ffa284890f7cadbecc1b4)
 - refactor: cache getContentFilePathname [`7097ac6`](https://github.com/Cecilapp/Cecil/commit/7097ac6dca76d1040c6e378d487f343e7af26071)
+- Update TwigRuntimeLoader.php [`c9eef14`](https://github.com/Cecilapp/Cecil/commit/c9eef146c0e1ff5c6d7c9505974a5c5d95a15928)
+- Update Cache.php [`17b157a`](https://github.com/Cecilapp/Cecil/commit/17b157a51ad92c4ecddd21aca4ba79bd1bda13d4)
 - refactor: mime type -&gt; media type [`cc8ce5c`](https://github.com/Cecilapp/Cecil/commit/cc8ce5c8f5c7b9c337e1679a7d82037706ab9fa4)
 - chore: cleaning code comments [`a2a0dae`](https://github.com/Cecilapp/Cecil/commit/a2a0dae6871d1cef525161ed98118b1d2c02f4d9)
 - refactor: fingerprint before set cache [`e8e383b`](https://github.com/Cecilapp/Cecil/commit/e8e383bde7edf9d8884fb4549c22929b114948a6)
+- Update Asset.php [`6794a59`](https://github.com/Cecilapp/Cecil/commit/6794a5984d69980ef90a7b32505f911ac77bb39b)
 - refactor: findFile -&gt; locateFile [`b27941f`](https://github.com/Cecilapp/Cecil/commit/b27941f50d8bf816428e0bb2c3054a397578764e)
+- Update metatags.html.twig [`a65c943`](https://github.com/Cecilapp/Cecil/commit/a65c943b3e2a2665f266b43e956fdf3a8c4c2c48)
+- Update Asset.php [`080d4eb`](https://github.com/Cecilapp/Cecil/commit/080d4eba3df06ed6695a3566a828b316426b21dc)
 - Revert "fix: pages convert step" [`19b7c7c`](https://github.com/Cecilapp/Cecil/commit/19b7c7c4bc9eb7e8816bec7d3691468c65c7570a)
 - fix: pages convert step [`6d15201`](https://github.com/Cecilapp/Cecil/commit/6d15201136112f8fa6d1f7780a36d3718da3c642)
 - ci: fix scoop.json [`8432f1c`](https://github.com/Cecilapp/Cecil/commit/8432f1c343088f62f59a1605ecdd3598158641d1)
 - chore: cleaning code [`b3ff417`](https://github.com/Cecilapp/Cecil/commit/b3ff4179a1833f5f6496496b152d003a78b5e77d)
+- Update Cache.php [`a1a36d0`](https://github.com/Cecilapp/Cecil/commit/a1a36d0782ca441f3040556a7cad8e3f21bab722)
 - TwigRuntimeLoader -&gt; TwigCacheRuntimeLoader [`19442fa`](https://github.com/Cecilapp/Cecil/commit/19442fa4c2fdc1f3c938758383e0fc23eb0e1649)
+- Update Cache.php [`a37f4f4`](https://github.com/Cecilapp/Cecil/commit/a37f4f42fe9f42226b137adf2f761a2f6c82e60e)
+- Update Asset.php [`69d570c`](https://github.com/Cecilapp/Cecil/commit/69d570ca2bf144b0f09949b417354870d9cb6794)
 - fix: file content cache [`bcd7122`](https://github.com/Cecilapp/Cecil/commit/bcd7122603194ec6142e8fe393b00d4d54be4532)
+- Update Cache.php [`c787e17`](https://github.com/Cecilapp/Cecil/commit/c787e172aa832e8b1bb780c53b7a33092d017981)
+- Update metatags.html.twig [`26665b4`](https://github.com/Cecilapp/Cecil/commit/26665b4b75b4b865fa6b51a0397b55a39b30f181)
+- Update feeds-from-section.html.twig [`34902e2`](https://github.com/Cecilapp/Cecil/commit/34902e2bc619f5661de802f563e5bb02d6e496de)
+- Update CacheClearTemplates.php [`90404ad`](https://github.com/Cecilapp/Cecil/commit/90404ad69e56bb84a2563e9d820cffc341864862)
+- Update feeds-from-section.html.twig [`949e36b`](https://github.com/Cecilapp/Cecil/commit/949e36b33e0283ab25eff4770d715e4501c4ef4d)
 - refactor: sort images resize process [`8676f02`](https://github.com/Cecilapp/Cecil/commit/8676f02535fb7345756b4c7f3440d792798dc2b5)
+- Update .gitignore [`4988999`](https://github.com/Cecilapp/Cecil/commit/4988999f58df608b57461815d40b3979de04936e)
 
 #### [8.32.3](https://github.com/Cecilapp/Cecil/compare/8.32.2...8.32.3)
 
@@ -3220,6 +3377,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - chore: cleaning code [`7a33d42`](https://github.com/Cecilapp/Cecil/commit/7a33d429dc3189ddd5c9f38f6a636ef37f51e000)
 - doc: more details about assets [`18755fe`](https://github.com/Cecilapp/Cecil/commit/18755fecced46a9f80d9386fd9bd4256a1cd751a)
+- Update release.yml [`946e4a7`](https://github.com/Cecilapp/Cecil/commit/946e4a7f35c01015aa5b5e23d903d6b71c4970b0)
 - chore: cleaning code [`3a0c736`](https://github.com/Cecilapp/Cecil/commit/3a0c736bd2f98e27257f27d965aa758d6feec981)
 
 #### [8.31.0](https://github.com/Cecilapp/Cecil/compare/8.30.2...8.31.0)
@@ -3249,6 +3407,9 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: update deps [`2c20a6c`](https://github.com/Cecilapp/Cecil/commit/2c20a6c8a1c36d92b98b5ee293609440d5ae4c49)
 - chore: update deps [`b09376b`](https://github.com/Cecilapp/Cecil/commit/b09376bf9304a2a620079299c59e8fcf8461c47b)
 - ci: update workflow [`a8ea907`](https://github.com/Cecilapp/Cecil/commit/a8ea9078f665405b48c8ba178154d5d28e0c63e3)
+- Update release.yml [`bea52af`](https://github.com/Cecilapp/Cecil/commit/bea52af8821458b20a70b5306d4591ea31cb0154)
+- Update continuous-integration.yml [`0054b9b`](https://github.com/Cecilapp/Cecil/commit/0054b9ba5bcf05882e4b757177f93ac0bf8ce9d1)
+- Update dependabot-auto-merge.yml [`a512e5e`](https://github.com/Cecilapp/Cecil/commit/a512e5ed0fd2cf9c847c749d94008d932e1cbfb1)
 
 #### [8.30.0](https://github.com/Cecilapp/Cecil/compare/8.29.3...8.30.0)
 
@@ -3287,6 +3448,8 @@ All notable changes to this project will be documented in this file. Dates are d
 - doc: minor fix [`b72485d`](https://github.com/Cecilapp/Cecil/commit/b72485dfe1857acf4ed8e0cc4a9af735de3eec98)
 - doc: add translations new command [`b070d01`](https://github.com/Cecilapp/Cecil/commit/b070d01a43a7abbd70373f08a66b5217a16dd1fa)
 - doc: fix translation [`afc6b7a`](https://github.com/Cecilapp/Cecil/commit/afc6b7a60376cd502dff6a4ac54f79d1aab68c1f)
+- Update README.md [`3dd9da4`](https://github.com/Cecilapp/Cecil/commit/3dd9da473f06be583b8b85c36533ead8778f3183)
+- Update README.md [`79bb342`](https://github.com/Cecilapp/Cecil/commit/79bb342df2ea8863d48208929b1d93acf7ff5573)
 
 #### [8.28.0](https://github.com/Cecilapp/Cecil/compare/8.27.0...8.28.0)
 
@@ -3295,9 +3458,15 @@ All notable changes to this project will be documented in this file. Dates are d
 - feat: translations extraction command [`#2045`](https://github.com/Cecilapp/Cecil/pull/2045)
 - refactor: static files copy [`e65f7af`](https://github.com/Cecilapp/Cecil/commit/e65f7af2e2648db0c47b07f06a2fe41ec432ab47)
 - doc: simplification about mounts [`ea5be8e`](https://github.com/Cecilapp/Cecil/commit/ea5be8e64ec30eee76976687010a7fb772dbadd6)
+- Update test.yml [`ca994c2`](https://github.com/Cecilapp/Cecil/commit/ca994c26c4e035fadaa8cb46e155a3b7784e93ab)
 - ci: test Composer previous version [`3c8b090`](https://github.com/Cecilapp/Cecil/commit/3c8b090ee0561b30500775df4cee0375db4ce91b)
 - composer: update deps [`39257c3`](https://github.com/Cecilapp/Cecil/commit/39257c3d9e16e320ce64c1649c30aeed8379d769)
+- Update test.yml [`6672c8e`](https://github.com/Cecilapp/Cecil/commit/6672c8ebcd0966b5ba13a159d91cbc429cf6dfa3)
 - ci: phpstan ignore env [`de2a5da`](https://github.com/Cecilapp/Cecil/commit/de2a5da2c526f37e007b8c9a6c8deda76792eebc)
+- Update test.yml [`1a3d963`](https://github.com/Cecilapp/Cecil/commit/1a3d963c52c31e8ad1ff821fa84526cee03091c6)
+- Update test.yml [`7aa48df`](https://github.com/Cecilapp/Cecil/commit/7aa48dfa0adc679aff21859a20b0bc4a58c7742f)
+- Update test.yml [`c139773`](https://github.com/Cecilapp/Cecil/commit/c13977399cd67cc16072c0caedac66af98ff0c0d)
+- Update test.yml [`7aa05d1`](https://github.com/Cecilapp/Cecil/commit/7aa05d11e00066ab1a614cf836d289aff847224c)
 
 #### [8.27.0](https://github.com/Cecilapp/Cecil/compare/8.26.1...8.27.0)
 
@@ -3321,6 +3490,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - fix: do not exclude static copy if debug [`3bca62a`](https://github.com/Cecilapp/Cecil/commit/3bca62aadc59ea9b114ece2269f7019eb2028445)
 - chore: update deps [`d57ed21`](https://github.com/Cecilapp/Cecil/commit/d57ed21eb8b0b9aab20b84998fa3826446945ca6)
 - doc: tips about static files copy with regexp [`fa9dbe1`](https://github.com/Cecilapp/Cecil/commit/fa9dbe1b9cb94e47716b3fb09f0fcc0a596855f7)
+- Update 6-Deploy.md [`b19f8fc`](https://github.com/Cecilapp/Cecil/commit/b19f8fca21a5edb2e99a181d97829d7d7c7d9f95)
 - chore: release action comments [`11c66d0`](https://github.com/Cecilapp/Cecil/commit/11c66d0aee44f359ac0d8d9b35243a364598cb81)
 - doc: minor fox [`492df3e`](https://github.com/Cecilapp/Cecil/commit/492df3eb6946fb9b75108796a95c8bf5e2ccbd23)
 - refactor: minor changes [`f01f8f0`](https://github.com/Cecilapp/Cecil/commit/f01f8f0802a605acace45de74fc570be6dee5b98)
@@ -3347,6 +3517,8 @@ All notable changes to this project will be documented in this file. Dates are d
 > 27 January 2025
 
 - chore: cleaning code [`5692bc6`](https://github.com/Cecilapp/Cecil/commit/5692bc619f7f61e6144af611e648c176e0fd9fe4)
+- Update 3-Templates.md [`630cc5d`](https://github.com/Cecilapp/Cecil/commit/630cc5de4db26b69b6b1d1088f8144cc8d5c623a)
+- Update 3-Templates.md [`ca23f69`](https://github.com/Cecilapp/Cecil/commit/ca23f694afd4adaa4a83ad88cd8ad4951c56c132)
 
 #### [8.25.0](https://github.com/Cecilapp/Cecil/compare/8.24.0...8.25.0)
 
@@ -3408,6 +3580,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - doc: update extend [`3057cb7`](https://github.com/Cecilapp/Cecil/commit/3057cb77d78bb3c4157097ee805513a2c297d8bd)
 - feat: support SVG favicon [`150d8a0`](https://github.com/Cecilapp/Cecil/commit/150d8a06baa4c3d41162a3f78e7834ca7a9dab64)
 - doc: minor change [`e933ab6`](https://github.com/Cecilapp/Cecil/commit/e933ab69e803e9d550c05cacda1d8c301f90c85c)
+- Update README.md [`5aeed3d`](https://github.com/Cecilapp/Cecil/commit/5aeed3dacfcd87a271cac7008398285b74405904)
 
 #### [8.21.1](https://github.com/Cecilapp/Cecil/compare/8.21.0...8.21.1)
 
@@ -3460,6 +3633,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 2 December 2024
 
 - doc: update metatags section [`9425bd8`](https://github.com/Cecilapp/Cecil/commit/9425bd8cb860a322a49626330402970f644c8d4d)
+- Update 4-Configuration.md [`bb9bd94`](https://github.com/Cecilapp/Cecil/commit/bb9bd943891384b54a18e215a5c71a604af1d512)
 - refactor: minor fix [`291ef20`](https://github.com/Cecilapp/Cecil/commit/291ef20b034001ca1c31b85c62925547b5f54245)
 
 #### [8.20.0](https://github.com/Cecilapp/Cecil/compare/8.19.4...8.20.0)
@@ -3550,12 +3724,15 @@ All notable changes to this project will be documented in this file. Dates are d
 - docs: clarify main menu creation [`17cc555`](https://github.com/Cecilapp/Cecil/commit/17cc55578d61893c21768eaf825385d1b0944d60)
 - docs: update Quick Start [`128f5bf`](https://github.com/Cecilapp/Cecil/commit/128f5bf148f6a04081e18de49c158eb9036ee440)
 - docs: update Quick Start [`42cdbad`](https://github.com/Cecilapp/Cecil/commit/42cdbadb27b6922d0d7f04d34d1ef3756ec3ed21)
+- Update cecil.yml [`88a6f05`](https://github.com/Cecilapp/Cecil/commit/88a6f059fe6cd0bb60bdb7934079e7a685af1391)
 - docs: minor fix [`ad80d5d`](https://github.com/Cecilapp/Cecil/commit/ad80d5da092937125e2e579e292bd048fe436ec8)
 - docs: update Quick Start [`bf23d20`](https://github.com/Cecilapp/Cecil/commit/bf23d203eec2f44168053d3a3ace37a939aa66dc)
 - docs: fix Quick Start new:page example [`2dccc82`](https://github.com/Cecilapp/Cecil/commit/2dccc82be85c91750f3e1c62aa606f0a44d56113)
 - chore: Update Formulae flow [`935704c`](https://github.com/Cecilapp/Cecil/commit/935704c703cd158da4f860ac95ed66506d0a21e5)
 - docs: minor fix [`93a82fa`](https://github.com/Cecilapp/Cecil/commit/93a82fa19534df12d41d73eaa2748e2b617a3e8f)
 - chore: fix composer description [`32cf842`](https://github.com/Cecilapp/Cecil/commit/32cf8426a467c92ab172fcd344020b6f72f85d14)
+- Update cecil-build.sh [`b0aff9d`](https://github.com/Cecilapp/Cecil/commit/b0aff9de5b6e508ca8f3d11f39d0b0f7c60eaf2b)
+- Update cecil-build.sh [`5308818`](https://github.com/Cecilapp/Cecil/commit/5308818c27cbbc775a2fe994e37d1154790bb4d6)
 
 #### [8.17.5](https://github.com/Cecilapp/Cecil/compare/8.17.4...8.17.5)
 
@@ -3564,6 +3741,8 @@ All notable changes to this project will be documented in this file. Dates are d
 - docs: Update Quick Start [`509825c`](https://github.com/Cecilapp/Cecil/commit/509825c118baae3780695c3f9fe036f7c1e1de7a)
 - docs: enhances Quick Start [`a7f057a`](https://github.com/Cecilapp/Cecil/commit/a7f057a65e5199abc001e9187eeac4b5c36330e6)
 - fix: new:site command minor fix [`c9df497`](https://github.com/Cecilapp/Cecil/commit/c9df497abf834d84e6242f8688620066f7ecc142)
+- Update 1-Quick Start.md [`b728e9b`](https://github.com/Cecilapp/Cecil/commit/b728e9b70f19a64ea6dba5348fd0a6caa6575e61)
+- Update 1-Quick Start.md [`f10346c`](https://github.com/Cecilapp/Cecil/commit/f10346ca563b63a872140114815bff9f938f377a)
 - chore: cleaning code [`e5bd04e`](https://github.com/Cecilapp/Cecil/commit/e5bd04e5649d9de3b2599c1cb6d4db67e9e137bb)
 - docs: update screenshots [`bede6bb`](https://github.com/Cecilapp/Cecil/commit/bede6bb207ea47e882c982244062730117ff60e0)
 
@@ -3584,6 +3763,13 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: update deps [`b7be542`](https://github.com/Cecilapp/Cecil/commit/b7be54257fb5446fe12a13170eefcc86a0900fbb)
 - fix new site command [`ba2e297`](https://github.com/Cecilapp/Cecil/commit/ba2e2971b2e836587e1b9f3486c993a454777b0b)
 
+#### [8.17.3](https://github.com/Cecilapp/Cecil/compare/8.17.2...8.17.3)
+
+> 17 September 2024
+
+- Update Application.php [`d66f176`](https://github.com/Cecilapp/Cecil/commit/d66f1767f6ecdb45778a0c2920de5f0cfd8aab5f)
+- Update deploy-dist.sh [`ab6b10c`](https://github.com/Cecilapp/Cecil/commit/ab6b10cf0c3c92a377d54971c49197bc2c33e279)
+
 #### [8.17.2](https://github.com/Cecilapp/Cecil/compare/8.17.1...8.17.2)
 
 > 14 September 2024
@@ -3603,6 +3789,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: update deps [`f1ffa3d`](https://github.com/Cecilapp/Cecil/commit/f1ffa3d5ce470ce416c4aa5011fc3b37ee9e5b4d)
 - docs: update config &gt; optimize [`11aec68`](https://github.com/Cecilapp/Cecil/commit/11aec68a3ac19b29698beb2cdfd3f2747826f9ea)
 - docs: adds explanation about optimize [`4c8fa8e`](https://github.com/Cecilapp/Cecil/commit/4c8fa8ec29daf05c88381e89fa151ac0a129faa0)
+- Update deploy-dist.sh [`ca155ff`](https://github.com/Cecilapp/Cecil/commit/ca155ff0aebbcb5078f30e723892e6fe48a6e5b6)
 
 #### [8.17.1](https://github.com/Cecilapp/Cecil/compare/8.17.0...8.17.1)
 
@@ -3640,10 +3827,14 @@ All notable changes to this project will be documented in this file. Dates are d
 - ci: better CI jobs name [`9fce488`](https://github.com/Cecilapp/Cecil/commit/9fce488e436599c370186b97b7d955afeda9de70)
 - ci: fix CI config [`1e3cec3`](https://github.com/Cecilapp/Cecil/commit/1e3cec38ee5a114251aa9c21cd550e91b8c853cf)
 - feat: add support of PHP 8.4 [`4505875`](https://github.com/Cecilapp/Cecil/commit/450587543612161308cba6530cdddc312c28511c)
+- Update test.yml [`290aab1`](https://github.com/Cecilapp/Cecil/commit/290aab1ab0fa472b612653abf215c767bc655d4d)
 - test: include PHP 8.4 as experimental [`83c40da`](https://github.com/Cecilapp/Cecil/commit/83c40da7dfca0726efe7247b6bb37b8654062354)
 - Revert "feat: add support of PHP 8.4" [`9f76b23`](https://github.com/Cecilapp/Cecil/commit/9f76b2311f92e005c13eb6a2fc6feb34912c5c7d)
 - feat: add support of PHP 8.4 [`3026214`](https://github.com/Cecilapp/Cecil/commit/30262145710890aca862cb2580a2e00ee58d9bfa)
+- Update test.yml [`a3cdb2e`](https://github.com/Cecilapp/Cecil/commit/a3cdb2eb693269fd927c2d938e4aea9d8500b54a)
+- Update test.yml [`87fc662`](https://github.com/Cecilapp/Cecil/commit/87fc6623fdf59a11c741728b3a9263ff232d1927)
 - ci: fix GH config file [`7c18783`](https://github.com/Cecilapp/Cecil/commit/7c18783dabcc539140fa50749ff38edb8b6bee02)
+- Update test.yml [`16b0469`](https://github.com/Cecilapp/Cecil/commit/16b0469d8d3263104843f93747a918b45f978eb7)
 
 #### [8.15.1](https://github.com/Cecilapp/Cecil/compare/8.15.0...8.15.1)
 
@@ -3657,7 +3848,9 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore(deps-dev): bump phpstan/phpstan from 1.11.8 to 1.11.9 [`#2022`](https://github.com/Cecilapp/Cecil/pull/2022)
 - chore(deps-dev): bump friendsofphp/php-cs-fixer from 3.61.0 to 3.61.1 [`#2021`](https://github.com/Cecilapp/Cecil/pull/2021)
 - chore(deps-dev): bump friendsofphp/php-cs-fixer from 3.60.0 to 3.61.0 [`#2019`](https://github.com/Cecilapp/Cecil/pull/2019)
+- Update 4-Configuration.md [`1bb1dd2`](https://github.com/Cecilapp/Cecil/commit/1bb1dd2d02b42712c99ea91aa73dea825efccd5e)
 - chore: update deps [`39086d6`](https://github.com/Cecilapp/Cecil/commit/39086d6d6321217af9b96d3c8d052afc0cb037cb)
+- Update 2-Content.md [`e35a01a`](https://github.com/Cecilapp/Cecil/commit/e35a01a92788c0f73d040745e8617090342e040b)
 
 #### [8.15.0](https://github.com/Cecilapp/Cecil/compare/8.14.0...8.15.0)
 
@@ -3674,7 +3867,9 @@ All notable changes to this project will be documented in this file. Dates are d
 > 19 July 2024
 
 - refactor: migration to Intervention/Image v3 [`#2013`](https://github.com/Cecilapp/Cecil/pull/2013)
+- Update README.md [`d168a74`](https://github.com/Cecilapp/Cecil/commit/d168a7498ee8349c50393ddeb67dc643644a57b9)
 - ci: update CI deps [`1946200`](https://github.com/Cecilapp/Cecil/commit/1946200fff1b418ec35d9b8fc78405b0b5c108e6)
+- Update README.md [`2cac334`](https://github.com/Cecilapp/Cecil/commit/2cac334d4a4c97bae34487df242f71bd8ab36b00)
 
 #### [8.13.2](https://github.com/Cecilapp/Cecil/compare/8.13.1...8.13.2)
 
@@ -3820,6 +4015,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore(deps): bump symfony/yaml from 6.4.3 to 6.4.7 [`#1957`](https://github.com/Cecilapp/Cecil/pull/1957)
 - chore: update deps [`7433a6e`](https://github.com/Cecilapp/Cecil/commit/7433a6e152e7894d8ebd7ba3e340738fdc351ce9)
 - feat: better JSON LD schema [`9d69e14`](https://github.com/Cecilapp/Cecil/commit/9d69e148a99d74cb90d4315bbaa50ed4916e0e62)
+- Update composer.lock [`ffb5324`](https://github.com/Cecilapp/Cecil/commit/ffb53240079754cd24c2cbb1526a1fe661e3996a)
 - chore: cleaning code [`1e337f5`](https://github.com/Cecilapp/Cecil/commit/1e337f5531bbe55d6bb414e45b74246a71d186c8)
 
 #### [8.10.0](https://github.com/Cecilapp/Cecil/compare/8.9.4...8.10.0)
@@ -3867,6 +4063,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: update deps [`7eb037e`](https://github.com/Cecilapp/Cecil/commit/7eb037e3363c40ef4fc4f70a1cc626c1f71d6ecf)
 - fix: responsive image widths [`6afa068`](https://github.com/Cecilapp/Cecil/commit/6afa0685900b99b4e7a626be6ee98eff5c7bb10f)
 - refactor: more code comments [`9101c03`](https://github.com/Cecilapp/Cecil/commit/9101c03b1b368b0284b4c2b81195c2bf3ec500fe)
+- Update cecil-build.sh [`1f794cb`](https://github.com/Cecilapp/Cecil/commit/1f794cb646f3bcfd2589601b7d2e4f2c605d5091)
 
 #### [8.9.1](https://github.com/Cecilapp/Cecil/compare/8.9.0...8.9.1)
 
@@ -3939,6 +4136,8 @@ All notable changes to this project will be documented in this file. Dates are d
 - doc: update diagrams [`821004f`](https://github.com/Cecilapp/Cecil/commit/821004fa9277483557ed042497de5f0885a7e3f4)
 - chore: update deps [`3ea9dc6`](https://github.com/Cecilapp/Cecil/commit/3ea9dc64c92648853b7a6d20e4aa038eed679e0e)
 - feat: option to show built pages [`b284c55`](https://github.com/Cecilapp/Cecil/commit/b284c55857dc3a416e6c70c01b8e6e9d069e4c80)
+- Update cecil-build.sh [`a1bac51`](https://github.com/Cecilapp/Cecil/commit/a1bac51955bc02d7a3df932fe610f4e5a5b39559)
+- Update cecil-build.sh [`49f76e1`](https://github.com/Cecilapp/Cecil/commit/49f76e1911c41d516de5b96aeac7d3dd5fda4d7b)
 - fix: dumper max depth [`4ab41d4`](https://github.com/Cecilapp/Cecil/commit/4ab41d48ea33f017f35a4dbc366808aeae99bece)
 - fix: endline of default templates [`07bda70`](https://github.com/Cecilapp/Cecil/commit/07bda7052b7ef33a353e85da20141c7b4b98388a)
 - test: fixtures updates [`584bdf4`](https://github.com/Cecilapp/Cecil/commit/584bdf4b4f0a8451906ff43178ed4ce39c901153)
@@ -3950,6 +4149,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - refactor: better YAML date parsing [`52ce5a7`](https://github.com/Cecilapp/Cecil/commit/52ce5a7fddec59f70b5f7f81c1a73a1fad57dab2)
 - fix: \DateTimeImmutable -&gt; \DateTime [`7fa9d35`](https://github.com/Cecilapp/Cecil/commit/7fa9d356efea796a4328cf3df499ec716d4377eb)
+- Update .gitignore [`40eea50`](https://github.com/Cecilapp/Cecil/commit/40eea50d8bc62863d3a721da25808e519d2b8033)
 - fix: resource template [`1be9c65`](https://github.com/Cecilapp/Cecil/commit/1be9c650f878503ad2660e674c637c45b619562e)
 
 #### [8.7.7](https://github.com/Cecilapp/Cecil/compare/8.7.6...8.7.7)
@@ -3983,6 +4183,12 @@ All notable changes to this project will be documented in this file. Dates are d
 > 3 February 2024
 
 - ci: trying to debug Brew Formula PR... [`8a8f582`](https://github.com/Cecilapp/Cecil/commit/8a8f5821470b8c564c463fbd4351a0f423791c99)
+
+#### [8.7.3](https://github.com/Cecilapp/Cecil/compare/8.7.2...8.7.3)
+
+> 3 February 2024
+
+- Update release.yml [`1c8ffbb`](https://github.com/Cecilapp/Cecil/commit/1c8ffbb049883d662d512b422b32c0ebc889734f)
 
 #### [8.7.2](https://github.com/Cecilapp/Cecil/compare/8.7.1...8.7.2)
 
@@ -4020,6 +4226,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - fix: create new:site path dir after questions [`34a0d2e`](https://github.com/Cecilapp/Cecil/commit/34a0d2e00f44161749c84b137691acf3ffbd1ad6)
 - ci: disable composer validate temporary [`eec3a91`](https://github.com/Cecilapp/Cecil/commit/eec3a9145e4a7da94281759c2e9886b6db78925f)
 - refactor: confirmation before extract templates [`8f0dceb`](https://github.com/Cecilapp/Cecil/commit/8f0dceb040d4381c0521eee9bbc10972026ba6bd)
+- Update release.yml [`5239556`](https://github.com/Cecilapp/Cecil/commit/5239556f84172fab8c8efd850a409713219ed459)
 
 #### [8.6.4](https://github.com/Cecilapp/Cecil/compare/8.6.3...8.6.4)
 
@@ -4086,6 +4293,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: update deps [`9975c4a`](https://github.com/Cecilapp/Cecil/commit/9975c4a85f41cd4568b691d4012e87cb580e6bf1)
 - fix: default homepage layout [`a354f80`](https://github.com/Cecilapp/Cecil/commit/a354f8049ee4e9dfb50f1e7537728a0433c78046)
 - fix: handle case of config file exists but empty [`2295f90`](https://github.com/Cecilapp/Cecil/commit/2295f904bed365ded592b15e928b9256684793bb)
+- Update README.md [`2a203c7`](https://github.com/Cecilapp/Cecil/commit/2a203c74184d9b396d7b33370eec7eedf73d3a73)
 - fix: default layout homepage [`999d7aa`](https://github.com/Cecilapp/Cecil/commit/999d7aa61fdf4b56861d027ce5cad5ca11586510)
 
 #### [8.5.0](https://github.com/Cecilapp/Cecil/compare/8.4.0...8.5.0)
@@ -4107,6 +4315,8 @@ All notable changes to this project will be documented in this file. Dates are d
 - fix: serve command with PHP bin path with space(s) [`#1882`](https://github.com/Cecilapp/Cecil/pull/1882)
 - chore: update contributors [`f84f549`](https://github.com/Cecilapp/Cecil/commit/f84f549ae401d7d4e9a4d4b00e39c579fecb54f2)
 - chore: update contributors [`20ffcf5`](https://github.com/Cecilapp/Cecil/commit/20ffcf52012968adfe76a2a71990fac580dcc159)
+- Update .all-contributorsrc [`9d78980`](https://github.com/Cecilapp/Cecil/commit/9d789803220bc1de84071ff85d1e49d2b932bb0d)
+- Update README.md [`f423c3f`](https://github.com/Cecilapp/Cecil/commit/f423c3fe3f0dd760df20046856ba208e6ef0deff)
 - chore: update release.yml [`70a8c4c`](https://github.com/Cecilapp/Cecil/commit/70a8c4cd78f24b0e9f4aa7e416de5ad8f184cb3a)
 
 #### [8.3.0](https://github.com/Cecilapp/Cecil/compare/8.2.0...8.3.0)
@@ -4217,6 +4427,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - refactor: better Exception messages [`fbf425e`](https://github.com/Cecilapp/Cecil/commit/fbf425e8b411fdb71770381710d2fe1dce86deef)
 - doc: update library page [`dc25319`](https://github.com/Cecilapp/Cecil/commit/dc253194de2374d1065f87153239b69429e36d21)
 - refactor: PHP 8 Exception [`5841cef`](https://github.com/Cecilapp/Cecil/commit/5841cef1623f698ea6931b0e05ca50eca122371f)
+- Update cecil-build.sh [`e749873`](https://github.com/Cecilapp/Cecil/commit/e7498734351b55c8923d214290b6401a624c89e8)
 - doc: cleaning docs [`9a21bcb`](https://github.com/Cecilapp/Cecil/commit/9a21bcb9a64fa8100b55c31e391af7a50d0f662c)
 - test: cleaning code [`8253884`](https://github.com/Cecilapp/Cecil/commit/82538840641614bee3ff69a3e0cd623dc98172ef)
 - refactor: remove "asset bundle" useless code [`ae495ef`](https://github.com/Cecilapp/Cecil/commit/ae495efb5906a27f52c669b6a9643e9225f20bfb)
@@ -4224,10 +4435,18 @@ All notable changes to this project will be documented in this file. Dates are d
 - doc: more details about themes [`706af6c`](https://github.com/Cecilapp/Cecil/commit/706af6ca4f3cf7986ca713f42c0b499bd1396121)
 - refactor: default config [`1de1389`](https://github.com/Cecilapp/Cecil/commit/1de1389e4a4225b04ecd9a7a162fa8217d868474)
 - chore: update deps [`90d3822`](https://github.com/Cecilapp/Cecil/commit/90d382289fc4dbb500471f7b589a99ec2379f7d1)
+- Update 5-Commands.md [`e01eb42`](https://github.com/Cecilapp/Cecil/commit/e01eb42fdb5d28464e84bef374368ada0c2cec4d)
 - chore: update deps [`5878fad`](https://github.com/Cecilapp/Cecil/commit/5878fadca9647c03b13aa6d47f90d15dc86003fa)
 - refactor: better debug message [`49fc819`](https://github.com/Cecilapp/Cecil/commit/49fc819ffd13146a55874bf727fe42d7defcc66d)
 - test: update deps [`60a1768`](https://github.com/Cecilapp/Cecil/commit/60a1768ab6f88fdeffbbddbe240b382f4dff6a93)
+- Update cecil-build.sh [`1bc1a82`](https://github.com/Cecilapp/Cecil/commit/1bc1a82b0f0c79380877fbb2ab40124d238b009c)
+- Update composer.json [`3184b2a`](https://github.com/Cecilapp/Cecil/commit/3184b2a41f3bb2dc0412f4f2a454383d00daa87f)
 - chore: update composer [`38bf07e`](https://github.com/Cecilapp/Cecil/commit/38bf07ec3e4da7f51a67b2f6cd5a5a5266fe4a65)
+- Update cecil-build.sh [`0a93806`](https://github.com/Cecilapp/Cecil/commit/0a93806c380d83ec97d72c80ab1dc111c14dd4f7)
+- Update cecil-build.sh [`8e9bf08`](https://github.com/Cecilapp/Cecil/commit/8e9bf083410e56b360c5a12b1011e2de9d5a876a)
+- Update cecil-build.sh [`65329c2`](https://github.com/Cecilapp/Cecil/commit/65329c2b5bef02a22230563e6b64ccbe4810f43a)
+- Update cecil-build.sh [`de46eab`](https://github.com/Cecilapp/Cecil/commit/de46eabd8952ac5cb2af044226677b7638b986ee)
+- Update cecil-build.sh [`2c840b4`](https://github.com/Cecilapp/Cecil/commit/2c840b479233d1aa4cc423d36480f6611768a080)
 
 ### [8.0.0](https://github.com/Cecilapp/Cecil/compare/8.0.0-beta.7...8.0.0)
 
@@ -4396,6 +4615,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: update deps [`9c702ee`](https://github.com/Cecilapp/Cecil/commit/9c702ee1794c1a32095e08f5b350dbdf5254d9e1)
 - fix: dependencies [`874bd8a`](https://github.com/Cecilapp/Cecil/commit/874bd8a353677f0ee89bee2593943d738bcfad40)
 - doc: update configuration [`e97cb5c`](https://github.com/Cecilapp/Cecil/commit/e97cb5ce7a3230f6fb3da51b1434ee671367e36e)
+- Update .all-contributorsrc [`13726fa`](https://github.com/Cecilapp/Cecil/commit/13726fa41621d155a65ab4a8b751ed3c01208cf1)
 - Create authoring-content.md [`d110863`](https://github.com/Cecilapp/Cecil/commit/d110863e910c0d92c7e964191c81b8b31e01c530)
 - WIP [`0e2dc22`](https://github.com/Cecilapp/Cecil/commit/0e2dc2228a177ffb1470eab650e869dacd59749d)
 - refactor: move "paths" config to "pages:paths" [`5464852`](https://github.com/Cecilapp/Cecil/commit/54648527d6aa1d2c9ee235df4fe51d52c1654ed1)
@@ -4413,6 +4633,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - doc: update language configuration [`1fb30c7`](https://github.com/Cecilapp/Cecil/commit/1fb30c791be0c52a6c56d766a40f9aba25c1d329)
 - doc: enhances debug mode and template functions [`3e97851`](https://github.com/Cecilapp/Cecil/commit/3e97851f6a599fa536c1e52916ec0943e36e4058)
 - fix: oembed template [`827aa7b`](https://github.com/Cecilapp/Cecil/commit/827aa7b1e89f6ef33ff8371f78fd760bc547c7f4)
+- Update contributors template.md [`1022a61`](https://github.com/Cecilapp/Cecil/commit/1022a61ca3e391acb76d56bd1bf1c69e06c4e487)
 - test: update fixtures [`fa12a43`](https://github.com/Cecilapp/Cecil/commit/fa12a432b2a5b7f34e1e67a7951182f12e2d28b2)
 - fix: pagination sorting [`0934f5c`](https://github.com/Cecilapp/Cecil/commit/0934f5c8604a6d4e4e755b4cd58f2a3169be8fbc)
 - test: fixtures translation [`496bcea`](https://github.com/Cecilapp/Cecil/commit/496bceabcc495c7d0b5f5c0145c5afd950ccd634)
@@ -4437,11 +4658,15 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: update deps [`f527d34`](https://github.com/Cecilapp/Cecil/commit/f527d3401660d69e0228f65f5fd43ac540013d07)
 - doc: cleaning templates [`b301edd`](https://github.com/Cecilapp/Cecil/commit/b301edd663ef5658868ba30cf3086a3c0e085c86)
 - chore: update deps [`6016045`](https://github.com/Cecilapp/Cecil/commit/6016045265ffee177a29ef1d2c5a252c5ac6a3d0)
+- Update .styleci.yml [`4999e63`](https://github.com/Cecilapp/Cecil/commit/4999e636696d9ebaab72492891197a31d94a694e)
 - fix: show:content command [`9bd526c`](https://github.com/Cecilapp/Cecil/commit/9bd526cd606a79d6badada2c31a3005e5790754b)
+- Update test.yml [`0a7d5a6`](https://github.com/Cecilapp/Cecil/commit/0a7d5a66bbd93ec5f72f56977ce3cb2217ba0ac3)
 - feat: custom template for homepage [`814daa5`](https://github.com/Cecilapp/Cecil/commit/814daa587969b2594a01fc83113343c339886d9a)
 - chore: update deps [`487484e`](https://github.com/Cecilapp/Cecil/commit/487484ef214c9bfbecf1321e3b056796fcc436db)
 - chore: fix deps [`1adb67b`](https://github.com/Cecilapp/Cecil/commit/1adb67b20cc6ebed30ca9c75dcf824893755aaed)
 - fix: JSON-LD template [`136117f`](https://github.com/Cecilapp/Cecil/commit/136117f5f97d97096b3c7dab186508120ac50579)
+- Update assets.html.twig [`f9dca35`](https://github.com/Cecilapp/Cecil/commit/f9dca356d69e3f6010760b67f49a9bdcfc37da5e)
+- Update test.yml [`27736d3`](https://github.com/Cecilapp/Cecil/commit/27736d3408c6c09e08b6427bde7fe9168df312ac)
 - chore: update deps [`8abb495`](https://github.com/Cecilapp/Cecil/commit/8abb495a5c5a5e957a32402f9e9fa740d60156fe)
 - chore: update deps [`1a4084f`](https://github.com/Cecilapp/Cecil/commit/1a4084f67d5af6c2830b61067f1269753e2e0694)
 - docs: details about file prefix [`63abce8`](https://github.com/Cecilapp/Cecil/commit/63abce8016e8c944486bdd295b90d49fcc288f45)
@@ -4455,11 +4680,13 @@ All notable changes to this project will be documented in this file. Dates are d
 - fix: live reload script injection [`2952dca`](https://github.com/Cecilapp/Cecil/commit/2952dcaf7bbf5a96ad6a0d3396adf19debf22fee)
 - chore: update deps [`6c187df`](https://github.com/Cecilapp/Cecil/commit/6c187dfbc343f81c34a40beab0e7c61fab20cd4c)
 - chore: update deps [`b31a152`](https://github.com/Cecilapp/Cecil/commit/b31a1526a05effb908f02d16a108230986d09152)
+- Update README.md [`da81f01`](https://github.com/Cecilapp/Cecil/commit/da81f011546028b46004f27d9fd8571f986d7299)
 - chore: update deps [`c575808`](https://github.com/Cecilapp/Cecil/commit/c57580871bd53406b20c9c2b50bc4f95b28c757c)
 - docs: update asset options [`d60cbad`](https://github.com/Cecilapp/Cecil/commit/d60cbad9ea1336ae81561416fbde552c11bc7111)
 - fix: metatags and embeded data [`0efae89`](https://github.com/Cecilapp/Cecil/commit/0efae89026110dbfc85021da416ce6bf4c4ac478)
 - refactor: better code comments [`47e97b6`](https://github.com/Cecilapp/Cecil/commit/47e97b6cf9607c1b37b36f1f68408f6393198c1c)
 - chore: update deps [`a7c09c2`](https://github.com/Cecilapp/Cecil/commit/a7c09c295a064bd41b88abd155c9c8c3ba243196)
+- Update config.yml [`16bb68c`](https://github.com/Cecilapp/Cecil/commit/16bb68cfc142750e1feeb4a3818d3ee26e5b151b)
 - chore: update deps [`4bcd73d`](https://github.com/Cecilapp/Cecil/commit/4bcd73d20e32523cce3e3bf19ed174e1385976ab)
 - fix: `site.page` variable if multilingual is false [`9c61ed3`](https://github.com/Cecilapp/Cecil/commit/9c61ed335b6a8612ca889dcebc686fdc36b60188)
 - chore: update deps [`59ab175`](https://github.com/Cecilapp/Cecil/commit/59ab17501a3896eb75e3451d958966a6be355097)
@@ -4490,11 +4717,13 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: update deps [`9150907`](https://github.com/Cecilapp/Cecil/commit/9150907e7f5a94c657342cdffec01ce96bbcf74b)
 - refactor: better cache clear logs [`1d68769`](https://github.com/Cecilapp/Cecil/commit/1d687699278370615b58400e8f6f3c34ee0610ec)
 - chore: update translation file [`c3946e4`](https://github.com/Cecilapp/Cecil/commit/c3946e48c25b94cb71c52031772a5001dc605b8e)
+- Update phpunit.xml.dist [`b2259b8`](https://github.com/Cecilapp/Cecil/commit/b2259b8cb8687afc42205df00ec4847ea4e3043a)
 - fix: should not preload OG image [`5e42bdd`](https://github.com/Cecilapp/Cecil/commit/5e42bdd54f112248f19f5e6e6060b74bfc7de939)
 - fix: alternates feed link [`cf257a6`](https://github.com/Cecilapp/Cecil/commit/cf257a62b742fc2a0b4003da061d24fc296297bc)
 - fix: do not converts SVG to WebP [`cf1047b`](https://github.com/Cecilapp/Cecil/commit/cf1047bc5c5058c18497afee0a0806b0020d0b53)
 - fix: getIdWithoutLang() [`34ad8f4`](https://github.com/Cecilapp/Cecil/commit/34ad8f45a5200df06d783669bf3d98431408aca5)
 - fix: Asset find file [`db214c7`](https://github.com/Cecilapp/Cecil/commit/db214c75c645d44012866d17842231aa6d3811ed)
+- Update composer.json [`45a898d`](https://github.com/Cecilapp/Cecil/commit/45a898de58eca2960deee8229b9aacefe564e9e4)
 - test: enhance fixtures [`ddc0f84`](https://github.com/Cecilapp/Cecil/commit/ddc0f84b2b2779a6bc52f2d13794bc148a271c7f)
 - fix: prevent Box double requirement check [`e02f135`](https://github.com/Cecilapp/Cecil/commit/e02f13595d43eba1842f4a713640b85d2669dc3d)
 - doc: add links to configuration page [`ad90fa9`](https://github.com/Cecilapp/Cecil/commit/ad90fa920831a6e9bc187146bdd54bcc97df8987)
@@ -4503,12 +4732,16 @@ All notable changes to this project will be documented in this file. Dates are d
 - feat: block to extend feeds [`4b0bd9d`](https://github.com/Cecilapp/Cecil/commit/4b0bd9dc3b1af72b8e8f827106e95711747e75b4)
 - fix: JSON-LD template [`e811846`](https://github.com/Cecilapp/Cecil/commit/e8118463f7d2b50a986e0eb628679415ca868f88)
 - feat: option to disable default metatag image [`47c729d`](https://github.com/Cecilapp/Cecil/commit/47c729d2f47610a0c5a72e80928afd6df03fd55f)
+- Update composer.lock [`6605f11`](https://github.com/Cecilapp/Cecil/commit/6605f11aceea5643ace8b03d115d110a8fc24f47)
+- Update composer.lock [`3da4f20`](https://github.com/Cecilapp/Cecil/commit/3da4f208cdd0064fa839fcce78f2ab76f11381d8)
 - fix: try to fix deps conflict with PsrExt [`e282d44`](https://github.com/Cecilapp/Cecil/commit/e282d443df47620e6335a2a42caafa0c2117c1e1)
 - fix: d() function without arg [`e1404db`](https://github.com/Cecilapp/Cecil/commit/e1404dbdb392c82c805530fe30c34d22ae875aa4)
 - feat: support menu entry in `url()` [`c5e2692`](https://github.com/Cecilapp/Cecil/commit/c5e269272d4f873e7c162a3f0813f77bfcb63386)
 - chore: update markdownlint action [`3f6036a`](https://github.com/Cecilapp/Cecil/commit/3f6036a11dcefcc7fd78520383e1a43780a0e6f7)
+- Update README.md [`165df8f`](https://github.com/Cecilapp/Cecil/commit/165df8f3022c2d41fea36c9297d99939ac54dec9)
 - fix: iframe video poster [`ce6865b`](https://github.com/Cecilapp/Cecil/commit/ce6865b881fa3216c0fd9e76fe0bf1df12f85f47)
 - docs: add asset.video [`d78f9f3`](https://github.com/Cecilapp/Cecil/commit/d78f9f31dbb3c8114caceaffdbb81285f61c94d0)
+- Update README.md [`55fb3ec`](https://github.com/Cecilapp/Cecil/commit/55fb3ec75b239e07388874df7b2a59af2dc721ca)
 - refactor: cleaning code [`7de0064`](https://github.com/Cecilapp/Cecil/commit/7de00642d36d1d63a2545677a643927ac29feada)
 - refactor: canonicalize joinPath [`6f762d8`](https://github.com/Cecilapp/Cecil/commit/6f762d83cfdad712025b4c530e5ea2996c7b8acc)
 - fix: remove URL double language prefix [`ff85873`](https://github.com/Cecilapp/Cecil/commit/ff85873fb0987c68f6d14f8d7a523dd2433eadab)
@@ -4520,29 +4753,46 @@ All notable changes to this project will be documented in this file. Dates are d
 - fix: page.filepath if virtual page [`d3e2790`](https://github.com/Cecilapp/Cecil/commit/d3e27901db1c0bcc3ef6a114da93206cbe22b0d6)
 - chore: update skeleton about page [`2c8862f`](https://github.com/Cecilapp/Cecil/commit/2c8862f27ef1eeb4f3a5b54b445c45efc6b57a53)
 - fix: site.page [`f2b2914`](https://github.com/Cecilapp/Cecil/commit/f2b2914b0a0a65b5a86fff7d0d22b124d0b05511)
+- Update assets.html.twig [`827b400`](https://github.com/Cecilapp/Cecil/commit/827b400d01f72ee6be00dec66225eac5cd6545d2)
 - fix: metatags favicon asset [`abead7c`](https://github.com/Cecilapp/Cecil/commit/abead7c8fe297095e3f44d3b6b57da69d493c3c0)
+- Update AbstractCommand.php [`73b7696`](https://github.com/Cecilapp/Cecil/commit/73b76968a30b701dcf571968d24ff565b9632ad2)
 - Revert "Update composer.json" [`1a11ed1`](https://github.com/Cecilapp/Cecil/commit/1a11ed17d0c3a3a230f753f7273bfb03a1aec8d0)
+- Update composer.json [`38390a4`](https://github.com/Cecilapp/Cecil/commit/38390a4ded4cb2f632c9cc209f0e6e0f6db67564)
+- Update test.yml [`08827a9`](https://github.com/Cecilapp/Cecil/commit/08827a9ce83bdfd311dd5914b4f5419a5de86279)
+- Update composer.json [`7605020`](https://github.com/Cecilapp/Cecil/commit/7605020fa724a5bbe51c7d7c096bda64ca88a124)
 - feat: add "lastmod" variable (=updated) [`cbd6d60`](https://github.com/Cecilapp/Cecil/commit/cbd6d60f38b728cdca6441b4ca2fcdb137c45251)
+- Update Page 1.md [`94490d4`](https://github.com/Cecilapp/Cecil/commit/94490d4b0712199f89d859128776edde363f9bc1)
 - fix: do not remove section of excluded pages [`5fa069a`](https://github.com/Cecilapp/Cecil/commit/5fa069ace326e6be9d1aac7119caf5b0115d6431)
 - refactor: clean code [`218aa40`](https://github.com/Cecilapp/Cecil/commit/218aa401b26c86b8f3740945088142f1ea7a04f3)
+- Update release.yml [`addecfc`](https://github.com/Cecilapp/Cecil/commit/addecfc9db5a05ded8ea05ac9768f170163326c3)
+- Update test.yml [`5bad243`](https://github.com/Cecilapp/Cecil/commit/5bad243dcb01fcb5b6c279e6756125650f69ccde)
+- Update test.yml [`262fdd9`](https://github.com/Cecilapp/Cecil/commit/262fdd9e8d7b86abf451bf86650bfa311b0900df)
+- Update test.yml [`9b567fd`](https://github.com/Cecilapp/Cecil/commit/9b567fd58d8caad7b4e639e287c35d0056f8ca4b)
+- Update test.yml [`3e01186`](https://github.com/Cecilapp/Cecil/commit/3e0118626900322a721e0c7f68e0b5c33bba9f0a)
+- Update composer.lock [`8d5dfc7`](https://github.com/Cecilapp/Cecil/commit/8d5dfc71c6dda28a0b2c8a3a9fd91625b7ff406e)
+- Update Util.php [`5846199`](https://github.com/Cecilapp/Cecil/commit/5846199546d77c7c334c9715488625d630b93bfd)
 - fix: section pages navigation [`e356512`](https://github.com/Cecilapp/Cecil/commit/e356512b6c47937d96bbca3fbdd92fba043def76)
 - fix: server watcher [`393af9e`](https://github.com/Cecilapp/Cecil/commit/393af9edbe4ed3ea0a00a8a9abc6da9182afe78c)
 - chore: update all-contributors config [`ffa912f`](https://github.com/Cecilapp/Cecil/commit/ffa912f6ef4bd8e3faba005e9bcf214131daf1dd)
 - fix: responsive image handling [`646167a`](https://github.com/Cecilapp/Cecil/commit/646167a2666d29288160c8c3c0fc8a0762931b77)
 - fix: Codacy badge [`c86ec8f`](https://github.com/Cecilapp/Cecil/commit/c86ec8ffce4ac065e4fc7e15284dbc05b8c82cd6)
 - fix: coveralls download link [`b5916eb`](https://github.com/Cecilapp/Cecil/commit/b5916eba60664c8e456f81533e6c96ac21daf4ba)
+- Update SECURITY.md [`d7d2b6e`](https://github.com/Cecilapp/Cecil/commit/d7d2b6ed296e7cf6ecddb561d2d4cf21114ec8b3)
 - feat: option to override author in metatags [`ec4a2b0`](https://github.com/Cecilapp/Cecil/commit/ec4a2b06200dd038fd32a4d765a66b2c126072e0)
 - fix: metatags OG video type [`803fff6`](https://github.com/Cecilapp/Cecil/commit/803fff61e97b4e76cbdfb7f4da566cbdef4d86be)
 - refactor: clean code [`3bc85fd`](https://github.com/Cecilapp/Cecil/commit/3bc85fd2c225724a3b4d81fabc0fed0d3954f5ec)
 - fix: alternate feed link title [`449d06c`](https://github.com/Cecilapp/Cecil/commit/449d06c5750fb48de6b15dfa2b6274750e0e9d53)
 - chore: fix code comment [`3db37e4`](https://github.com/Cecilapp/Cecil/commit/3db37e4360d1cd83f28371aa26453491ba081c1d)
+- Update markdown.md [`1edbdb2`](https://github.com/Cecilapp/Cecil/commit/1edbdb2ff6ce79f63c1e8479ea374fc8dd5e98ee)
 - fix: command `pages` argument parsing [`1b4e9d9`](https://github.com/Cecilapp/Cecil/commit/1b4e9d9870b92ea00cd7460a605f0f63df3cf2a4)
 - fix: Google Fonts hack extension [`4578df4`](https://github.com/Cecilapp/Cecil/commit/4578df4eac4b1454524fc79e2231751dd9b0c308)
 - chore: add "code" script [`3120c05`](https://github.com/Cecilapp/Cecil/commit/3120c0506029335fc648d82cdcebd8acfeaf79a5)
+- Update phpunit.xml.dist [`a9e9336`](https://github.com/Cecilapp/Cecil/commit/a9e9336618f467a969b8d0dee2bc24ee262ac24c)
 - refactor: enhances code [`cfa8566`](https://github.com/Cecilapp/Cecil/commit/cfa85663646df501cda53fb4a08545b1cd0ba2de)
 - chore: update markdownlint-cli [`ad05eec`](https://github.com/Cecilapp/Cecil/commit/ad05eecf756708c276aba01868a5b8d44721c85e)
 - fix: clear-cache cmd option [`b92ace4`](https://github.com/Cecilapp/Cecil/commit/b92ace465b3d8989ad7ea42e1592a7208c767c4f)
 - fix: temporary disable Box dump-autoload [`e05bca4`](https://github.com/Cecilapp/Cecil/commit/e05bca4dbe685fb0bcc38d0f7adaa2f835b1df94)
+- Update release.yml [`07f6277`](https://github.com/Cecilapp/Cecil/commit/07f6277d19a164d0ec917d7694954f422fd6316c)
 - refactor: enhance code quality [`af3027d`](https://github.com/Cecilapp/Cecil/commit/af3027d90a00affb9685ad10728b8c3741c564b6)
 - fix: default meta title [`e09c2ca`](https://github.com/Cecilapp/Cecil/commit/e09c2caaba2ebb95b8fc31d7e15d0d01f8614a1a)
 - refactor: clean code [`b758c54`](https://github.com/Cecilapp/Cecil/commit/b758c548fac08c5c402032cda6f914fd85d22836)
@@ -4559,12 +4809,25 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore(deps-dev): bump symfony/var-dumper from 5.4.22 to 5.4.23 [`#1685`](https://github.com/Cecilapp/Cecil/pull/1685)
 - chore(deps): bump symfony/process from 5.4.22 to 5.4.23 [`#1684`](https://github.com/Cecilapp/Cecil/pull/1684)
 - chore: update deps [`060d208`](https://github.com/Cecilapp/Cecil/commit/060d20833b0007dfa968060f35042e7d4ae048e3)
+- Update test.yml [`129ac02`](https://github.com/Cecilapp/Cecil/commit/129ac0272afbcce07fffe3c07e626578cbed1ac6)
+- Update test.yml [`002298c`](https://github.com/Cecilapp/Cecil/commit/002298cc05e06ca4c09f87592b4f457ef54c2211)
 - docs: update metatags [`3fd032b`](https://github.com/Cecilapp/Cecil/commit/3fd032b27bd458b36267282d452228116ec72b35)
 - perf: collection item access [`4063d39`](https://github.com/Cecilapp/Cecil/commit/4063d390eb9d9ced965ee3e9022066621440ab91)
+- Update test.yml [`caee754`](https://github.com/Cecilapp/Cecil/commit/caee7547a9a041019d07214a98556c5fb217e0e8)
 - fix: json-ld template [`5ef15e7`](https://github.com/Cecilapp/Cecil/commit/5ef15e7279664ee5fb98125fb3188dab5e47287d)
+- Update test.yml [`394861c`](https://github.com/Cecilapp/Cecil/commit/394861ce74c71732069d9cc3f62ce7637ea2669f)
+- Update test.yml [`722460d`](https://github.com/Cecilapp/Cecil/commit/722460db329b9130041fd15ec7320d39177ab5a8)
+- Update test.yml [`2c040a3`](https://github.com/Cecilapp/Cecil/commit/2c040a3e08c80dd43ccd4fa353a54d631fd9efb9)
 - fix: logo in JSON-LD [`6cfed7a`](https://github.com/Cecilapp/Cecil/commit/6cfed7aa51e3514d556c10567d66f0cb3d786615)
+- Update test.yml [`b581608`](https://github.com/Cecilapp/Cecil/commit/b5816083a7341f6dd088235b60c1c1af1e4aa10f)
+- Update test.yml [`99ac32e`](https://github.com/Cecilapp/Cecil/commit/99ac32e4b932b27b1f9e4c0903177f16a43edf24)
+- Update test.yml [`777eeeb`](https://github.com/Cecilapp/Cecil/commit/777eeebfa64a3784a77d5ac35d1acfcd6d179b8e)
 - perf: composer dump-autoloader for release [`1fbda78`](https://github.com/Cecilapp/Cecil/commit/1fbda78648a2a833f148356c0d8a97c0ac877b38)
+- Update test.yml [`74032a3`](https://github.com/Cecilapp/Cecil/commit/74032a3e77f8b41691c35267ce8836c46d400ef0)
+- Update test.yml [`b02d69b`](https://github.com/Cecilapp/Cecil/commit/b02d69bf94fa043227878cc49654a4e6c06cbe75)
+- Update test.yml [`1a27106`](https://github.com/Cecilapp/Cecil/commit/1a271065729d53104d4962854c1250857bce59ca)
 - perf: move postprocessors autoloader [`a4d8912`](https://github.com/Cecilapp/Cecil/commit/a4d89127c03c36cbd214730bdc61448a326748f1)
+- Update test.yml [`d7d001a`](https://github.com/Cecilapp/Cecil/commit/d7d001a2dec936dd251ff5b45d89f90cc08d06a3)
 - Create googleanalytics.js.twig [`9fd27bc`](https://github.com/Cecilapp/Cecil/commit/9fd27bc94759c7e436530df50c22784ea23edbe9)
 
 #### [8.0.0-beta.4](https://github.com/Cecilapp/Cecil/compare/8.0.0-beta.3...8.0.0-beta.4)
@@ -4572,17 +4835,33 @@ All notable changes to this project will be documented in this file. Dates are d
 > 6 May 2023
 
 - tests: enhance fixtures [`d8f2720`](https://github.com/Cecilapp/Cecil/commit/d8f2720c3fb7fe9b79a3887b82fd7c34bf531fc3)
+- Update assets.html.twig [`48579b7`](https://github.com/Cecilapp/Cecil/commit/48579b75e6590895f261dac4f346cb0b9b8d01de)
+- Update composer.lock [`380e7fb`](https://github.com/Cecilapp/Cecil/commit/380e7fb222674a7dbf37227edea43b35732d4be5)
 - refactor: Remove deprecated [`20d3661`](https://github.com/Cecilapp/Cecil/commit/20d36616af6282a7fd5f42f39fb186b988615748)
+- Update assets.html.twig [`6e38426`](https://github.com/Cecilapp/Cecil/commit/6e38426345507af5259193db65e018ac2087f5fb)
 - tests: enhance fixtures [`90bd624`](https://github.com/Cecilapp/Cecil/commit/90bd624fc5c40ec09e48d6e1eb0a9af0d5a021fb)
+- Update assets.html.twig [`19bbf1c`](https://github.com/Cecilapp/Cecil/commit/19bbf1c4caf363b8c5b6f1882da07dcf627992ca)
 - refactor: remove Google Analytics [`1ad6011`](https://github.com/Cecilapp/Cecil/commit/1ad60118fc1939f94d0f187b4f92aa911de8c17c)
 - chore: update deps [`7a238dd`](https://github.com/Cecilapp/Cecil/commit/7a238ddece153d3546cc3c434917cc0595706f74)
 - fix: Assets bundle [`dca5491`](https://github.com/Cecilapp/Cecil/commit/dca5491da43d2c201b9970f4c7438e47044d8932)
+- Update assets.html.twig [`2329ba2`](https://github.com/Cecilapp/Cecil/commit/2329ba289c519cf4b143a5d2a1ad5de40db9febb)
 - refactor: enhances asset find file [`84f1f64`](https://github.com/Cecilapp/Cecil/commit/84f1f649ab9c5820801e63a8105e0e629bf25699)
 - refactor: enhance Asset find file [`b9292f9`](https://github.com/Cecilapp/Cecil/commit/b9292f9d0a63a6228e752cc3e8e914d14dfaf202)
 - chore: update deps [`81b3a9a`](https://github.com/Cecilapp/Cecil/commit/81b3a9a1faafaa29ac82698520dff7d540c9e12e)
+- Update assets.html.twig [`ef2645e`](https://github.com/Cecilapp/Cecil/commit/ef2645e556749a66a74ce196fbb28d96a06c049f)
 - fix: remote asset fallback [`ecb4d30`](https://github.com/Cecilapp/Cecil/commit/ecb4d305cb3b546394dfb166710fcbc7f67e3669)
 - fix: html asset filter for WebP [`3a9868c`](https://github.com/Cecilapp/Cecil/commit/3a9868c599fbcd764bfc69e3e090314cd06809fc)
+- Update Build.php [`03e3ef1`](https://github.com/Cecilapp/Cecil/commit/03e3ef109c80cdb90150e08ffbc80bb0b8999802)
+- Update redirect-with-title.md [`4271e7d`](https://github.com/Cecilapp/Cecil/commit/4271e7d30b80743d815becd12c245a3e0c2846b3)
+- Update functions_and_filters.html.twig [`5b64724`](https://github.com/Cecilapp/Cecil/commit/5b647249ce920b1adcbf6a1aba45d58d2e19b28e)
+- Update config.php [`e87e944`](https://github.com/Cecilapp/Cecil/commit/e87e9442f26f2fa948d369029236fa3e9e5b8976)
+- Update Asset.php [`67b209a`](https://github.com/Cecilapp/Cecil/commit/67b209ab3230bf77a9fc71e2a1daab4ef9eec260)
+- Update Asset.php [`191781b`](https://github.com/Cecilapp/Cecil/commit/191781b8ae90d45ee796ff931acc28251401bb4e)
 - tests: add PHP MD [`a96957c`](https://github.com/Cecilapp/Cecil/commit/a96957c8ad1dc888bc8e5137042d4dabeab83f50)
+- Update .scrutinizer.yml [`cad069b`](https://github.com/Cecilapp/Cecil/commit/cad069b644ed52efaf4ae987282c112a465b4827)
+- Update Build.php [`cd3d941`](https://github.com/Cecilapp/Cecil/commit/cd3d941ce040e6a40150dbb8856cd888cf5b67f2)
+- Update Config.php [`b5fee26`](https://github.com/Cecilapp/Cecil/commit/b5fee26cc15ee0f89e7c930bab5a3a20cadce655)
+- Update Serve.php [`7905f6b`](https://github.com/Cecilapp/Cecil/commit/7905f6b0d15c3210784955b4c9bc3b6e5f9f5b34)
 - Create cecil-logo.png [`fa72cc1`](https://github.com/Cecilapp/Cecil/commit/fa72cc1bf93979b55e7974ee0197d64bd5bc6317)
 
 #### [8.0.0-beta.3](https://github.com/Cecilapp/Cecil/compare/8.0.0-beta.2...8.0.0-beta.3)
@@ -4594,10 +4873,17 @@ All notable changes to this project will be documented in this file. Dates are d
 - fix: handle remote asset with query string [`#1680`](https://github.com/Cecilapp/Cecil/pull/1680)
 - chore(deps-dev): bump phpstan/phpstan from 1.10.13 to 1.10.14 [`#1679`](https://github.com/Cecilapp/Cecil/pull/1679)
 - refactor: assets post process -&gt; optimize [`9650988`](https://github.com/Cecilapp/Cecil/commit/96509886fb65d8361879bdc8b5128b5b7177e067)
+- Update Asset.php [`c7899d3`](https://github.com/Cecilapp/Cecil/commit/c7899d3b768656b9ef147f435cb29d9d8efbc654)
 - chore: update deps [`2ef612d`](https://github.com/Cecilapp/Cecil/commit/2ef612dd1f37a5c48fe68572cc4f8f5418af6938)
 - chore: update deps [`3ac5f66`](https://github.com/Cecilapp/Cecil/commit/3ac5f6678c7dec414f0290f1e2928b2cdeb59cad)
+- Update Asset.php [`0f16caa`](https://github.com/Cecilapp/Cecil/commit/0f16caa419338508265264972ea5798a7810e950)
+- Update Images.php [`cc9f628`](https://github.com/Cecilapp/Cecil/commit/cc9f62869f404731390a7d0b88a86d6394e6c1c5)
 - Add support of PHP 8.2 [`0566b06`](https://github.com/Cecilapp/Cecil/commit/0566b066be34e6806a844886abb0c6c111c4c9c3)
 - chore: deploy docs on PR [`d44afa8`](https://github.com/Cecilapp/Cecil/commit/d44afa81811f0ddcb29675cd84e4fd1292fbabe9)
+- Update Asset.php [`a8926f6`](https://github.com/Cecilapp/Cecil/commit/a8926f6aaf12b5cdf9993a85a8fb613e0855baf9)
+- Update composer.json [`5771b50`](https://github.com/Cecilapp/Cecil/commit/5771b508be7fd89294a8eb1f1883e98aac0e82a2)
+- Update Asset.php [`9d80dbe`](https://github.com/Cecilapp/Cecil/commit/9d80dbe97852eed914550e0720c42ec705f80deb)
+- Update Config.php [`41dbfc9`](https://github.com/Cecilapp/Cecil/commit/41dbfc942742ad54ff9a0013b37e797a64065203)
 
 #### [8.0.0-beta.2](https://github.com/Cecilapp/Cecil/compare/8.0.0-beta.1...8.0.0-beta.2)
 
@@ -4605,21 +4891,106 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Delete 8-Extend.md [`6b3c7b8`](https://github.com/Cecilapp/Cecil/commit/6b3c7b863827c49a9d3ff867a5641eee866df547)
 - Create 7-Extend.md [`93caaa6`](https://github.com/Cecilapp/Cecil/commit/93caaa6381fa05bdea8b1f19bc4e323147f9e876)
+- Update Config.php [`7884bb2`](https://github.com/Cecilapp/Cecil/commit/7884bb2fe994b94a53aae62f91199c5760529cdc)
 - Create 8-Library.md [`c26a88b`](https://github.com/Cecilapp/Cecil/commit/c26a88bf4e17c64f4a2307684abf849e56ef61a8)
 - Delete 7-Library.md [`80fb5bb`](https://github.com/Cecilapp/Cecil/commit/80fb5bb137441d4da5f247e97e18bcdb0cdf01e9)
+- Update Config.php [`94f8676`](https://github.com/Cecilapp/Cecil/commit/94f8676be55caf8a6493a702ac9c88b9536c920a)
+- Update Config.php [`c2bd16a`](https://github.com/Cecilapp/Cecil/commit/c2bd16a86c6e9f30162c64f69eb9ddd377cb1521)
+- Update Builder.php [`869f662`](https://github.com/Cecilapp/Cecil/commit/869f662bfb156b6e6de8885d8ac1628a4c61178c)
+- Update default.php [`b79a9d0`](https://github.com/Cecilapp/Cecil/commit/b79a9d084ea8e8d07da6b382b8b7d4331bddaeb6)
 - Create ConfigException.php [`ac8d818`](https://github.com/Cecilapp/Cecil/commit/ac8d818473fa887b0e2eb93b85ab87b1f6eec161)
+- Update Config.php [`85d4d4b`](https://github.com/Cecilapp/Cecil/commit/85d4d4bdcb2a2202e7cbade595f3c93bbf520977)
+- Update Config.php [`d5dc004`](https://github.com/Cecilapp/Cecil/commit/d5dc00475b264c1524452f35396776798152f0bf)
+- Update composer.lock [`9c2844e`](https://github.com/Cecilapp/Cecil/commit/9c2844e275d91b73fb9cf6b6edf7378838e7d22f)
+- Update cdn-providers.md [`8d92f15`](https://github.com/Cecilapp/Cecil/commit/8d92f15aabebe2781a11a2abf4638c766972b1a8)
+- Update docs.yml [`6f92b2c`](https://github.com/Cecilapp/Cecil/commit/6f92b2cb1a143c7c2ec47a455f1bf754a012878a)
+- Update cdn-providers.md [`df93de4`](https://github.com/Cecilapp/Cecil/commit/df93de45e52712634cd399e2ccaaa261e5f85c5c)
+- Update locale-codes.md [`3cbc4d1`](https://github.com/Cecilapp/Cecil/commit/3cbc4d12dd0b9ff45f0137fba014176bdb9fa376)
+- Update 4-Configuration.md [`a432b1d`](https://github.com/Cecilapp/Cecil/commit/a432b1d76532eee9f45227bdb0f9b4671a51df2d)
+- Update Config.php [`de659ca`](https://github.com/Cecilapp/Cecil/commit/de659ca436f43be9b2a05d745bfb32cc1381b1ec)
+- Update Config.php [`8296cf5`](https://github.com/Cecilapp/Cecil/commit/8296cf5387e63e7bee9fb1b5744f4fa83dae7da0)
+- Update ConfigException.php [`f52a908`](https://github.com/Cecilapp/Cecil/commit/f52a908237db6a69d802c4d8f4f714e26ab327b4)
+- Update cdn-providers.md [`cfce2cd`](https://github.com/Cecilapp/Cecil/commit/cfce2cda34c40837fcea1b277930ac4c5b953238)
+- Update 3-Templates.md [`efdff7f`](https://github.com/Cecilapp/Cecil/commit/efdff7fb4bca5d03ae46453c0764ee95f6e0acbd)
+- Update 4-Configuration.md [`3d64d3c`](https://github.com/Cecilapp/Cecil/commit/3d64d3ccbc305328c621c6d1c0ec3cf16a90eaeb)
+- Update 2-Content.md [`c27f31b`](https://github.com/Cecilapp/Cecil/commit/c27f31b6a53dc08b78470f674462a42baabb5204)
 
 #### [8.0.0-beta.1](https://github.com/Cecilapp/Cecil/compare/7.55.0...8.0.0-beta.1)
 
 > 19 April 2023
 
+- Update 4-Configuration.md [`f23b55d`](https://github.com/Cecilapp/Cecil/commit/f23b55d84c11f500315362c3594922210e7a1e83)
 - cleaning default config [`dd3a65a`](https://github.com/Cecilapp/Cecil/commit/dd3a65a0853b2d7e17e7b78fbab047426f4e1399)
+- Update config.php [`c0fab91`](https://github.com/Cecilapp/Cecil/commit/c0fab914749c972361ee86c9f081eed65e5c1ad7)
 - Create Post Process class [`e11b516`](https://github.com/Cecilapp/Cecil/commit/e11b5163c5cffe04e7f4c52c9bbd61fd8c8677e8)
+- Update default.php [`681c483`](https://github.com/Cecilapp/Cecil/commit/681c4834f2aed03e4beb22505f84f801e80bec58)
 - feat: better extensibility [`35bdb2d`](https://github.com/Cecilapp/Cecil/commit/35bdb2d86bfd0611a3ff9c98aaf962a8abab4108)
+- Update 4-Configuration.md [`9cdd3ea`](https://github.com/Cecilapp/Cecil/commit/9cdd3eaa4f670e16a68816640ebbaf7415b889a7)
+- Update default.php [`101221b`](https://github.com/Cecilapp/Cecil/commit/101221bb9d5cb5b915d74754b64762c6dd4a61ac)
+- Update 4-Configuration.md [`f3005cc`](https://github.com/Cecilapp/Cecil/commit/f3005cc41e4f456a4c94a62260dd43df711abec0)
+- Update Config.php [`f1dd2da`](https://github.com/Cecilapp/Cecil/commit/f1dd2dafedd1cca7636584bab59ad93db46649a0)
 - Create 8-Extend.md [`6505f13`](https://github.com/Cecilapp/Cecil/commit/6505f13c01eb52fb3ce6e1192ee19d18687bac0f)
 - Create Config.php [`44da29c`](https://github.com/Cecilapp/Cecil/commit/44da29c458c61dec219ccab39df8e4b2f7aacad4)
+- Update 8-Extend.md [`e1b3e06`](https://github.com/Cecilapp/Cecil/commit/e1b3e060199d70b719cb3a2c814b1193bce4deae)
 - Create cdn-providers.md [`59e7060`](https://github.com/Cecilapp/Cecil/commit/59e70604a7b1ed026041c20bd98dc695e9fd1f2b)
+- Update Render.php [`23a7696`](https://github.com/Cecilapp/Cecil/commit/23a7696dd88f559bb637cb5161a0f78699529513)
+- Update composer.lock [`ade6d6c`](https://github.com/Cecilapp/Cecil/commit/ade6d6ce3b847f24f4c4843329bb29e80b01abf7)
+- Update Parsedown.php [`1316def`](https://github.com/Cecilapp/Cecil/commit/1316def5ceeaeeb6459fe8d5f1723cdfe5332ed7)
+- Update 2-Content.md [`7f82450`](https://github.com/Cecilapp/Cecil/commit/7f8245050c9d03cd3c0a469fe57f73e707779b3a)
 - Create Test.php [`c4b8a6e`](https://github.com/Cecilapp/Cecil/commit/c4b8a6e907c333a5a2157c075dea28490b68b929)
+- Update 3-Templates.md [`558359a`](https://github.com/Cecilapp/Cecil/commit/558359af1ca07879e676487e62a5a85d30a8f8ab)
+- Update config.php [`cd8b075`](https://github.com/Cecilapp/Cecil/commit/cd8b0755b0a113723e2a1b62f2f94ae89360e3fe)
+- Update 2-Content.md [`e1bda58`](https://github.com/Cecilapp/Cecil/commit/e1bda58e5edf65ab47015b512a5e5efddc2bca25)
+- Update 4-Configuration.md [`8a8e756`](https://github.com/Cecilapp/Cecil/commit/8a8e7567af87418cde273c0c7119b0faab88fc8c)
+- Update Site.php [`aa76675`](https://github.com/Cecilapp/Cecil/commit/aa76675598ee5b44f7d091a70fd44a9b2e8d1f4f)
+- Update Config.php [`06d46c9`](https://github.com/Cecilapp/Cecil/commit/06d46c9a624843855b29d8cd5ec895698948c950)
+- Update 8-Extend.md [`a5433af`](https://github.com/Cecilapp/Cecil/commit/a5433afa3fcca80ea9bbf03784093ab9d2971446)
+- Update 7-Library.md [`8240a1f`](https://github.com/Cecilapp/Cecil/commit/8240a1f89f95a9bf2dd2dd86066bf51a57da1d38)
+- Update 3-Templates.md [`3660102`](https://github.com/Cecilapp/Cecil/commit/36601026af31f1432d355b777c95700841e0c071)
+- Update 3-Templates.md [`ff0d2f1`](https://github.com/Cecilapp/Cecil/commit/ff0d2f16afb02c728762c7abb54d31c72f8f66f8)
+- Update composer.lock [`a9defa2`](https://github.com/Cecilapp/Cecil/commit/a9defa2b63d04862c14d7b4e851b360efc728ee7)
+- Update default.php [`8ea48fd`](https://github.com/Cecilapp/Cecil/commit/8ea48fdb63ea9ec06a00ca4c2c79645cca0b7a90)
+- Update composer.json [`31dfe6d`](https://github.com/Cecilapp/Cecil/commit/31dfe6dd8655e4bbdaa382e3cebec96df235519d)
+- Update filters.html.twig [`cf2a41c`](https://github.com/Cecilapp/Cecil/commit/cf2a41c877bb16c6a10c9b8e23668908255fc244)
+- Update default.php [`b937cac`](https://github.com/Cecilapp/Cecil/commit/b937cac47ccf20ead02c3312ab28f9062a4c5600)
+- Update intl.html.twig [`861584f`](https://github.com/Cecilapp/Cecil/commit/861584f8498098e1d74b79a03826595b5248a439)
+- Update default.php [`2523e4e`](https://github.com/Cecilapp/Cecil/commit/2523e4e131afbb20d9b3aa635abbc52fb26c87cc)
+- Update default.php [`04127d8`](https://github.com/Cecilapp/Cecil/commit/04127d8ff61c5c75636b8f4fb300be7cd0ad5bdb)
+- Update Page.php [`0c06c6a`](https://github.com/Cecilapp/Cecil/commit/0c06c6a297eba89865b066482adc698541eabe80)
+- Update Language.php [`15a265b`](https://github.com/Cecilapp/Cecil/commit/15a265b944733570b4cfee0c8660f3df1257831b)
+- Update Render.php [`aea61a2`](https://github.com/Cecilapp/Cecil/commit/aea61a25611c99a9a64b39856fffc3e5ef6c80d7)
+- Update 3-Templates.md [`abcc8c5`](https://github.com/Cecilapp/Cecil/commit/abcc8c564b7d95ed4da4e78ec4da64ab27e33cac)
+- Update 6-Deploy.md [`9a8b18f`](https://github.com/Cecilapp/Cecil/commit/9a8b18f23cdba407f6da45c00d8f4e6111877c9f)
+- Update Generate.php [`4149201`](https://github.com/Cecilapp/Cecil/commit/414920180e2949a756e08be5e9a6d00fee2a4d9f)
+- Update Render.php [`6ceec03`](https://github.com/Cecilapp/Cecil/commit/6ceec03d3c23d94a54be21fcbcd138a2aef837a4)
+- Update UtilExtractTemplates.php [`c08bc70`](https://github.com/Cecilapp/Cecil/commit/c08bc70371023dc517c346205c81b76bc1da23d9)
+- Update Render.php [`3ad2034`](https://github.com/Cecilapp/Cecil/commit/3ad20341abec45aa862fc02a81a6e84cf51f13d8)
+- Update url.html.twig [`a056e6c`](https://github.com/Cecilapp/Cecil/commit/a056e6cbeb460bbe919661877fc7bcc3c47f096c)
+- Update sitemap.xml.twig [`ae0408f`](https://github.com/Cecilapp/Cecil/commit/ae0408f65ea89d6971e31387df4101741827989c)
+- Update Create.php [`07f2535`](https://github.com/Cecilapp/Cecil/commit/07f25351599999f1792c45f5e8c26a02ecdb01bd)
+- Update Core.php [`d5055d8`](https://github.com/Cecilapp/Cecil/commit/d5055d88d117574c5f0d9a91a8c3493032a4f2c9)
+- Update Layout.php [`c8d018e`](https://github.com/Cecilapp/Cecil/commit/c8d018ec1114643f9c9932b8351907dd10e7495f)
+- Update config.php [`2a972b5`](https://github.com/Cecilapp/Cecil/commit/2a972b598c3fe1eb1ddb9528758e46c907a8bc0f)
+- Update fm-variables.md [`952d833`](https://github.com/Cecilapp/Cecil/commit/952d83326cbca35a3f07146bb8cbd5fc30970ed2)
+- Update intl.md [`f1ceb91`](https://github.com/Cecilapp/Cecil/commit/f1ceb91178b2d685016a95eb90f859ac892826c5)
+- Update intl.fr.md [`bcd1bd9`](https://github.com/Cecilapp/Cecil/commit/bcd1bd9ef23b327fffc5169c2bd9ed10c5306627)
+- Update fmvariables.html.twig [`f2fefe0`](https://github.com/Cecilapp/Cecil/commit/f2fefe0cd88b22f478e1cc4675240ea4361b3cd1)
+- Update Twig.php [`f138169`](https://github.com/Cecilapp/Cecil/commit/f138169ddae50bec0f902f1470448e11536c7dbf)
+- Update Twig.php [`7bb73d0`](https://github.com/Cecilapp/Cecil/commit/7bb73d0e5268ea39aff856bf7c29ccb61c6527e6)
+- Update Twig.php [`e774e2c`](https://github.com/Cecilapp/Cecil/commit/e774e2c89bf69aabf5050a988fd1078cd330e903)
+- Update Asset.php [`2312140`](https://github.com/Cecilapp/Cecil/commit/23121406e7ef5630d5c438623cfec5f3b9ce652c)
+- Update Builder.php [`20e1377`](https://github.com/Cecilapp/Cecil/commit/20e1377e8fc94f9252c627ea40b77b82f262410f)
+- Update composer.lock [`f413bec`](https://github.com/Cecilapp/Cecil/commit/f413beca3f7760d6ffca319ed1c9093b8f8c56bd)
+- Update Twig.php [`faa5fa5`](https://github.com/Cecilapp/Cecil/commit/faa5fa5fd71f5688969d2dc2741a2d10af240e78)
+- Update Layout.php [`0c6f73a`](https://github.com/Cecilapp/Cecil/commit/0c6f73a76c1d02df61b25606a4f7a0373a927c95)
+- Update twig-extensions.html.twig [`18ae692`](https://github.com/Cecilapp/Cecil/commit/18ae692501a0fe708fbb78f8f4bf6bb27ed668b3)
+- Update Test.php [`92252a7`](https://github.com/Cecilapp/Cecil/commit/92252a7abacc933421b2d1f6843d6b28cd743f12)
+- Update VirtualPages.php [`35df5c2`](https://github.com/Cecilapp/Cecil/commit/35df5c274c55ef8911f0eb278a152b1496a42431)
+- Update DefaultPages.php [`2242510`](https://github.com/Cecilapp/Cecil/commit/2242510c4bea5e44634691a7b7ff26c458d5a65e)
+- Update Generate.php [`b4df308`](https://github.com/Cecilapp/Cecil/commit/b4df308875556ff866556a62c7c19c75a28313bd)
+- Update Util.php [`bbb0d6e`](https://github.com/Cecilapp/Cecil/commit/bbb0d6e9f30988ce8ed219a4ee8a7b1bdb1021bf)
+- Update Convert.php [`0c00ecd`](https://github.com/Cecilapp/Cecil/commit/0c00ecdcd71d9aaeddd3358c34231e5f38e17df1)
+- Update Test.php [`8abbe0f`](https://github.com/Cecilapp/Cecil/commit/8abbe0f8c67c61c8e5dd4e8613dc1aa294088866)
 
 #### [7.55.0](https://github.com/Cecilapp/Cecil/compare/7.54.3...7.55.0)
 
@@ -4702,6 +5073,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 6 November 2023
 
 - fix: `site.page` variable if multilingual is false [`9c61ed3`](https://github.com/Cecilapp/Cecil/commit/9c61ed335b6a8612ca889dcebc686fdc36b60188)
+- Update release.yml [`07f6277`](https://github.com/Cecilapp/Cecil/commit/07f6277d19a164d0ec917d7694954f422fd6316c)
 
 #### [7.52.0](https://github.com/Cecilapp/Cecil/compare/7.51.2...7.52.0)
 
@@ -4764,11 +5136,19 @@ All notable changes to this project will be documented in this file. Dates are d
 - feat: support menu entry in `url()` [`c5e2692`](https://github.com/Cecilapp/Cecil/commit/c5e269272d4f873e7c162a3f0813f77bfcb63386)
 - chore: update release changelog [`da797a5`](https://github.com/Cecilapp/Cecil/commit/da797a56fb8c6d62503a56752a15b68459367f18)
 
+#### [7.50.0-beta.2](https://github.com/Cecilapp/Cecil/compare/7.50.0-beta.1...7.50.0-beta.2)
+
+> 20 October 2023
+
+- Update Page.php [`c048224`](https://github.com/Cecilapp/Cecil/commit/c0482243a03c5c23331821e2a5dadd43a966617f)
+- Update Homepage.php [`15340ce`](https://github.com/Cecilapp/Cecil/commit/15340ce0eda60988c1259f087cbccdb406febb1f)
+
 #### [7.50.0-beta.1](https://github.com/Cecilapp/Cecil/compare/7.49.1...7.50.0-beta.1)
 
 > 20 October 2023
 
 - feat: path prefix for default language [`87e460a`](https://github.com/Cecilapp/Cecil/commit/87e460a18c778395d1ba5655d3e094e6e641df05)
+- Update Page.php [`1fb85b4`](https://github.com/Cecilapp/Cecil/commit/1fb85b4a3d76fd754679a1f7dd7b0f6cf1ae9db2)
 
 #### [7.49.1](https://github.com/Cecilapp/Cecil/compare/7.49.0...7.49.1)
 
@@ -4854,14 +5234,19 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore(deps): bump cocur/slugify from 4.4.0 to 4.5.0 [`#1785`](https://github.com/Cecilapp/Cecil/pull/1785)
 - chore(deps-dev): bump phpunit/phpunit from 9.6.11 to 9.6.12 [`#1784`](https://github.com/Cecilapp/Cecil/pull/1784)
 - chore(deps-dev): bump phpstan/phpstan from 1.10.33 to 1.10.34 [`#1783`](https://github.com/Cecilapp/Cecil/pull/1783)
+- Update .all-contributorsrc [`13726fa`](https://github.com/Cecilapp/Cecil/commit/13726fa41621d155a65ab4a8b751ed3c01208cf1)
+- Update contributors template.md [`1022a61`](https://github.com/Cecilapp/Cecil/commit/1022a61ca3e391acb76d56bd1bf1c69e06c4e487)
 - chore: update (and fix) dependencies [`76ae68f`](https://github.com/Cecilapp/Cecil/commit/76ae68f1de01ed3ca2fabd1473f2920d85a9f2ee)
 - chore: update deps [`fe390db`](https://github.com/Cecilapp/Cecil/commit/fe390dbceac458dcd80e7f7476117f38980b2d66)
+- Update .styleci.yml [`4999e63`](https://github.com/Cecilapp/Cecil/commit/4999e636696d9ebaab72492891197a31d94a694e)
 - chore: fix deps [`1adb67b`](https://github.com/Cecilapp/Cecil/commit/1adb67b20cc6ebed30ca9c75dcf824893755aaed)
 - chore: cleaning code [`da2e8eb`](https://github.com/Cecilapp/Cecil/commit/da2e8eb998a61832c96c7f08564d05542a9cd820)
 - docs: minor update of File Prefix [`16c2793`](https://github.com/Cecilapp/Cecil/commit/16c279393e5140e4955f170ceaf1d7b1e82ad242)
+- Update README.md [`da81f01`](https://github.com/Cecilapp/Cecil/commit/da81f011546028b46004f27d9fd8571f986d7299)
 - docs: update asset options [`d60cbad`](https://github.com/Cecilapp/Cecil/commit/d60cbad9ea1336ae81561416fbde552c11bc7111)
 - chore: update deps [`59ab175`](https://github.com/Cecilapp/Cecil/commit/59ab17501a3896eb75e3451d958966a6be355097)
 - Create .styleci.yml [`35ab637`](https://github.com/Cecilapp/Cecil/commit/35ab6375ba32216b1ba0c84f6355d189f798dd92)
+- Update README.md [`165df8f`](https://github.com/Cecilapp/Cecil/commit/165df8f3022c2d41fea36c9297d99939ac54dec9)
 - chore: update deps [`7bbfb03`](https://github.com/Cecilapp/Cecil/commit/7bbfb039d31aee48d58d380ae827f0469d5c21ff)
 
 #### [7.47.1](https://github.com/Cecilapp/Cecil/compare/7.47.0...7.47.1)
@@ -4876,6 +5261,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - Create SECURITY.md [`f2c394c`](https://github.com/Cecilapp/Cecil/commit/f2c394caaed9a9f269d54fc91b88738c6a016ca3)
 - docs: fix CONTRIBUTING.md [`34fa42f`](https://github.com/Cecilapp/Cecil/commit/34fa42f0c933e99b432d86dd12ad33bd2617269d)
 - docs: update SECURITY.md [`02c9953`](https://github.com/Cecilapp/Cecil/commit/02c995342d4f352eae5b778c6d048c310c317073)
+- Update SECURITY.md [`d7d2b6e`](https://github.com/Cecilapp/Cecil/commit/d7d2b6ed296e7cf6ecddb561d2d4cf21114ec8b3)
 
 #### [7.47.0](https://github.com/Cecilapp/Cecil/compare/7.46.10...7.47.0)
 
@@ -5046,6 +5432,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: update deps [`f963d1a`](https://github.com/Cecilapp/Cecil/commit/f963d1a53d1672712b2e121ce161bb9514ee31b8)
 - fix: page.filepath if virtual page [`d3e2790`](https://github.com/Cecilapp/Cecil/commit/d3e27901db1c0bcc3ef6a114da93206cbe22b0d6)
 - chore: update skeleton about page [`2c8862f`](https://github.com/Cecilapp/Cecil/commit/2c8862f27ef1eeb4f3a5b54b445c45efc6b57a53)
+- Update Page 1.md [`94490d4`](https://github.com/Cecilapp/Cecil/commit/94490d4b0712199f89d859128776edde363f9bc1)
 
 #### [7.43.0](https://github.com/Cecilapp/Cecil/compare/7.42.0...7.43.0)
 
@@ -5059,6 +5446,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - refactor: default templates [`be7f21e`](https://github.com/Cecilapp/Cecil/commit/be7f21eb7513d3e5f98c295d8c122b4d0f1c0be8)
 - chore: update deps [`2f90105`](https://github.com/Cecilapp/Cecil/commit/2f90105d065e5c24f945886496e9f9f0c0dbf034)
 - chore: update translation file [`c3946e4`](https://github.com/Cecilapp/Cecil/commit/c3946e48c25b94cb71c52031772a5001dc605b8e)
+- Update markdown.md [`1edbdb2`](https://github.com/Cecilapp/Cecil/commit/1edbdb2ff6ce79f63c1e8479ea374fc8dd5e98ee)
 
 #### [7.42.0](https://github.com/Cecilapp/Cecil/compare/7.41.1...7.42.0)
 
@@ -5097,6 +5485,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore(deps): bump twig/twig from 3.6.0 to 3.6.1 [`#1715`](https://github.com/Cecilapp/Cecil/pull/1715)
 - chore(deps): bump matthiasmullie/minify from 1.3.70 to 1.3.71 [`#1714`](https://github.com/Cecilapp/Cecil/pull/1714)
 - chore(deps-dev): bump phpstan/phpstan from 1.10.16 to 1.10.18 [`#1713`](https://github.com/Cecilapp/Cecil/pull/1713)
+- Update README.md [`55fb3ec`](https://github.com/Cecilapp/Cecil/commit/55fb3ec75b239e07388874df7b2a59af2dc721ca)
 - fix: Google Fonts hack extension [`4578df4`](https://github.com/Cecilapp/Cecil/commit/4578df4eac4b1454524fc79e2231751dd9b0c308)
 - chore: add "code" script [`3120c05`](https://github.com/Cecilapp/Cecil/commit/3120c0506029335fc648d82cdcebd8acfeaf79a5)
 
@@ -5145,6 +5534,10 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - chore(deps): bump dependabot/fetch-metadata from 1.5.0 to 1.5.1 [`#1702`](https://github.com/Cecilapp/Cecil/pull/1702)
 - fix: show:content command [`9bd526c`](https://github.com/Cecilapp/Cecil/commit/9bd526cd606a79d6badada2c31a3005e5790754b)
+- Update assets.html.twig [`f9dca35`](https://github.com/Cecilapp/Cecil/commit/f9dca356d69e3f6010760b67f49a9bdcfc37da5e)
+- Update phpunit.xml.dist [`b2259b8`](https://github.com/Cecilapp/Cecil/commit/b2259b8cb8687afc42205df00ec4847ea4e3043a)
+- Update assets.html.twig [`827b400`](https://github.com/Cecilapp/Cecil/commit/827b400d01f72ee6be00dec66225eac5cd6545d2)
+- Update phpunit.xml.dist [`a9e9336`](https://github.com/Cecilapp/Cecil/commit/a9e9336618f467a969b8d0dee2bc24ee262ac24c)
 - refactor: enhances code [`cfa8566`](https://github.com/Cecilapp/Cecil/commit/cfa85663646df501cda53fb4a08545b1cd0ba2de)
 
 #### [7.39.0](https://github.com/Cecilapp/Cecil/compare/7.38.0...7.39.0)
@@ -5193,9 +5586,12 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - chore(deps-dev): bump phpunit/phpunit from 9.6.7 to 9.6.8 [`#1693`](https://github.com/Cecilapp/Cecil/pull/1693)
 - chore(deps-dev): bump phpstan/phpstan from 1.10.14 to 1.10.15 [`#1692`](https://github.com/Cecilapp/Cecil/pull/1692)
+- Update test.yml [`0a7d5a6`](https://github.com/Cecilapp/Cecil/commit/0a7d5a66bbd93ec5f72f56977ce3cb2217ba0ac3)
 - chore: update deps [`a3855a8`](https://github.com/Cecilapp/Cecil/commit/a3855a89fe2ec80cf5805f82cae2d7e10a4af919)
 - fix: console debug mode [`bba6992`](https://github.com/Cecilapp/Cecil/commit/bba699238635194d8d10d0b353510955bc3886a2)
+- Update AbstractCommand.php [`73b7696`](https://github.com/Cecilapp/Cecil/commit/73b76968a30b701dcf571968d24ff565b9632ad2)
 - Revert "Update composer.json" [`1a11ed1`](https://github.com/Cecilapp/Cecil/commit/1a11ed17d0c3a3a230f753f7273bfb03a1aec8d0)
+- Update composer.json [`38390a4`](https://github.com/Cecilapp/Cecil/commit/38390a4ded4cb2f632c9cc209f0e6e0f6db67564)
 - fix: clear-cache cmd option [`b92ace4`](https://github.com/Cecilapp/Cecil/commit/b92ace465b3d8989ad7ea42e1592a7208c767c4f)
 
 #### [7.36.6](https://github.com/Cecilapp/Cecil/compare/7.36.5...7.36.6)
@@ -5217,7 +5613,16 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore(deps-dev): bump symfony/var-dumper from 5.4.22 to 5.4.23 [`#1685`](https://github.com/Cecilapp/Cecil/pull/1685)
 - chore(deps): bump symfony/process from 5.4.22 to 5.4.23 [`#1684`](https://github.com/Cecilapp/Cecil/pull/1684)
 - chore: update deps [`060d208`](https://github.com/Cecilapp/Cecil/commit/060d20833b0007dfa968060f35042e7d4ae048e3)
+- Update test.yml [`129ac02`](https://github.com/Cecilapp/Cecil/commit/129ac0272afbcce07fffe3c07e626578cbed1ac6)
+- Update test.yml [`002298c`](https://github.com/Cecilapp/Cecil/commit/002298cc05e06ca4c09f87592b4f457ef54c2211)
+- Update test.yml [`caee754`](https://github.com/Cecilapp/Cecil/commit/caee7547a9a041019d07214a98556c5fb217e0e8)
+- Update test.yml [`2c040a3`](https://github.com/Cecilapp/Cecil/commit/2c040a3e08c80dd43ccd4fa353a54d631fd9efb9)
+- Update test.yml [`b581608`](https://github.com/Cecilapp/Cecil/commit/b5816083a7341f6dd088235b60c1c1af1e4aa10f)
 - perf: composer dump-autoloader for release [`1fbda78`](https://github.com/Cecilapp/Cecil/commit/1fbda78648a2a833f148356c0d8a97c0ac877b38)
+- Update test.yml [`74032a3`](https://github.com/Cecilapp/Cecil/commit/74032a3e77f8b41691c35267ce8836c46d400ef0)
+- Update test.yml [`b02d69b`](https://github.com/Cecilapp/Cecil/commit/b02d69bf94fa043227878cc49654a4e6c06cbe75)
+- Update test.yml [`1a27106`](https://github.com/Cecilapp/Cecil/commit/1a271065729d53104d4962854c1250857bce59ca)
+- Update test.yml [`d7d001a`](https://github.com/Cecilapp/Cecil/commit/d7d001a2dec936dd251ff5b45d89f90cc08d06a3)
 
 #### [7.36.4](https://github.com/Cecilapp/Cecil/compare/7.36.3...7.36.4)
 
@@ -5291,6 +5696,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 > 7 April 2023
 
+- Update alternates-languages.html.twig [`9f8cf92`](https://github.com/Cecilapp/Cecil/commit/9f8cf92a16f0ec19000184d4f24bea5c6df3fad5)
 - fix: dataurl filter with SVG [`0a6ade7`](https://github.com/Cecilapp/Cecil/commit/0a6ade7b34d28cdcda32298b1d8bc10726107717)
 
 #### [7.34.0](https://github.com/Cecilapp/Cecil/compare/7.33.5...7.34.0)
@@ -5316,6 +5722,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - docs: imgix CDN example [`f33dabb`](https://github.com/Cecilapp/Cecil/commit/f33dabb8e065c45393fc43753b3510c7db3e9d6a)
 - chore: update deps [`5faf212`](https://github.com/Cecilapp/Cecil/commit/5faf2121cfac351ad2a6c5fa94c0ceff48cdb299)
 - refactor: better image handling [`6c35831`](https://github.com/Cecilapp/Cecil/commit/6c3583161a8ee21d877d555fce88a38f616b8e68)
+- Update 4-Configuration.md [`d8b5703`](https://github.com/Cecilapp/Cecil/commit/d8b5703b0867ddda0be9c7b03d28c7434d423ff3)
 
 #### [7.33.5](https://github.com/Cecilapp/Cecil/compare/7.33.4...7.33.5)
 
@@ -5324,6 +5731,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: update deps [`2f986a2`](https://github.com/Cecilapp/Cecil/commit/2f986a25c0d24fd54b83119486a218c80c20366e)
 - docs: clean CDN configuration [`b466bcf`](https://github.com/Cecilapp/Cecil/commit/b466bcf4f2f0e6d2cf00327de85b7427d7aa152a)
 - fix: default CDN options [`ee6afd8`](https://github.com/Cecilapp/Cecil/commit/ee6afd8836ea31d0ca588beb0d9e48013a56ffa6)
+- Update 4-Configuration.md [`f1f4d4d`](https://github.com/Cecilapp/Cecil/commit/f1f4d4d249df4dcba005e311f8546e47d299b506)
 
 #### [7.33.4](https://github.com/Cecilapp/Cecil/compare/7.33.3...7.33.4)
 
@@ -5339,6 +5747,8 @@ All notable changes to this project will be documented in this file. Dates are d
 - fix: enhance CDN [`#1649`](https://github.com/Cecilapp/Cecil/pull/1649)
 - docs: update CDN [`592a710`](https://github.com/Cecilapp/Cecil/commit/592a710e5d5712d2e69a3128b08efaf190af79b6)
 - docs: update CDN configuration [`ff85700`](https://github.com/Cecilapp/Cecil/commit/ff85700912ef645070c2116d410cff1c3d813214)
+- Update 4-Configuration.md [`74bdf66`](https://github.com/Cecilapp/Cecil/commit/74bdf66c86088adf9245c9f5c84a28c16ed535f9)
+- Update 4-Configuration.md [`76f3496`](https://github.com/Cecilapp/Cecil/commit/76f3496a8964203d27e4a7ea24c4179031d78c6d)
 
 #### [7.33.2](https://github.com/Cecilapp/Cecil/compare/7.33.1...7.33.2)
 
@@ -5366,6 +5776,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - docs: minor fix [`b37b359`](https://github.com/Cecilapp/Cecil/commit/b37b3598c551f86604bf0bf9280009583adb5e08)
 - docs: minor fix [`d94b82b`](https://github.com/Cecilapp/Cecil/commit/d94b82b8474d9631008e78d765b47ce6d666e140)
 - refactor: minor fix [`6743f23`](https://github.com/Cecilapp/Cecil/commit/6743f2340271004b38e133ca506b055a2e54fa70)
+- Update 2-Content.md [`8640f3b`](https://github.com/Cecilapp/Cecil/commit/8640f3bd06700b52592f1bd19571252e7a7a12c6)
 - refactor: minor fix [`5eff125`](https://github.com/Cecilapp/Cecil/commit/5eff125ee3e7d49eb97a39d91c7fa41ed26d1e64)
 
 #### [7.32.5](https://github.com/Cecilapp/Cecil/compare/7.32.4...7.32.5)
@@ -5380,7 +5791,12 @@ All notable changes to this project will be documented in this file. Dates are d
 - docs: enhancements [`2d9c14a`](https://github.com/Cecilapp/Cecil/commit/2d9c14a860ebc3fe0747638926f4b5379b347643)
 - chore: markdown lint config [`44f52f2`](https://github.com/Cecilapp/Cecil/commit/44f52f23140c218f12d5adc5c9d1cf325cba56ea)
 - fix: link to Markdown file with anchor [`930863c`](https://github.com/Cecilapp/Cecil/commit/930863c7022ba42e587fa72cbc49f11eb3865439)
+- Update 3-Templates.md [`b3726cd`](https://github.com/Cecilapp/Cecil/commit/b3726cd6446cf0639ee12a0185a1f6623c978737)
+- Update docs.yml [`3d8ed34`](https://github.com/Cecilapp/Cecil/commit/3d8ed34720dd572e0e2a8293ac1f3a6f760f6fd4)
 - fix: markdownlint config [`b09519f`](https://github.com/Cecilapp/Cecil/commit/b09519fb49f2b39e677bc36632d70916f1273eb6)
+- Update 4-Configuration.md [`0b73bbc`](https://github.com/Cecilapp/Cecil/commit/0b73bbcdb215e031792ab7536a0d8bc72c096ed7)
+- Update 2-Content.md [`34b547d`](https://github.com/Cecilapp/Cecil/commit/34b547dec4aea7b318cc6dc442ff2bf2f7c257ab)
+- Update cecil-build.sh [`ddf9123`](https://github.com/Cecilapp/Cecil/commit/ddf912398c148efa439db7efa42de4e44cbcff10)
 - chore: cleaning code [`3aec30c`](https://github.com/Cecilapp/Cecil/commit/3aec30c1fa9a40118c2c56e353d512eda351ff49)
 
 #### [7.32.4](https://github.com/Cecilapp/Cecil/compare/7.32.3...7.32.4)
@@ -5491,9 +5907,23 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: update deps [`60c6e9e`](https://github.com/Cecilapp/Cecil/commit/60c6e9ecafe603571371a3b73d14d7252055e27b)
 - refactor: CS PSR12 [`764fcbc`](https://github.com/Cecilapp/Cecil/commit/764fcbc116d15e920975f22811638dcbab53414c)
 - refactor: clean code [`38996ea`](https://github.com/Cecilapp/Cecil/commit/38996eacd3391d03a66007b9200b28b883927574)
+- Update .scrutinizer.yml [`7182e06`](https://github.com/Cecilapp/Cecil/commit/7182e06523d137f7a216361b4f87c6a8ae8c80df)
 - Create dependabot-auto-merge.yml [`a86778c`](https://github.com/Cecilapp/Cecil/commit/a86778c536e1a3a1a7dfa512eb68e95b0c8ab96d)
+- Update dependabot.yml [`fc96878`](https://github.com/Cecilapp/Cecil/commit/fc968786fd16546b62daaf985ee02145077af9ff)
 - chore: update deps [`b36a500`](https://github.com/Cecilapp/Cecil/commit/b36a500a75fe75cdad253a930a487aadab6859e0)
+- Update dependabot-auto-merge.yml [`5dcb0de`](https://github.com/Cecilapp/Cecil/commit/5dcb0de222014b66a0c71cb4b2a3a3c52024adfb)
+- Update dependabot.yml [`8587342`](https://github.com/Cecilapp/Cecil/commit/85873424064220da0c6b1cfaf294c1766be677a8)
+- Update .scrutinizer.yml [`c1874d1`](https://github.com/Cecilapp/Cecil/commit/c1874d17c9ec3f7443afb368093af646a9cd35ba)
+- Update dependabot-auto-merge.yml [`60d6cbf`](https://github.com/Cecilapp/Cecil/commit/60d6cbfff68f422473963c5febf087b7dbdeb31d)
+- Update .scrutinizer.yml [`ea8cb8d`](https://github.com/Cecilapp/Cecil/commit/ea8cb8d713cdc88e46473ab58258a34969166fd4)
+- Update .scrutinizer.yml [`a30b851`](https://github.com/Cecilapp/Cecil/commit/a30b85107cf1107bf9b3370a595aa1f903e2cd2c)
+- Update dependabot.yml [`ffed79a`](https://github.com/Cecilapp/Cecil/commit/ffed79a62d9588aba4e66ad5c0238580bd880015)
+- Update dependabot-auto-merge.yml [`f7e06f5`](https://github.com/Cecilapp/Cecil/commit/f7e06f5d995bc8f125b873f44e97dfa08c086ab0)
+- Update dependabot.yml [`7248363`](https://github.com/Cecilapp/Cecil/commit/72483637feea5991996ddcc6f31040f843f8092c)
+- Update dependabot-auto-merge.yml [`2d636c0`](https://github.com/Cecilapp/Cecil/commit/2d636c02f8b055a9b12471bae9354c874d1de2d7)
+- Update dependabot.yml [`11a4e82`](https://github.com/Cecilapp/Cecil/commit/11a4e82e8ede16c37bb335d0ae93b238c5398779)
 - docs: update 'toc' filter example [`e6eaaef`](https://github.com/Cecilapp/Cecil/commit/e6eaaef888cac866934ff0ce9bc9974f16125eaa)
+- Update dependabot-auto-merge.yml [`9e3fe1f`](https://github.com/Cecilapp/Cecil/commit/9e3fe1f4ecc3dc407b90f4251cfaaf7635b8222c)
 - Rename .github/workflows/workflows/dependabot-auto-merge.yml to .github/workflows/dependabot-auto-merge.yml [`205ad83`](https://github.com/Cecilapp/Cecil/commit/205ad83caca3554215776a821708c85a81c52fa0)
 
 #### [7.30.0](https://github.com/Cecilapp/Cecil/compare/7.29.4...7.30.0)
@@ -5604,7 +6034,10 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - chore(deploy): homebrew tap [`d806ec0`](https://github.com/Cecilapp/Cecil/commit/d806ec0009251d012293f8b59529420e313452a3)
 - Create tap-release.yaml [`56f1fe4`](https://github.com/Cecilapp/Cecil/commit/56f1fe40bd8f473312e50619f2f6b3203ab131d3)
+- Update release.yml [`f3c9960`](https://github.com/Cecilapp/Cecil/commit/f3c9960632411298694546ea46198e55ce2aca9a)
 - chore: rename workflows [`4a1843d`](https://github.com/Cecilapp/Cecil/commit/4a1843d11b09c4c8df077fbf5188a0e1988903b8)
+- Update release.yml [`cd1f56f`](https://github.com/Cecilapp/Cecil/commit/cd1f56f28c55096a22d2fbeb018ab533d9e80137)
+- Update release.yml [`6ca954c`](https://github.com/Cecilapp/Cecil/commit/6ca954cdb20a0ae684ddd97a83fffc247d54ad94)
 
 #### [7.27.6](https://github.com/Cecilapp/Cecil/compare/7.27.5...7.27.6)
 
@@ -5804,6 +6237,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 19 October 2022
 
 - fix: generator meta if no spaces before &lt;/head&gt; [`53c6a96`](https://github.com/Cecilapp/Cecil/commit/53c6a96b2b6cc931f27664ee303dc1e40984a282)
+- Update release.yml [`336e63e`](https://github.com/Cecilapp/Cecil/commit/336e63e312810497d41c7653c608572d5eb1839a)
 
 #### [7.17.0](https://github.com/Cecilapp/Cecil/compare/7.16.1...7.17.0)
 
@@ -5817,6 +6251,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - fix: error if wrong relative to parent asset path [`#1525`](https://github.com/Cecilapp/Cecil/pull/1525)
 - fix: path to assets cache directory [`#1524`](https://github.com/Cecilapp/Cecil/pull/1524)
+- Update 2-Content.md [`6237b8e`](https://github.com/Cecilapp/Cecil/commit/6237b8e3bc7ff63bd00afe6ceef29b228a295394)
 
 #### [7.16.0](https://github.com/Cecilapp/Cecil/compare/7.15.5...7.16.0)
 
@@ -5850,6 +6285,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 15 October 2022
 
 - fix: `excerpt_html` filter options handling [`#1518`](https://github.com/Cecilapp/Cecil/pull/1518)
+- Update release.yml [`33d5167`](https://github.com/Cecilapp/Cecil/commit/33d51678f77e827744ba61769f76098f87bd7e51)
 
 #### [7.15.2](https://github.com/Cecilapp/Cecil/compare/7.15.1...7.15.2)
 
@@ -5895,8 +6331,10 @@ All notable changes to this project will be documented in this file. Dates are d
 - refactor: enhance images handling [`#1504`](https://github.com/Cecilapp/Cecil/pull/1504)
 - docs: update templates [`36935a0`](https://github.com/Cecilapp/Cecil/commit/36935a05d23975403df270afb7ef51620b16a086)
 - refactor: clean code [`1b3b719`](https://github.com/Cecilapp/Cecil/commit/1b3b7198b99c36d1dd0717b40ce3328b93f9943e)
+- Update 3-Templates.md [`36d3305`](https://github.com/Cecilapp/Cecil/commit/36d33056fe268e581665ca685de70850252d696a)
 - refactor: clean code [`87d2aa6`](https://github.com/Cecilapp/Cecil/commit/87d2aa6ff8d34990ec1d4bac9085fb3629455fe0)
 - chore: update deps [`4463800`](https://github.com/Cecilapp/Cecil/commit/446380035c24314b5b77682087f826ed59cfc3fb)
+- Update composer.lock [`0127dd8`](https://github.com/Cecilapp/Cecil/commit/0127dd8ca5082a1400fe3fa6c56e305da6862507)
 - fix: sort by date with the same date [`9338d35`](https://github.com/Cecilapp/Cecil/commit/9338d35fa2d59a56149ca543c7f79187f734383c)
 - docs: minor fix [`816c2be`](https://github.com/Cecilapp/Cecil/commit/816c2beb00314025533034e95302e796d782f6b4)
 
@@ -5924,6 +6362,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - feat: add formats supported by front matter: (JSON and TOML) [`#1498`](https://github.com/Cecilapp/Cecil/pull/1498)
 - docs: update documentation about l10n [`b2bdb8e`](https://github.com/Cecilapp/Cecil/commit/b2bdb8e4c7189f765e5a5d9da98997a29a4b3e7b)
 - docs: minor changes [`c2c62f0`](https://github.com/Cecilapp/Cecil/commit/c2c62f093465e185a7886fbb788805cec1613f31)
+- Update docs.yml [`28974c6`](https://github.com/Cecilapp/Cecil/commit/28974c669519fa337d61cad42adf75005fba2146)
 - docs: minor explanation [`e7c61f4`](https://github.com/Cecilapp/Cecil/commit/e7c61f48deaf1b357ea6b8e779c20803bf6ad2ef)
 
 #### [7.11.1](https://github.com/Cecilapp/Cecil/compare/7.11.0...7.11.1)
@@ -5950,6 +6389,8 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - docs: minor update of templates documentation [`0790028`](https://github.com/Cecilapp/Cecil/commit/0790028d78d2bbe4393276fc48b9ee8cfe5517b3)
 - fix: phar must include mo files [`d27515d`](https://github.com/Cecilapp/Cecil/commit/d27515d26ffda4ab1f16de4972fdd4f31ebaa510)
+- Update test.yml [`e869125`](https://github.com/Cecilapp/Cecil/commit/e86912516365f2dd92ee381a6be1e43388b210de)
+- Update cecil-build.sh [`9265de7`](https://github.com/Cecilapp/Cecil/commit/9265de73fc290e042567146ab0e6f219032e0e1e)
 
 #### [7.10.1](https://github.com/Cecilapp/Cecil/compare/7.10.0...7.10.1)
 
@@ -6093,6 +6534,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: update deps [`bed5319`](https://github.com/Cecilapp/Cecil/commit/bed5319faa4129f76d5a327df67244694cf2fe95)
 - fix: catch error if date or updated is null [`444f038`](https://github.com/Cecilapp/Cecil/commit/444f0381eea51399a08b3fb691c81faaf78b2622)
 - chore: update .symfony.insight.yaml [`044220b`](https://github.com/Cecilapp/Cecil/commit/044220ba92b35646586ee443d44af95cc1216a42)
+- Update .symfony.insight.yaml [`5a3fb89`](https://github.com/Cecilapp/Cecil/commit/5a3fb896c573a89d2ac6e45261221f78f12930f7)
 - test: add Symfony Insight config file [`cf542da`](https://github.com/Cecilapp/Cecil/commit/cf542daad4d98e29d12a6764b9167a8a27a60b35)
 - fix: better detection of asset, based on extension [`5fa7ec0`](https://github.com/Cecilapp/Cecil/commit/5fa7ec056ebec0d53d169efdf711c882a8adfe8f)
 - chore: version is 7.x [`f320f17`](https://github.com/Cecilapp/Cecil/commit/f320f1742fec9cbfac04e2598415e73eec1cc7b7)
@@ -6233,6 +6675,13 @@ All notable changes to this project will be documented in this file. Dates are d
 - docs: update templates [`531ec2c`](https://github.com/Cecilapp/Cecil/commit/531ec2c246ba93bdec5ecfc711be4ff85a07bcb2)
 - docs: minor fix [`aff9858`](https://github.com/Cecilapp/Cecil/commit/aff985802a616d69f4388e076ee700ebed837ae4)
 - chore: update deps [`6af7a62`](https://github.com/Cecilapp/Cecil/commit/6af7a627f18d94e0a613d762ae666dc912c7401f)
+- Update deploy-docs.sh [`b0eb36a`](https://github.com/Cecilapp/Cecil/commit/b0eb36aa64f3bd0601c6431cde92dd4fe92f90a5)
+- Update deploy-docs.sh [`9c6ac85`](https://github.com/Cecilapp/Cecil/commit/9c6ac85a14ede132ad1304659c87524872b6b40c)
+- Update 2-Content.md [`646a8ab`](https://github.com/Cecilapp/Cecil/commit/646a8abd93b6019e82846d4739bf34c29d55a3ab)
+- Update deploy-docs.sh [`124567f`](https://github.com/Cecilapp/Cecil/commit/124567f0e2ba4aab92e8f4f1b2f283b9bbecaa51)
+- Update deploy-docs.sh [`81bd1aa`](https://github.com/Cecilapp/Cecil/commit/81bd1aa6b13c8a36f8ddefd38d273b67e62d8722)
+- Update deploy-docs.sh [`9c35776`](https://github.com/Cecilapp/Cecil/commit/9c35776ab2136ff6fd17aa5da841bc31e220e800)
+- Update cecil-build.sh [`d54f3e2`](https://github.com/Cecilapp/Cecil/commit/d54f3e2349c48e6c3ce1dbb170c4bf006746838e)
 
 #### [6.2.0](https://github.com/Cecilapp/Cecil/compare/6.1.6...6.2.0)
 
@@ -6316,6 +6765,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - docs: more details about generators [`b69befb`](https://github.com/Cecilapp/Cecil/commit/b69befb6134c2a9078208998d661cda4f28e6505)
 - docs: update custom generator example [`4e6bea1`](https://github.com/Cecilapp/Cecil/commit/4e6bea1b5f3e078c6b5615e72b76c7c7527e4afa)
 - chore: update deps [`b4d5dde`](https://github.com/Cecilapp/Cecil/commit/b4d5ddef2097ed663fb94d767e6bcca3ef942403)
+- Update cecil-build.sh [`3ba4c80`](https://github.com/Cecilapp/Cecil/commit/3ba4c806666450fc6c94313c63b597c45bf3a05c)
 - chore: clean fixtures [`4bd6acd`](https://github.com/Cecilapp/Cecil/commit/4bd6acd12218ca8be6ae894f9eaeba4129a3ed6d)
 
 ### [6.0.0](https://github.com/Cecilapp/Cecil/compare/6.0.0-beta.7...6.0.0)
@@ -6397,6 +6847,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - feat: Open content with the configured editor [`#1318`](https://github.com/Cecilapp/Cecil/pull/1318)
 - fix: html filter with asset image [`#1313`](https://github.com/Cecilapp/Cecil/pull/1313)
 - fix: `new:page` command [`#1312`](https://github.com/Cecilapp/Cecil/pull/1312)
+- Update deps [`#1309`](https://github.com/Cecilapp/Cecil/pull/1309)
 - chore: update deps [`#1307`](https://github.com/Cecilapp/Cecil/pull/1307)
 - fix: message in case of Markdown error [`#1301`](https://github.com/Cecilapp/Cecil/pull/1301)
 - fix: converting step if drafts are included [`#1300`](https://github.com/Cecilapp/Cecil/pull/1300)
@@ -6412,6 +6863,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: enhances Exceptions [`#1276`](https://github.com/Cecilapp/Cecil/pull/1276)
 - fix: log error message [`#1274`](https://github.com/Cecilapp/Cecil/pull/1274)
 - fix: log messages [`#1273`](https://github.com/Cecilapp/Cecil/pull/1273)
+- Update composer.lock [`a46bdb3`](https://github.com/Cecilapp/Cecil/commit/a46bdb327b2723f2ff27a77fe7c26a432d280f3c)
 - chore: update comments [`f5395c4`](https://github.com/Cecilapp/Cecil/commit/f5395c4a3f17c19f8a65ee940756fefec452ea64)
 - chore: composer normalize [`47a03c2`](https://github.com/Cecilapp/Cecil/commit/47a03c2e8b5ce6846463adabbb07a9d63c2b5044)
 - docs: enhancements [`dfec0d2`](https://github.com/Cecilapp/Cecil/commit/dfec0d2b75842d4282fc686d22dedf144e4ef398)
@@ -6461,19 +6913,25 @@ All notable changes to this project will be documented in this file. Dates are d
 - tests: add Markdown fixtures [`0af1d41`](https://github.com/Cecilapp/Cecil/commit/0af1d41177ca9532de90fee6fa6e3b621a89bdee)
 - chore: clean code [`a2af5a2`](https://github.com/Cecilapp/Cecil/commit/a2af5a22f9dfa3561989e51d4e0869a83a133d02)
 - docs: minor update [`f253b8b`](https://github.com/Cecilapp/Cecil/commit/f253b8b5b605743e1d0fe45fa3d3f34549bc1bc2)
+- Update Collection.php [`d5b5ad1`](https://github.com/Cecilapp/Cecil/commit/d5b5ad14bbb83bc32f09c9a7342d66f25bde7925)
+- Update docs [`e11ad87`](https://github.com/Cecilapp/Cecil/commit/e11ad87d48b0219f7535300bd61d1d65c9a80170)
 - fix: Language switcher template spaces [`e2bd2d9`](https://github.com/Cecilapp/Cecil/commit/e2bd2d9361f314a888359dd6c090551d0e99a6c5)
 - docs: minor updates [`ed4ceb8`](https://github.com/Cecilapp/Cecil/commit/ed4ceb8650fba1aa3d6486afda8ab15843bfd5b7)
 - doc: add `excerpt_html` options description [`5ae919c`](https://github.com/Cecilapp/Cecil/commit/5ae919c10bc3f678f0f32f28c11cb1eb696b4fb0)
 - Squashed commit of the following: [`5ec9880`](https://github.com/Cecilapp/Cecil/commit/5ec9880b34ba893eeeffddf5905bb5f337f5cfe1)
+- Update 3-Templates.md [`20b9756`](https://github.com/Cecilapp/Cecil/commit/20b9756da6a3400e3601d8b7a1dc0e65b221cebe)
 - fix: Intl and i18n extensions [`ee10a8c`](https://github.com/Cecilapp/Cecil/commit/ee10a8cce89fe84e79792abab5863e649a1830e6)
 - chore: clean code [`a1f8dbd`](https://github.com/Cecilapp/Cecil/commit/a1f8dbd4c368ae3b57f00539ef5b7b6462cb5440)
 - fix: create favicon sizes if png exists [`9ba1e2a`](https://github.com/Cecilapp/Cecil/commit/9ba1e2a0328507105d112c62a79a98a23aa795e3)
 - chore: clean code [`9f686a9`](https://github.com/Cecilapp/Cecil/commit/9f686a92da9a6053738114e926f6fb1200d1aa5d)
+- Update composer.lock [`782c3d6`](https://github.com/Cecilapp/Cecil/commit/782c3d65d77db24559fa80088b8d0604fb4d13a2)
 - Revert "Update CHANGELOG" [`8210f56`](https://github.com/Cecilapp/Cecil/commit/8210f56cca825cb66d6a2c787a8c10d0e09689fc)
+- Update Site.php [`e5e92ba`](https://github.com/Cecilapp/Cecil/commit/e5e92ba435f5e0549fdba260cf1c413c79be7834)
 - chore: clean code [`afc93a9`](https://github.com/Cecilapp/Cecil/commit/afc93a95025acf5448e7f7cfada65fc096e6c141)
 - fix: cache files extension (.ser) [`c7d5d08`](https://github.com/Cecilapp/Cecil/commit/c7d5d083f0062c97a0369e27704f77accdb302a8)
 - chore: clean code [`1cadfdb`](https://github.com/Cecilapp/Cecil/commit/1cadfdb61731fd1a2b3511860f3738f5cc5f0882)
 - docs: minor fix [`ec063aa`](https://github.com/Cecilapp/Cecil/commit/ec063aa478d30cd7cc5dfd856b56b4b02151140f)
+- Update 1-Quick Start.md [`61a57ab`](https://github.com/Cecilapp/Cecil/commit/61a57ab78e33dfc2fde0007ff716337b51c40817)
 - chore: add required extensions to Composer file [`71b0577`](https://github.com/Cecilapp/Cecil/commit/71b0577890ff3b25a7c7815e34faadb1985be59a)
 - docs: minor fix [`2bef34e`](https://github.com/Cecilapp/Cecil/commit/2bef34e955f1c7eafa4f658429d1292a8f926e8f)
 - fix: minor code fix [`f76ada2`](https://github.com/Cecilapp/Cecil/commit/f76ada216d3837f4524fe078397221bdbb212711)
@@ -6482,23 +6940,34 @@ All notable changes to this project will be documented in this file. Dates are d
 - fix: server router content types [`5cdf692`](https://github.com/Cecilapp/Cecil/commit/5cdf69258f2425a85e46e572dc8a1b0747bd72a6)
 - docs: minor update [`36fc733`](https://github.com/Cecilapp/Cecil/commit/36fc7332fe01e3bd4af6b8f19faa1cad4a9cddf4)
 - docs: minor fix [`64351b5`](https://github.com/Cecilapp/Cecil/commit/64351b501f379ade17114e4a1cdb310f8617287f)
+- Update 2-Content.md [`6a33165`](https://github.com/Cecilapp/Cecil/commit/6a33165c4225f9208c5bd910ce6e1065df480dce)
 - chore: Better Asset handling error message [`e17f47c`](https://github.com/Cecilapp/Cecil/commit/e17f47c3e3c58268bd27caad0434b1940c332692)
 - fix: new:site command questions [`1384a6c`](https://github.com/Cecilapp/Cecil/commit/1384a6cfb592651e554ebf8fa13117fb4c06cde4)
 - docs: should not use "component" term [`7161b53`](https://github.com/Cecilapp/Cecil/commit/7161b538a6e01c7967d662e7e44ffff7a84fc998)
 - chore: clean code [`42d2ac1`](https://github.com/Cecilapp/Cecil/commit/42d2ac175cfcb7eca0c82eb0eeede7a2a3c59b18)
 - fix: minor update on default template [`bbfbff8`](https://github.com/Cecilapp/Cecil/commit/bbfbff86574eadef7691d217cc4fbd9d09b8e7f8)
+- Update 1-Quick Start.fr.md [`bc8e618`](https://github.com/Cecilapp/Cecil/commit/bc8e618047172d667376fda071de2ec0aaed5f99)
+- Update 3-Templates.md [`9b474b7`](https://github.com/Cecilapp/Cecil/commit/9b474b7d5979fc83ac2f79c9f22a15513deae61e)
+- Update changelog.yml [`f8a11e7`](https://github.com/Cecilapp/Cecil/commit/f8a11e7de4888444c70117d46efd4756ab7dc5ab)
 - chore: enables notes by default [`fe68a0d`](https://github.com/Cecilapp/Cecil/commit/fe68a0d3c4a83ac69fd6d422a50777b7cdffc41e)
 - fix: do not convert a WebP to WebP [`d293559`](https://github.com/Cecilapp/Cecil/commit/d293559b8b548cc57a2f96a25b6a7200826fc43b)
+- Update Item.php [`60bbd73`](https://github.com/Cecilapp/Cecil/commit/60bbd734352800d5dee767f713d09d6c68ac463c)
+- Update Asset.php [`883a72c`](https://github.com/Cecilapp/Cecil/commit/883a72c21a5df77e45cc0fb8aaad49f9296c1455)
 - docs: minor update of templates [`66c6df7`](https://github.com/Cecilapp/Cecil/commit/66c6df7324b60911bf04b634ede97288f0d1c875)
 - docs: minor update [`011d089`](https://github.com/Cecilapp/Cecil/commit/011d089ecb09186bca6307b28e661169158ccbc3)
 - docs: minor fix [`3bf87f9`](https://github.com/Cecilapp/Cecil/commit/3bf87f9953a91772b4a3940c78fd7c24897e0f11)
 - chore: code style [`d5eac07`](https://github.com/Cecilapp/Cecil/commit/d5eac07e9f2be52e0f69b3eb3c042cc9787eb26d)
 - chore: add webp to circleci installation [`18fcec3`](https://github.com/Cecilapp/Cecil/commit/18fcec357db1fadd3abd825b5f2f748e90b5bda6)
 - docs: update html filter [`322fea3`](https://github.com/Cecilapp/Cecil/commit/322fea3d5b149d9d217517390b6e81c35150974f)
+- Update README.md [`bb417b2`](https://github.com/Cecilapp/Cecil/commit/bb417b2a96725751d7979324016135d37725959d)
 - chore: clean code [`ce9d221`](https://github.com/Cecilapp/Cecil/commit/ce9d221e3d54079ff66ab1010c2ff9b02afde5ff)
 - docs: minor updates [`19ad91c`](https://github.com/Cecilapp/Cecil/commit/19ad91c8b14aed1de578f6b20190ee31bd7d9d3b)
 - fix: locale path binding [`ae0e748`](https://github.com/Cecilapp/Cecil/commit/ae0e7487dbcf4b2d186736fd0d4a0b64607a8dcf)
 - docs: minor fix [`ea17e91`](https://github.com/Cecilapp/Cecil/commit/ea17e91a31710e2e46d46564c3d87cbdc8727c74)
+- Update Asset.php [`81ab0fb`](https://github.com/Cecilapp/Cecil/commit/81ab0fbfcb421519884270d1533fefd0b7f5d880)
+- Update UnitTests.php [`34c319b`](https://github.com/Cecilapp/Cecil/commit/34c319b52644acbdbdce44354cab9a58cd8347fd)
+- Update IntegrationTests.php [`e91ebef`](https://github.com/Cecilapp/Cecil/commit/e91ebef17dc06d504933a976c347bec992c37a63)
+- Update page.netlify_redirects.twig [`19cfedc`](https://github.com/Cecilapp/Cecil/commit/19cfedc00be0067075bd820ad706029e37def5e1)
 - fix: config file wrong path [`ac82247`](https://github.com/Cecilapp/Cecil/commit/ac82247aae9a193c3431f4efc9bc98a0ee1accc9)
 - docs: minor update [`c1a75f0`](https://github.com/Cecilapp/Cecil/commit/c1a75f04523459dcfa6e7b8790840bac623986e0)
 - fix: Variable $layout might not be defined [`17027f2`](https://github.com/Cecilapp/Cecil/commit/17027f2fbfd3b175678690fc0f6a321b1a188da0)
@@ -6510,20 +6979,33 @@ All notable changes to this project will be documented in this file. Dates are d
 - docs: minor fix [`a73d575`](https://github.com/Cecilapp/Cecil/commit/a73d5752774c5ba3c6440cc15141a880bb1f802e)
 - docs: fix tip note [`258f25d`](https://github.com/Cecilapp/Cecil/commit/258f25da3d0ac4a2782f3fddfc61868f0d822706)
 - docs: testing tips block [`08cbaea`](https://github.com/Cecilapp/Cecil/commit/08cbaea2ba943fb0877ecf638163997f5bbc6b5a)
+- Update README.md [`32430a1`](https://github.com/Cecilapp/Cecil/commit/32430a13a2cc8ac458bfd1da152d01e7073e4a28)
+- Update 2-Content.md [`c5cefe5`](https://github.com/Cecilapp/Cecil/commit/c5cefe54c690024d7e01a47bd92f9b4252f38ec5)
 - fix: fix deploy scripts [`0024b77`](https://github.com/Cecilapp/Cecil/commit/0024b77297d80482163fc95963b2581e29b07dbd)
 - fix: files EOL [`b75816c`](https://github.com/Cecilapp/Cecil/commit/b75816c32166632ec5811e2f17b4e28b49405e13)
+- Update GitHub workflows [`88f4c71`](https://github.com/Cecilapp/Cecil/commit/88f4c7191852102197bec213c4471f8f83aa4c71)
+- Update .scrutinizer.yml [`56c3f7a`](https://github.com/Cecilapp/Cecil/commit/56c3f7a2089c0a3580221fa978fd22f957931365)
+- Update .gitattributes [`9435637`](https://github.com/Cecilapp/Cecil/commit/9435637ea41ea0b57de3f972d4fbf64165e730cb)
+- Update .gitattributes [`d9f2a12`](https://github.com/Cecilapp/Cecil/commit/d9f2a129f9e2758fe25672967ae0ded41eddf8d3)
+- Update .gitattributes [`bbae626`](https://github.com/Cecilapp/Cecil/commit/bbae6261ce673775801a863f2e532b1cedb79c65)
 - fix: must save asset in `html` filter [`25ea190`](https://github.com/Cecilapp/Cecil/commit/25ea1900d679ecac16d8d275e1963b2c339a340a)
 - chore: clean code [`c0dc53a`](https://github.com/Cecilapp/Cecil/commit/c0dc53a1293c5ed7c3deb8637c65bafba5c128da)
 - fix: minor fix of the live reload script [`ebf8a37`](https://github.com/Cecilapp/Cecil/commit/ebf8a377e6af2a8554853679baea11931d6dfb49)
+- Update README.md [`1123ade`](https://github.com/Cecilapp/Cecil/commit/1123adec9bc26c540c3ef642a1ffa4fa029dd194)
 - fix(server): reload browser on first build [`0fa54c4`](https://github.com/Cecilapp/Cecil/commit/0fa54c456e9dea1b5efd1c48f9f343c030899f68)
 - fix: minor fix in docs [`d8ae6f0`](https://github.com/Cecilapp/Cecil/commit/d8ae6f0e5e77f081f19e7781237ebcdf6f23ddc5)
 - fix: fixture CSS [`0e06641`](https://github.com/Cecilapp/Cecil/commit/0e066418c01e1c0cc02e1d866ab4aabe4c5372b2)
 - docs: update deploy doc [`f9adfea`](https://github.com/Cecilapp/Cecil/commit/f9adfea68c3c0ac9fbc72a67efd3d2ac4a967615)
+- Update .scrutinizer.yml [`782820e`](https://github.com/Cecilapp/Cecil/commit/782820e1114c7c812137f35ecd4d3f7ff971818c)
+- Update GeneratorManager.php [`928da96`](https://github.com/Cecilapp/Cecil/commit/928da96fb46148ba2a83a8e18b9a2ebb957bacbf)
+- Update Builder.php [`42edb83`](https://github.com/Cecilapp/Cecil/commit/42edb83981637d445b2b66b6c0e0df6535be9170)
 - docs: minor update [`82ec6c3`](https://github.com/Cecilapp/Cecil/commit/82ec6c340b4672fe2f3770d76df2d1d64fc13e2f)
 - docs: fix themes link [`afd1295`](https://github.com/Cecilapp/Cecil/commit/afd1295982443096288e137d616948ce1464bb63)
 - chore: clean code [`935e4ce`](https://github.com/Cecilapp/Cecil/commit/935e4ce57fe703ff823d1f0765e7ba8cd140eb5e)
 - fix: Atom XSL path [`2c72227`](https://github.com/Cecilapp/Cecil/commit/2c722276dbb0bca9d1f6459bfecff28322df004e)
 - docs: minor fix [`2afb3f9`](https://github.com/Cecilapp/Cecil/commit/2afb3f92873b2e6642029760fd4f66aaecbabb4c)
+- Update README.md [`f07b49a`](https://github.com/Cecilapp/Cecil/commit/f07b49a4d185848ff2d2f8d855883738d2307db1)
+- Update README.md [`9095abc`](https://github.com/Cecilapp/Cecil/commit/9095abcc70c3b73d0317b3cf1a1b6f4ae5df3763)
 - test: fix external body [`88cb755`](https://github.com/Cecilapp/Cecil/commit/88cb7551cfacb46b23169d97c0dd8cfd4da54e0b)
 - chore: fix circleci config [`f1321cc`](https://github.com/Cecilapp/Cecil/commit/f1321cca7b3da34dae23176f7f6acf4ac85988b7)
 - chore: update exception message [`8b8bea1`](https://github.com/Cecilapp/Cecil/commit/8b8bea1dde1511c7e50e034f10f709fc8cd96aa5)
@@ -6541,23 +7023,50 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: clean code [`851057a`](https://github.com/Cecilapp/Cecil/commit/851057ac3b0558d52974365958d56bc84c333c7f)
 - chore: clean code [`5970a06`](https://github.com/Cecilapp/Cecil/commit/5970a062e2f4eb5f92b4393b1ca585d1875fa83b)
 - chore: clean code [`8b12b4f`](https://github.com/Cecilapp/Cecil/commit/8b12b4fd8ed84e3b48dd96eeea259624f5ad19a4)
+- Update .auto-changelog [`ce395e6`](https://github.com/Cecilapp/Cecil/commit/ce395e6923499650d028793d54187843a2ab0127)
+- Update .auto-changelog [`be58859`](https://github.com/Cecilapp/Cecil/commit/be5885957ce7b1ab65c7bf0d81b610c12d37833d)
 - docs: fix body configuration [`bbb7843`](https://github.com/Cecilapp/Cecil/commit/bbb7843ef435b040d5ce4e150ef406e1f3b64461)
+- Update page.html.twig [`ecc2109`](https://github.com/Cecilapp/Cecil/commit/ecc21092f600ea90d6d9e50c45e2822553a5d4ca)
 - fix: remove remote image from example content [`80a0cf9`](https://github.com/Cecilapp/Cecil/commit/80a0cf9a9b81dc5648731d56a07fad1583693689)
 - feat: add theme-color to default template [`6c32122`](https://github.com/Cecilapp/Cecil/commit/6c32122becccf3a34143b1d7ded344bd8af999d0)
+- Update README.md [`fc9d21e`](https://github.com/Cecilapp/Cecil/commit/fc9d21ed4a08f508e449e99f271b27270c2cfb04)
+- Update README.md [`682d066`](https://github.com/Cecilapp/Cecil/commit/682d066fe58687454f1dc74d589a628b37b23e95)
+- Update README.md [`078910c`](https://github.com/Cecilapp/Cecil/commit/078910c53cff3fa4d7d40e3c94948405a6db10a3)
 - docs: temp fix HTML minify [`5d6a48a`](https://github.com/Cecilapp/Cecil/commit/5d6a48a22546f63ebbc8e039b201bffb6eaa555b)
+- Update 3-Templates.md [`66b9f08`](https://github.com/Cecilapp/Cecil/commit/66b9f085b21c460972435da2acc34cea85f1283c)
 - docs: minor changes [`172eed8`](https://github.com/Cecilapp/Cecil/commit/172eed8abe7a4a7d0b86dcbc4e66048a30a5a2d4)
+- Update README.md [`82f5ab6`](https://github.com/Cecilapp/Cecil/commit/82f5ab66a3c4c60373d43959cb03485db121268d)
+- Update README.md [`80749c8`](https://github.com/Cecilapp/Cecil/commit/80749c809e3a3a4a0e546425d496e0ed12244d1d)
 - fix: config log [`95fb2c8`](https://github.com/Cecilapp/Cecil/commit/95fb2c8ecd9ce6bc4a307a863aa5041c3e16f92f)
+- Update 4-Configuration.md [`9d4f6dc`](https://github.com/Cecilapp/Cecil/commit/9d4f6dc6a8bd4635ffed16a0bd1b4fe177f53fb0)
+- Update changelog-generator (1.5) [`4ad4274`](https://github.com/Cecilapp/Cecil/commit/4ad42740193f4402d6646fc8154d9c160d7e9dd4)
+- Update 1-Quick Start.md [`e70e645`](https://github.com/Cecilapp/Cecil/commit/e70e645905cb8aa92e1e6cee9f83d21ffe0a0c2d)
+- Update metatags.html.twig [`b98142b`](https://github.com/Cecilapp/Cecil/commit/b98142bf1db6052aec9829074f374a04a1c995be)
 - feature: support custom image in metatags partial template [`e241d8c`](https://github.com/Cecilapp/Cecil/commit/e241d8cd3df43ce5cd63d8af34895be46f427a7f)
+- Update .gitattributes [`eb58b1d`](https://github.com/Cecilapp/Cecil/commit/eb58b1dd8fbe8f23ac69edf1eb65c47e38964839)
 - chore: update error message [`149009d`](https://github.com/Cecilapp/Cecil/commit/149009d867ef0dccb4f12516d1bb77524f8aa667)
+- Update .auto-changelog [`b0c4262`](https://github.com/Cecilapp/Cecil/commit/b0c4262d252b214ddf3f16da7ef68fd34a6f5be0)
 - chore: clean Exception message [`b206cf9`](https://github.com/Cecilapp/Cecil/commit/b206cf9d1f5d41e1a455f9ce6c4f94f12b400e12)
+- Update changelog.yml [`346034e`](https://github.com/Cecilapp/Cecil/commit/346034eee7b90b33f7fadcaa19cb0eec3ade1e23)
+- Update test.yml [`a02abde`](https://github.com/Cecilapp/Cecil/commit/a02abde9c6507ce2055f37d9af3f9c2acf282b6e)
+- Update test.yml [`f13c3f2`](https://github.com/Cecilapp/Cecil/commit/f13c3f240837039b3b114dd418a3850af293011b)
+- Update cecil-build.sh [`b86fdb1`](https://github.com/Cecilapp/Cecil/commit/b86fdb15d97b84e63fcd16a4cf28cc3272c9a2d3)
 - chore: force EOL LF [`d1f3eaa`](https://github.com/Cecilapp/Cecil/commit/d1f3eaa488af92105a3c952b99fbd0374e00ef76)
 - chore: try to add WebP to Scrutinizer config [`3b2fc08`](https://github.com/Cecilapp/Cecil/commit/3b2fc08b96120c7229cf8babea62fb041d65a1db)
 - chore: remove `clean` alias [`2a0a09f`](https://github.com/Cecilapp/Cecil/commit/2a0a09f21c3363132032660a03bd0119afa5fc22)
 - doc: minor fix [`ef82823`](https://github.com/Cecilapp/Cecil/commit/ef828237717b7d81f333a52edab42ff91d6cd326)
 - fix: force slash in case of remote assets [`2518677`](https://github.com/Cecilapp/Cecil/commit/251867761b920049d6b3ff9568844fcd2c22c986)
 - Create cecil-cli-demo.gif [`7c9b734`](https://github.com/Cecilapp/Cecil/commit/7c9b734d949b79b6b381e448b4c1229e430fdd1f)
+- Update cecil-demo.mp4 [`6ed8fb9`](https://github.com/Cecilapp/Cecil/commit/6ed8fb94a8bd438a53e3a7f40c091e993d794677)
+- Update cecil-demo.gif [`5122207`](https://github.com/Cecilapp/Cecil/commit/512220767bcd6b1d34c7bfd78fe1385428157d7f)
 - Delete cecil-demo.png [`ab73b37`](https://github.com/Cecilapp/Cecil/commit/ab73b37ff6502267f3da95f791d7c2008cd993ac)
 - chore: compress GIF demo [`85bedf4`](https://github.com/Cecilapp/Cecil/commit/85bedf42f2b3420d6009251e040df551ff9285bd)
+
+#### [6.0.0-beta.5](https://github.com/Cecilapp/Cecil/compare/6.0.0-beta.4...6.0.0-beta.5)
+
+> 31 January 2022
+
+- Update branch 6 from master [`#1291`](https://github.com/Cecilapp/Cecil/pull/1291)
 
 #### [6.0.0-beta.4](https://github.com/Cecilapp/Cecil/compare/6.0.0-beta.3...6.0.0-beta.4)
 
@@ -6568,8 +7077,22 @@ All notable changes to this project will be documented in this file. Dates are d
 - fix: YAML converter error handling [`#1264`](https://github.com/Cecilapp/Cecil/pull/1264)
 - docs: update deploy recipes [`b6bd0be`](https://github.com/Cecilapp/Cecil/commit/b6bd0bea6172417cc266067eb5d265b86dfec7fb)
 - Create cecil-build.sh [`4e58773`](https://github.com/Cecilapp/Cecil/commit/4e58773cf325fc9fa01eff40abcd8be95ab34b90)
+- Update deps [`9ea8ada`](https://github.com/Cecilapp/Cecil/commit/9ea8ada25a61c228209b691a85116e0d10e877dd)
+- Update 2-Content.md [`e1755e0`](https://github.com/Cecilapp/Cecil/commit/e1755e0193a8bb11435e57e6f7a5dc8b34e648f9)
+- Update cecil-build.sh [`7629836`](https://github.com/Cecilapp/Cecil/commit/7629836fe3fb14eed9d4d6c3ae6a615222ac8441)
 - doc: add Surge to deploy recipes [`41df0e7`](https://github.com/Cecilapp/Cecil/commit/41df0e709763108df974b1f49b2310b5492f21bf)
 - docs: fix deploy Netlify recipe [`bada0f5`](https://github.com/Cecilapp/Cecil/commit/bada0f511eae3b209bf754f84ac7e2a451ce2f02)
+- Update cecil-build.sh [`c268131`](https://github.com/Cecilapp/Cecil/commit/c2681313c8b233026544e145667fcc82db6eb84d)
+- Update .auto-changelog [`7e4048b`](https://github.com/Cecilapp/Cecil/commit/7e4048bc45eb8869ed45b5eea7500a5ae276ea4c)
+- Update changelog.yml [`8a77acf`](https://github.com/Cecilapp/Cecil/commit/8a77acfda77bc0bf9eadd6a68db323e1e6d6df59)
+- Update cecil-build.sh [`3e3f26b`](https://github.com/Cecilapp/Cecil/commit/3e3f26b7f96d69f6bbb96c290be32324bf0148b7)
+- Update cecil-build.sh [`d4a02d6`](https://github.com/Cecilapp/Cecil/commit/d4a02d66036ebc139e26f5161d0896a9930aa8ae)
+- Update cecil-build.sh [`9df2e90`](https://github.com/Cecilapp/Cecil/commit/9df2e90868e007dd889c45576f7dd75feda99fef)
+- Update README.md [`ca893e7`](https://github.com/Cecilapp/Cecil/commit/ca893e78862528eda9b241b9ffcff215df2d900f)
+- Update docs.yml [`1f36d8a`](https://github.com/Cecilapp/Cecil/commit/1f36d8a8ee226e4347f5eca8f3a9f4dd2f6c84c2)
+- Update changelog.yml [`22bc065`](https://github.com/Cecilapp/Cecil/commit/22bc065f14d28902bab5371fd3045591a8104e53)
+- Update cecil-build.sh [`4baa0ee`](https://github.com/Cecilapp/Cecil/commit/4baa0ee2158cbb2520b67ad18922688a7b6230a1)
+- Update cecil-build.sh [`2363d61`](https://github.com/Cecilapp/Cecil/commit/2363d613dd7f342909db77461ca33154ba8352cd)
 - fix: remove addcslashes [`48a3969`](https://github.com/Cecilapp/Cecil/commit/48a39698d1bc7d6004d576c9f75c471a58b715a4)
 
 #### [6.0.0-beta.3](https://github.com/Cecilapp/Cecil/compare/6.0.0-beta.2...6.0.0-beta.3)
@@ -6577,6 +7100,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 1 January 2022
 
 - PHP 8.1 compatibility [`#1271`](https://github.com/Cecilapp/Cecil/pull/1271)
+- Update deps [`d7c64dc`](https://github.com/Cecilapp/Cecil/commit/d7c64dc6b49d9b531488e64d0ed72a54206272d4)
 
 #### [6.0.0-beta.2](https://github.com/Cecilapp/Cecil/compare/6.0.0-beta.1...6.0.0-beta.2)
 
@@ -6586,6 +7110,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - fix: set `textdomain` (l10n) [`#1261`](https://github.com/Cecilapp/Cecil/pull/1261)
 - chore: update deps [`5be08b0`](https://github.com/Cecilapp/Cecil/commit/5be08b0102f411e4ebd695c7cb9f058196c8b2b0)
 - chore: add debug messages [`f64918d`](https://github.com/Cecilapp/Cecil/commit/f64918d78cd08fbc636762b29c4e6816f4a8fc0f)
+- Update release.yml [`5d69c27`](https://github.com/Cecilapp/Cecil/commit/5d69c27b5a145ae157abb8380c44a823272b5267)
 
 #### [6.0.0-beta.1](https://github.com/Cecilapp/Cecil/compare/5.104.3...6.0.0-beta.1)
 
@@ -6594,11 +7119,22 @@ All notable changes to this project will be documented in this file. Dates are d
 - Drop support for PHP 7.1 and 7.2 + add support for PHP 8.1 [`9dd4f71`](https://github.com/Cecilapp/Cecil/commit/9dd4f718813b298ad4fa07252bb0ad52c03b2888)
 - PHP 7.4 compatibility [`e961caf`](https://github.com/Cecilapp/Cecil/commit/e961caf75429a261f38b0f3198a3dc89f665cef6)
 - test: update PHPUnit config file [`cbeeeb3`](https://github.com/Cecilapp/Cecil/commit/cbeeeb316663a315675ee7bbf5409fa4320b8951)
+- Update config.yml [`bf4c8ad`](https://github.com/Cecilapp/Cecil/commit/bf4c8ad3cbb7bd06eeba41d1a5dda7d26ebb0a94)
 - test: PHP 8.1 [`70c2075`](https://github.com/Cecilapp/Cecil/commit/70c207557619f0cfdbf28bce8c0a4187a647489a)
 - 6.x-dev [`7dcd548`](https://github.com/Cecilapp/Cecil/commit/7dcd5487464a0d7ea0d1947f78dc2c4527247f07)
 - Composer require PHP 7.4+ [`7fe4ce6`](https://github.com/Cecilapp/Cecil/commit/7fe4ce6dc6bef570060f89e2a00312fbdd032ccf)
+- Update config.yml [`2d8452d`](https://github.com/Cecilapp/Cecil/commit/2d8452dccdd181449a8d78726369a681f49de8dd)
+- Update config.yml [`5e9e474`](https://github.com/Cecilapp/Cecil/commit/5e9e474d9203fe0cf51877dc7cedc79eb59e0c6a)
+- Update config.yml [`8275f6c`](https://github.com/Cecilapp/Cecil/commit/8275f6ceca24acd36abe95ecc5544d316de12394)
+- Update Site.php [`0e8fdb8`](https://github.com/Cecilapp/Cecil/commit/0e8fdb8be8bb032f014bd57e699ea900d832635c)
+- Update config.yml [`c962ff3`](https://github.com/Cecilapp/Cecil/commit/c962ff3e29f75b3daecea5b1c7891a70a78759f2)
 - test: ignore empty extracted variables [`ce929a4`](https://github.com/Cecilapp/Cecil/commit/ce929a4dd3b255abac132b95f2159af38fa21b62)
+- Update Collection.php [`3be3030`](https://github.com/Cecilapp/Cecil/commit/3be3030306d0e2024249e6603562fc9eeff2057d)
+- Update cecil [`0c54349`](https://github.com/Cecilapp/Cecil/commit/0c54349a6dbab28d898f79fd34bcde8a007d7a2f)
+- Update .scrutinizer.yml [`f48f264`](https://github.com/Cecilapp/Cecil/commit/f48f264550af3fb140ecdc4de08553195d1087ee)
+- Update config.yml [`fae68b4`](https://github.com/Cecilapp/Cecil/commit/fae68b40f1c3c1cecad130a25e2762a4f72193fe)
 - test: drop PHP 7.1, 7.2 and 7.3 [`94064ed`](https://github.com/Cecilapp/Cecil/commit/94064eda4dd19d16e875c205aee3b22de7b1ae27)
+- Update release.yml [`6d08a18`](https://github.com/Cecilapp/Cecil/commit/6d08a1885e76e7e71f9dfd2b0ded74a9f55a7f1e)
 
 #### [5.104.3](https://github.com/Cecilapp/Cecil/compare/5.104.2...5.104.3)
 
@@ -6609,6 +7145,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: update deps [`bd27966`](https://github.com/Cecilapp/Cecil/commit/bd2796673040ae7bbb83ccbc0e0f109e2082b5ba)
 - Test PHP 8.1 [`4ec5870`](https://github.com/Cecilapp/Cecil/commit/4ec5870b26c95f41cc68fb662255c8137a1c65ac)
 - fix: explicit PHP supported versions [`9dce81f`](https://github.com/Cecilapp/Cecil/commit/9dce81f20b2159b2cf3a2a5f2cf4cc02612b4245)
+- Update cecil-build.sh [`b86fdb1`](https://github.com/Cecilapp/Cecil/commit/b86fdb15d97b84e63fcd16a4cf28cc3272c9a2d3)
 
 #### [5.104.2](https://github.com/Cecilapp/Cecil/compare/5.104.1...5.104.2)
 
@@ -6714,6 +7251,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 7 June 2022
 
 - fix: create empty pages collection [`#1398`](https://github.com/Cecilapp/Cecil/pull/1398)
+- Update 2-Content.md [`6a33165`](https://github.com/Cecilapp/Cecil/commit/6a33165c4225f9208c5bd910ce6e1065df480dce)
 
 #### [5.101.0](https://github.com/Cecilapp/Cecil/compare/5.100.0...5.101.0)
 
@@ -6747,6 +7285,9 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: composer normalize [`47a03c2`](https://github.com/Cecilapp/Cecil/commit/47a03c2e8b5ce6846463adabbb07a9d63c2b5044)
 - Revert "Update CHANGELOG" [`8210f56`](https://github.com/Cecilapp/Cecil/commit/8210f56cca825cb66d6a2c787a8c10d0e09689fc)
 - chore: Better Asset handling error message [`e17f47c`](https://github.com/Cecilapp/Cecil/commit/e17f47c3e3c58268bd27caad0434b1940c332692)
+- Update .gitattributes [`9435637`](https://github.com/Cecilapp/Cecil/commit/9435637ea41ea0b57de3f972d4fbf64165e730cb)
+- Update .gitattributes [`d9f2a12`](https://github.com/Cecilapp/Cecil/commit/d9f2a129f9e2758fe25672967ae0ded41eddf8d3)
+- Update .gitattributes [`bbae626`](https://github.com/Cecilapp/Cecil/commit/bbae6261ce673775801a863f2e532b1cedb79c65)
 - chore: force EOL LF [`d1f3eaa`](https://github.com/Cecilapp/Cecil/commit/d1f3eaa488af92105a3c952b99fbd0374e00ef76)
 
 #### [5.98.2](https://github.com/Cecilapp/Cecil/compare/5.98.1...5.98.2)
@@ -6756,6 +7297,8 @@ All notable changes to this project will be documented in this file. Dates are d
 - fix: Asset image correct width [`#1393`](https://github.com/Cecilapp/Cecil/pull/1393)
 - chore: code quality [`#1388`](https://github.com/Cecilapp/Cecil/pull/1388)
 - chore: update deps [`ef462b3`](https://github.com/Cecilapp/Cecil/commit/ef462b3ad3aecb7c9f93c1154fca80e62e7780ae)
+- Update README.md [`f07b49a`](https://github.com/Cecilapp/Cecil/commit/f07b49a4d185848ff2d2f8d855883738d2307db1)
+- Update README.md [`9095abc`](https://github.com/Cecilapp/Cecil/commit/9095abcc70c3b73d0317b3cf1a1b6f4ae5df3763)
 - Create cecil-cli-demo.gif [`7c9b734`](https://github.com/Cecilapp/Cecil/commit/7c9b734d949b79b6b381e448b4c1229e430fdd1f)
 
 #### [5.98.1](https://github.com/Cecilapp/Cecil/compare/5.98.0...5.98.1)
@@ -6934,6 +7477,8 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: update deps [`4f99a5d`](https://github.com/Cecilapp/Cecil/commit/4f99a5d30e7e36e669849ad2f56bd0078537c472)
 - chore: clean code [`40213aa`](https://github.com/Cecilapp/Cecil/commit/40213aa85c5a0ba8a071afb89b3853d012cdfc6d)
 - chore: update deps [`722a15e`](https://github.com/Cecilapp/Cecil/commit/722a15e5e9f8b511d60c4693a1b67b86c24a6546)
+- Update .auto-changelog [`ce395e6`](https://github.com/Cecilapp/Cecil/commit/ce395e6923499650d028793d54187843a2ab0127)
+- Update .auto-changelog [`be58859`](https://github.com/Cecilapp/Cecil/commit/be5885957ce7b1ab65c7bf0d81b610c12d37833d)
 - chore: remove `clean` alias [`2a0a09f`](https://github.com/Cecilapp/Cecil/commit/2a0a09f21c3363132032660a03bd0119afa5fc22)
 
 #### [5.91.0](https://github.com/Cecilapp/Cecil/compare/5.90.0...5.91.0)
@@ -6959,8 +7504,11 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - fix: minor update on default template [`bbfbff8`](https://github.com/Cecilapp/Cecil/commit/bbfbff86574eadef7691d217cc4fbd9d09b8e7f8)
 - fix: minor fix of the live reload script [`ebf8a37`](https://github.com/Cecilapp/Cecil/commit/ebf8a377e6af2a8554853679baea11931d6dfb49)
+- Update README.md [`1123ade`](https://github.com/Cecilapp/Cecil/commit/1123adec9bc26c540c3ef642a1ffa4fa029dd194)
+- Update page.html.twig [`ecc2109`](https://github.com/Cecilapp/Cecil/commit/ecc21092f600ea90d6d9e50c45e2822553a5d4ca)
 - fix: remove remote image from example content [`80a0cf9`](https://github.com/Cecilapp/Cecil/commit/80a0cf9a9b81dc5648731d56a07fad1583693689)
 - feat: add theme-color to default template [`6c32122`](https://github.com/Cecilapp/Cecil/commit/6c32122becccf3a34143b1d7ded344bd8af999d0)
+- Update README.md [`fc9d21e`](https://github.com/Cecilapp/Cecil/commit/fc9d21ed4a08f508e449e99f271b27270c2cfb04)
 
 #### [5.89.0](https://github.com/Cecilapp/Cecil/compare/5.88.1...5.89.0)
 
@@ -6970,6 +7518,8 @@ All notable changes to this project will be documented in this file. Dates are d
 - Squashed commit of the following: [`5ec9880`](https://github.com/Cecilapp/Cecil/commit/5ec9880b34ba893eeeffddf5905bb5f337f5cfe1)
 - docs: minor fix [`2bef34e`](https://github.com/Cecilapp/Cecil/commit/2bef34e955f1c7eafa4f658429d1292a8f926e8f)
 - docs: minor fix [`ea17e91`](https://github.com/Cecilapp/Cecil/commit/ea17e91a31710e2e46d46564c3d87cbdc8727c74)
+- Update README.md [`682d066`](https://github.com/Cecilapp/Cecil/commit/682d066fe58687454f1dc74d589a628b37b23e95)
+- Update README.md [`078910c`](https://github.com/Cecilapp/Cecil/commit/078910c53cff3fa4d7d40e3c94948405a6db10a3)
 
 #### [5.88.1](https://github.com/Cecilapp/Cecil/compare/5.88.0...5.88.1)
 
@@ -6998,7 +7548,10 @@ All notable changes to this project will be documented in this file. Dates are d
 - docs: minor fix [`ec063aa`](https://github.com/Cecilapp/Cecil/commit/ec063aa478d30cd7cc5dfd856b56b4b02151140f)
 - docs: fix tip note [`258f25d`](https://github.com/Cecilapp/Cecil/commit/258f25da3d0ac4a2782f3fddfc61868f0d822706)
 - docs: testing tips block [`08cbaea`](https://github.com/Cecilapp/Cecil/commit/08cbaea2ba943fb0877ecf638163997f5bbc6b5a)
+- Update 3-Templates.md [`66b9f08`](https://github.com/Cecilapp/Cecil/commit/66b9f085b21c460972435da2acc34cea85f1283c)
 - docs: minor changes [`172eed8`](https://github.com/Cecilapp/Cecil/commit/172eed8abe7a4a7d0b86dcbc4e66048a30a5a2d4)
+- Update README.md [`82f5ab6`](https://github.com/Cecilapp/Cecil/commit/82f5ab66a3c4c60373d43959cb03485db121268d)
+- Update README.md [`80749c8`](https://github.com/Cecilapp/Cecil/commit/80749c809e3a3a4a0e546425d496e0ed12244d1d)
 
 #### [5.86.2](https://github.com/Cecilapp/Cecil/compare/5.86.1...5.86.2)
 
@@ -7036,6 +7589,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 16 March 2022
 
 - fix: config loading check [`#1321`](https://github.com/Cecilapp/Cecil/pull/1321)
+- Update README.md [`32430a1`](https://github.com/Cecilapp/Cecil/commit/32430a13a2cc8ac458bfd1da152d01e7073e4a28)
 - fix: minor fix in docs [`d8ae6f0`](https://github.com/Cecilapp/Cecil/commit/d8ae6f0e5e77f081f19e7781237ebcdf6f23ddc5)
 - fix: config log [`95fb2c8`](https://github.com/Cecilapp/Cecil/commit/95fb2c8ecd9ce6bc4a307a863aa5041c3e16f92f)
 
@@ -7051,6 +7605,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - feat: Open content with the configured editor [`#1318`](https://github.com/Cecilapp/Cecil/pull/1318)
 - chore: update deps [`bea9b02`](https://github.com/Cecilapp/Cecil/commit/bea9b027612cf52ee1757f262928fac0b715367f)
+- Update 2-Content.md [`c5cefe5`](https://github.com/Cecilapp/Cecil/commit/c5cefe54c690024d7e01a47bd92f9b4252f38ec5)
 
 #### [5.83.12](https://github.com/Cecilapp/Cecil/compare/5.83.11...5.83.12)
 
@@ -7067,7 +7622,17 @@ All notable changes to this project will be documented in this file. Dates are d
 > 4 March 2022
 
 - fix: `new:page` command [`#1312`](https://github.com/Cecilapp/Cecil/pull/1312)
+- Update deps [`#1309`](https://github.com/Cecilapp/Cecil/pull/1309)
 - chore: update deps [`#1307`](https://github.com/Cecilapp/Cecil/pull/1307)
+- Update docs [`e11ad87`](https://github.com/Cecilapp/Cecil/commit/e11ad87d48b0219f7535300bd61d1d65c9a80170)
+- Update 1-Quick Start.md [`61a57ab`](https://github.com/Cecilapp/Cecil/commit/61a57ab78e33dfc2fde0007ff716337b51c40817)
+- Update 1-Quick Start.fr.md [`bc8e618`](https://github.com/Cecilapp/Cecil/commit/bc8e618047172d667376fda071de2ec0aaed5f99)
+- Update README.md [`bb417b2`](https://github.com/Cecilapp/Cecil/commit/bb417b2a96725751d7979324016135d37725959d)
+- Update 4-Configuration.md [`9d4f6dc`](https://github.com/Cecilapp/Cecil/commit/9d4f6dc6a8bd4635ffed16a0bd1b4fe177f53fb0)
+- Update changelog-generator (1.5) [`4ad4274`](https://github.com/Cecilapp/Cecil/commit/4ad42740193f4402d6646fc8154d9c160d7e9dd4)
+- Update 1-Quick Start.md [`e70e645`](https://github.com/Cecilapp/Cecil/commit/e70e645905cb8aa92e1e6cee9f83d21ffe0a0c2d)
+- Update cecil-demo.mp4 [`6ed8fb9`](https://github.com/Cecilapp/Cecil/commit/6ed8fb94a8bd438a53e3a7f40c091e993d794677)
+- Update cecil-demo.gif [`5122207`](https://github.com/Cecilapp/Cecil/commit/512220767bcd6b1d34c7bfd78fe1385428157d7f)
 - Delete cecil-demo.png [`ab73b37`](https://github.com/Cecilapp/Cecil/commit/ab73b37ff6502267f3da95f791d7c2008cd993ac)
 
 #### [5.83.10](https://github.com/Cecilapp/Cecil/compare/5.83.9...5.83.10)
@@ -7094,6 +7659,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - fix: remove spaces before title in metatags template [`f24446d`](https://github.com/Cecilapp/Cecil/commit/f24446d5d88f406a25a2e088e98a92be0199eef7)
 - fix: test if author exists in jsonld template [`179853d`](https://github.com/Cecilapp/Cecil/commit/179853d07839a60dcbd647dfbf4a82b1511f5694)
+- Update metatags.html.twig [`b98142b`](https://github.com/Cecilapp/Cecil/commit/b98142bf1db6052aec9829074f374a04a1c995be)
 
 #### [5.83.6](https://github.com/Cecilapp/Cecil/compare/5.83.5...5.83.6)
 
@@ -7136,7 +7702,9 @@ All notable changes to this project will be documented in this file. Dates are d
 - fix: dependencies [`ef6bfa7`](https://github.com/Cecilapp/Cecil/commit/ef6bfa7647a8a85b7c858eee56621d99c3663acf)
 - docs: update template localization [`269562d`](https://github.com/Cecilapp/Cecil/commit/269562d5cc7081c00c9f8716d154226b6d205bca)
 - chore: update deps [`d154842`](https://github.com/Cecilapp/Cecil/commit/d154842e98adcecaf2f1d3c8124ae509b993046b)
+- Update 3-Templates.md [`20b9756`](https://github.com/Cecilapp/Cecil/commit/20b9756da6a3400e3601d8b7a1dc0e65b221cebe)
 - fix: Intl and i18n extensions [`ee10a8c`](https://github.com/Cecilapp/Cecil/commit/ee10a8cce89fe84e79792abab5863e649a1830e6)
+- Update 3-Templates.md [`9b474b7`](https://github.com/Cecilapp/Cecil/commit/9b474b7d5979fc83ac2f79c9f22a15513deae61e)
 - fix: force slash in case of remote assets [`2518677`](https://github.com/Cecilapp/Cecil/commit/251867761b920049d6b3ff9568844fcd2c22c986)
 
 #### [5.83.0](https://github.com/Cecilapp/Cecil/compare/5.82.0...5.83.0)
@@ -7185,19 +7753,24 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - feature: add options to excerpt filter [`#1280`](https://github.com/Cecilapp/Cecil/pull/1280)
 - chore: update deps [`7e856fd`](https://github.com/Cecilapp/Cecil/commit/7e856fd39e123c19da4e4a8d1ca8c4e6f93a15a1)
+- Update changelog.yml [`f8a11e7`](https://github.com/Cecilapp/Cecil/commit/f8a11e7de4888444c70117d46efd4756ab7dc5ab)
 - fix: fix deploy scripts [`0024b77`](https://github.com/Cecilapp/Cecil/commit/0024b77297d80482163fc95963b2581e29b07dbd)
 - docs: update deploy doc [`f9adfea`](https://github.com/Cecilapp/Cecil/commit/f9adfea68c3c0ac9fbc72a67efd3d2ac4a967615)
+- Update .gitattributes [`eb58b1d`](https://github.com/Cecilapp/Cecil/commit/eb58b1dd8fbe8f23ac69edf1eb65c47e38964839)
 - chore: update error message [`149009d`](https://github.com/Cecilapp/Cecil/commit/149009d867ef0dccb4f12516d1bb77524f8aa667)
+- Update .auto-changelog [`b0c4262`](https://github.com/Cecilapp/Cecil/commit/b0c4262d252b214ddf3f16da7ef68fd34a6f5be0)
 - chore: compress GIF demo [`85bedf4`](https://github.com/Cecilapp/Cecil/commit/85bedf42f2b3420d6009251e040df551ff9285bd)
 
 #### [5.80.1](https://github.com/Cecilapp/Cecil/compare/5.80.0...5.80.1)
 
 > 4 January 2022
 
+- Update deps [`28baab5`](https://github.com/Cecilapp/Cecil/commit/28baab509549448bb41441f3bf0a1f0049b834ce)
 - chore: clean exception messages [`ac9db94`](https://github.com/Cecilapp/Cecil/commit/ac9db945d246c5b91b61155f9f7b642a38c7b85f)
 - fix: minor code fix [`f76ada2`](https://github.com/Cecilapp/Cecil/commit/f76ada216d3837f4524fe078397221bdbb212711)
 - chore: clean code [`ce9d221`](https://github.com/Cecilapp/Cecil/commit/ce9d221e3d54079ff66ab1010c2ff9b02afde5ff)
 - chore: clean Exception message [`b206cf9`](https://github.com/Cecilapp/Cecil/commit/b206cf9d1f5d41e1a455f9ce6c4f94f12b400e12)
+- Update changelog.yml [`346034e`](https://github.com/Cecilapp/Cecil/commit/346034eee7b90b33f7fadcaa19cb0eec3ade1e23)
 
 #### [5.80.0](https://github.com/Cecilapp/Cecil/compare/5.79.14...5.80.0)
 
@@ -7205,6 +7778,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - chore: add required extensions to Composer file [`71b0577`](https://github.com/Cecilapp/Cecil/commit/71b0577890ff3b25a7c7815e34faadb1985be59a)
 - fix: files EOL [`b75816c`](https://github.com/Cecilapp/Cecil/commit/b75816c32166632ec5811e2f17b4e28b49405e13)
+- Update GitHub workflows [`88f4c71`](https://github.com/Cecilapp/Cecil/commit/88f4c7191852102197bec213c4471f8f83aa4c71)
 
 #### [5.79.14](https://github.com/Cecilapp/Cecil/compare/5.79.13...5.79.14)
 
@@ -7222,8 +7796,22 @@ All notable changes to this project will be documented in this file. Dates are d
 - fix: self-update strategy [`#1272`](https://github.com/Cecilapp/Cecil/pull/1272)
 - docs: update deploy recipes [`b6bd0be`](https://github.com/Cecilapp/Cecil/commit/b6bd0bea6172417cc266067eb5d265b86dfec7fb)
 - Create cecil-build.sh [`4e58773`](https://github.com/Cecilapp/Cecil/commit/4e58773cf325fc9fa01eff40abcd8be95ab34b90)
+- Update deps [`9ea8ada`](https://github.com/Cecilapp/Cecil/commit/9ea8ada25a61c228209b691a85116e0d10e877dd)
+- Update 2-Content.md [`e1755e0`](https://github.com/Cecilapp/Cecil/commit/e1755e0193a8bb11435e57e6f7a5dc8b34e648f9)
+- Update cecil-build.sh [`7629836`](https://github.com/Cecilapp/Cecil/commit/7629836fe3fb14eed9d4d6c3ae6a615222ac8441)
 - doc: add Surge to deploy recipes [`41df0e7`](https://github.com/Cecilapp/Cecil/commit/41df0e709763108df974b1f49b2310b5492f21bf)
 - docs: fix deploy Netlify recipe [`bada0f5`](https://github.com/Cecilapp/Cecil/commit/bada0f511eae3b209bf754f84ac7e2a451ce2f02)
+- Update cecil-build.sh [`c268131`](https://github.com/Cecilapp/Cecil/commit/c2681313c8b233026544e145667fcc82db6eb84d)
+- Update .auto-changelog [`7e4048b`](https://github.com/Cecilapp/Cecil/commit/7e4048bc45eb8869ed45b5eea7500a5ae276ea4c)
+- Update changelog.yml [`8a77acf`](https://github.com/Cecilapp/Cecil/commit/8a77acfda77bc0bf9eadd6a68db323e1e6d6df59)
+- Update cecil-build.sh [`3e3f26b`](https://github.com/Cecilapp/Cecil/commit/3e3f26b7f96d69f6bbb96c290be32324bf0148b7)
+- Update cecil-build.sh [`d4a02d6`](https://github.com/Cecilapp/Cecil/commit/d4a02d66036ebc139e26f5161d0896a9930aa8ae)
+- Update cecil-build.sh [`9df2e90`](https://github.com/Cecilapp/Cecil/commit/9df2e90868e007dd889c45576f7dd75feda99fef)
+- Update README.md [`ca893e7`](https://github.com/Cecilapp/Cecil/commit/ca893e78862528eda9b241b9ffcff215df2d900f)
+- Update docs.yml [`1f36d8a`](https://github.com/Cecilapp/Cecil/commit/1f36d8a8ee226e4347f5eca8f3a9f4dd2f6c84c2)
+- Update changelog.yml [`22bc065`](https://github.com/Cecilapp/Cecil/commit/22bc065f14d28902bab5371fd3045591a8104e53)
+- Update cecil-build.sh [`4baa0ee`](https://github.com/Cecilapp/Cecil/commit/4baa0ee2158cbb2520b67ad18922688a7b6230a1)
+- Update cecil-build.sh [`2363d61`](https://github.com/Cecilapp/Cecil/commit/2363d613dd7f342909db77461ca33154ba8352cd)
 
 #### [5.79.12](https://github.com/Cecilapp/Cecil/compare/5.79.11...5.79.12)
 
@@ -7254,7 +7842,10 @@ All notable changes to this project will be documented in this file. Dates are d
 
 > 22 December 2021
 
+- Update 6-Deploy.md [`5a14601`](https://github.com/Cecilapp/Cecil/commit/5a146015c20172cf07acec2786345c27c1569402)
 - chore: update deps [`5be08b0`](https://github.com/Cecilapp/Cecil/commit/5be08b0102f411e4ebd695c7cb9f058196c8b2b0)
+- Update 6-Deploy.md [`ffce105`](https://github.com/Cecilapp/Cecil/commit/ffce10552d8c27af1db456576e80aebd04340645)
+- Update release.yml [`5d69c27`](https://github.com/Cecilapp/Cecil/commit/5d69c27b5a145ae157abb8380c44a823272b5267)
 
 #### [5.79.7](https://github.com/Cecilapp/Cecil/compare/5.79.6...5.79.7)
 
@@ -7329,6 +7920,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - feature: add self-update rollback option [`#1248`](https://github.com/Cecilapp/Cecil/pull/1248)
 - chore: update deps [`8116615`](https://github.com/Cecilapp/Cecil/commit/81166158968eb56a35c8a0e86a8f913ab2553ecc)
+- Update 5-Commands.md [`6f853c1`](https://github.com/Cecilapp/Cecil/commit/6f853c1eb4e47982bccc9cfb46b1b471ccf0e657)
 - chore: update tests composer [`5bede3e`](https://github.com/Cecilapp/Cecil/commit/5bede3e359d369ae80a1873755bfdaf11324e30f)
 
 #### [5.77.0](https://github.com/Cecilapp/Cecil/compare/5.76.2...5.77.0)
@@ -7356,6 +7948,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - fix: disable source map by default [`#1243`](https://github.com/Cecilapp/Cecil/pull/1243)
 - feature: dedicated directory for assets [`#1241`](https://github.com/Cecilapp/Cecil/pull/1241)
 - chore: enhances code [`#1240`](https://github.com/Cecilapp/Cecil/pull/1240)
+- Update 4-Configuration.md [`a7e8f8a`](https://github.com/Cecilapp/Cecil/commit/a7e8f8a8637e95426c6c322b0f5e278d5f3e12b4)
 - fix: getOutputFormatProperty [`c9ce89c`](https://github.com/Cecilapp/Cecil/commit/c9ce89cf8c50c784e93637b83509e56ae54765fb)
 
 #### [5.75.0](https://github.com/Cecilapp/Cecil/compare/5.74.1...5.75.0)
@@ -7380,7 +7973,10 @@ All notable changes to this project will be documented in this file. Dates are d
 
 > 29 November 2021
 
+- Update 3-Templates.md [`0a3f060`](https://github.com/Cecilapp/Cecil/commit/0a3f060930cb594ec519f6be7c859ee44b35d1de)
+- Update 4-Configuration.md [`fef6bd0`](https://github.com/Cecilapp/Cecil/commit/fef6bd0cd965daee0f6c1f491d8e35668ea85cb7)
 - fix: async GA script [`fffdc07`](https://github.com/Cecilapp/Cecil/commit/fffdc070d4ad01b01c2a310b53b23c98d7c7252e)
+- Update 4-Configuration.md [`82a2dac`](https://github.com/Cecilapp/Cecil/commit/82a2daca74dc67f3774d8bb7e094cdbc877f9253)
 
 #### [5.73.0](https://github.com/Cecilapp/Cecil/compare/5.72.0...5.73.0)
 
@@ -7388,6 +7984,15 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - feature: responsives images in templates with `html` filter [`#1234`](https://github.com/Cecilapp/Cecil/pull/1234)
 - chore: enhances code [`#1232`](https://github.com/Cecilapp/Cecil/pull/1232)
+- Update 4-Configuration.md [`af2081e`](https://github.com/Cecilapp/Cecil/commit/af2081e38c1db1adfb62ede27ceb5c562c7f0f85)
+- Update 4-Configuration.md [`796a988`](https://github.com/Cecilapp/Cecil/commit/796a988b1be74469f9f39c18b4a5252dc034ff75)
+- Update 2-Content.md [`9e2e6a7`](https://github.com/Cecilapp/Cecil/commit/9e2e6a7f68009b372ba4f7e89006c912d1da8e40)
+- Update 4-Configuration.md [`d744131`](https://github.com/Cecilapp/Cecil/commit/d744131ca75824ba1373b4c3984249a0bb6cdd92)
+- Update 4-Configuration.md [`09e2097`](https://github.com/Cecilapp/Cecil/commit/09e209751a677be700c416e937f5a49aaecdc28c)
+- Update README.md [`a60849f`](https://github.com/Cecilapp/Cecil/commit/a60849fb116bb7d30bacc875ddc206a19de80f69)
+- Update changelog.yml [`65b4119`](https://github.com/Cecilapp/Cecil/commit/65b4119c037eaf7e3bd615394ebcaa418910a2ba)
+- Update 4-Configuration.md [`260a96b`](https://github.com/Cecilapp/Cecil/commit/260a96bfe922c693f3b5fadb7fac9af53720eacb)
+- Update 4-Configuration.md [`1ce4b98`](https://github.com/Cecilapp/Cecil/commit/1ce4b98d17b6de522fbf86747f09ff8091d2ffb2)
 
 #### [5.72.0](https://github.com/Cecilapp/Cecil/compare/5.71.3...5.72.0)
 
@@ -7426,18 +8031,23 @@ All notable changes to this project will be documented in this file. Dates are d
 > 26 November 2021
 
 - feature: optimize image asset automatically [`#1224`](https://github.com/Cecilapp/Cecil/pull/1224)
+- Update changelog.yml [`fae6018`](https://github.com/Cecilapp/Cecil/commit/fae60184a05f4719b2dea510b0428d0c4fef6e56)
+- Update changelog.yml [`b743587`](https://github.com/Cecilapp/Cecil/commit/b743587a26070e14cb89c5fc8d2d363583a38a07)
 
 #### [5.69.5](https://github.com/Cecilapp/Cecil/compare/5.69.4...5.69.5)
 
 > 25 November 2021
 
 - fix: cache key of an asset [`#1223`](https://github.com/Cecilapp/Cecil/pull/1223)
+- Update deps [`c0eb1e7`](https://github.com/Cecilapp/Cecil/commit/c0eb1e746faea51e0ef252083cb73ce361247bae)
+- Update changelog.yml [`e10a03f`](https://github.com/Cecilapp/Cecil/commit/e10a03fcdc328576fdef69d36c33de7aa599f93d)
 
 #### [5.69.4](https://github.com/Cecilapp/Cecil/compare/5.69.3...5.69.4)
 
 > 25 November 2021
 
 - fix: redirect for section and do not disallow it from robots.txt [`#1222`](https://github.com/Cecilapp/Cecil/pull/1222)
+- Update changelog.yml [`d7f90ad`](https://github.com/Cecilapp/Cecil/commit/d7f90ada9bdefd947842375335f6271402711c0c)
 
 #### [5.69.3](https://github.com/Cecilapp/Cecil/compare/5.69.2...5.69.3)
 
@@ -7448,7 +8058,12 @@ All notable changes to this project will be documented in this file. Dates are d
 - Generated changelog [`e85694b`](https://github.com/Cecilapp/Cecil/commit/e85694bbbc8c2655bcdf4c6bc22fa94949070953)
 - Generated changelog [`9148dd6`](https://github.com/Cecilapp/Cecil/commit/9148dd6817ead2a79219eace983252ceb41293a7)
 - Create changelog.yml [`3ac43ff`](https://github.com/Cecilapp/Cecil/commit/3ac43ff4d900a0c5d4a0d9610589a9c5445f7980)
+- Update changelog.yml [`cb98aba`](https://github.com/Cecilapp/Cecil/commit/cb98aba1ba80472030e52ea90a10d4bc8f3ec75f)
+- Update changelog.yml [`7f99ef2`](https://github.com/Cecilapp/Cecil/commit/7f99ef2c6eb42081bb51a64506da7872d8fb1675)
 - fix: index.md of skeleton [`47f34a0`](https://github.com/Cecilapp/Cecil/commit/47f34a0665e29d05ee072e2ce7ac07d6c34c294d)
+- Update test.yml [`e686359`](https://github.com/Cecilapp/Cecil/commit/e686359809b842289f1e4ca54e2d8a8621c7e776)
+- Update changelog.yml [`ecc71c3`](https://github.com/Cecilapp/Cecil/commit/ecc71c3b8cc60d6000bc1e11371513ba976f811c)
+- Update changelog.yml [`ca039cd`](https://github.com/Cecilapp/Cecil/commit/ca039cdc9a01bfb2055f1144b69c19c55458a785)
 
 #### [5.69.2](https://github.com/Cecilapp/Cecil/compare/5.69.1...5.69.2)
 
@@ -7461,6 +8076,8 @@ All notable changes to this project will be documented in this file. Dates are d
 > 22 November 2021
 
 - fix: asset path of resized image [`#1216`](https://github.com/Cecilapp/Cecil/pull/1216)
+- Update deps [`#1215`](https://github.com/Cecilapp/Cecil/pull/1215)
+- Update 4-Configuration.md [`1f858a7`](https://github.com/Cecilapp/Cecil/commit/1f858a750c47773f76496cde91192bf4877e3eb3)
 
 #### [5.69.0](https://github.com/Cecilapp/Cecil/compare/5.68.3...5.69.0)
 
@@ -7476,6 +8093,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - chore: enhance code [`#1212`](https://github.com/Cecilapp/Cecil/pull/1212)
 - chore: clean code [`8013426`](https://github.com/Cecilapp/Cecil/commit/8013426a063ef4b779c456392149242f4be84c5e)
 - fix: parameter hint [`8f7935f`](https://github.com/Cecilapp/Cecil/commit/8f7935f4236158d72c338b71e2b788b8e6c1f68d)
+- Update README.md [`15668c6`](https://github.com/Cecilapp/Cecil/commit/15668c6f4aeb6b9102f14110395105d8fbdeaaea)
 
 #### [5.68.2](https://github.com/Cecilapp/Cecil/compare/5.68.1...5.68.2)
 
@@ -7595,6 +8213,9 @@ All notable changes to this project will be documented in this file. Dates are d
 - doc: update documentation about localization [`7137fe2`](https://github.com/Cecilapp/Cecil/commit/7137fe2418b72d4e433630b791074213d7c8a459)
 - doc: update localization docs [`8505469`](https://github.com/Cecilapp/Cecil/commit/850546905dfc228bf3240729659b05e4a2a5db84)
 - Create 1.Quick Start.fr.md [`ec5f623`](https://github.com/Cecilapp/Cecil/commit/ec5f623a3f03021aeff828d8b2c8f469a9ded6bc)
+- Update 4.Configuration.md [`d66b053`](https://github.com/Cecilapp/Cecil/commit/d66b05307c9d2eef515a3a2c963d6b43cbe4e974)
+- Update 2.Content.md [`9b64674`](https://github.com/Cecilapp/Cecil/commit/9b64674e1cbaa8369d2a0780bd54b1ba03c2a530)
+- Update 1.Quick Start.md [`e13e887`](https://github.com/Cecilapp/Cecil/commit/e13e887a5e48a1e767bc5eb84eb3500273b49ca2)
 
 #### [5.62.1](https://github.com/Cecilapp/Cecil/compare/5.62.0...5.62.1)
 
@@ -7613,13 +8234,19 @@ All notable changes to this project will be documented in this file. Dates are d
 > 5 November 2021
 
 - feature: filter `site.pages` collection by language [`#1179`](https://github.com/Cecilapp/Cecil/pull/1179)
+- Update deps [`#1173`](https://github.com/Cecilapp/Cecil/pull/1173)
 - fix: meta tags doc and social entries [`#1167`](https://github.com/Cecilapp/Cecil/pull/1167)
+- Update 4.Configuration.md [`b67e4bc`](https://github.com/Cecilapp/Cecil/commit/b67e4bcafd8ea428dd47b0749353652ac5d56c50)
 
 #### [5.60.4](https://github.com/Cecilapp/Cecil/compare/5.60.3...5.60.4)
 
 > 20 October 2021
 
 - chore: disable minify in debug mode [`#1166`](https://github.com/Cecilapp/Cecil/pull/1166)
+- Update 4.Configuration.md [`6eeca0b`](https://github.com/Cecilapp/Cecil/commit/6eeca0b209b9ef6fb6943909056cd0369fc3ee0c)
+- Update 4.Configuration.md [`de2595e`](https://github.com/Cecilapp/Cecil/commit/de2595ecf7c76732c86c1413d638afaa28690af2)
+- Update 4.Configuration.md [`06c8058`](https://github.com/Cecilapp/Cecil/commit/06c805873d2c2359f62c85d45355a455780c9d3c)
+- Update 4.Configuration.md [`e06e2ba`](https://github.com/Cecilapp/Cecil/commit/e06e2ba0d949c78d4926e320a2dc2f5cfd90e322)
 
 #### [5.60.3](https://github.com/Cecilapp/Cecil/compare/5.60.2...5.60.3)
 
@@ -7671,10 +8298,15 @@ All notable changes to this project will be documented in this file. Dates are d
 > 14 October 2021
 
 - feature: add structured data to meta tags [`#1160`](https://github.com/Cecilapp/Cecil/pull/1160)
+- Update deps [`#1157`](https://github.com/Cecilapp/Cecil/pull/1157)
 - Apply fixes from StyleCI [`#1151`](https://github.com/Cecilapp/Cecil/pull/1151)
 - chore: update deps [`256531f`](https://github.com/Cecilapp/Cecil/commit/256531f189b9ad0810be26bb79c64a3f2298aee8)
+- Update README.md [`d050ef5`](https://github.com/Cecilapp/Cecil/commit/d050ef5eb42aa1c2fccf39f9368346b2f373b3b0)
+- Update .editorconfig [`65926fa`](https://github.com/Cecilapp/Cecil/commit/65926fab235b86cd7a4ce5ff42096c8520d69e27)
 - fix: favicon URL should be canonical [`4ae60b6`](https://github.com/Cecilapp/Cecil/commit/4ae60b6b4f7b9a7a1074604675bd902e0a30a22c)
 - chore: update tests workflow [`01eb661`](https://github.com/Cecilapp/Cecil/commit/01eb66160ee41689887294dd0438e93bf30e81a5)
+- Update test.yml [`78109e8`](https://github.com/Cecilapp/Cecil/commit/78109e8f9ae8a9b0b7c123c9ec5a17668ba33c9e)
+- Update README.md [`a40116d`](https://github.com/Cecilapp/Cecil/commit/a40116db8cb292a2bc5423d7e352045c91c11f23)
 
 #### [5.58.3](https://github.com/Cecilapp/Cecil/compare/5.58.2...5.58.3)
 
@@ -7689,13 +8321,21 @@ All notable changes to this project will be documented in this file. Dates are d
 - fix: metatags title pagination [`#1142`](https://github.com/Cecilapp/Cecil/pull/1142)
 - doc: update metatags configuration [`2098230`](https://github.com/Cecilapp/Cecil/commit/20982306a694e7849abe7cf0aea4a573b08fa39e)
 - doc: fix metatags configuration [`b15a191`](https://github.com/Cecilapp/Cecil/commit/b15a191f4be1665f0d8a223d40e7808f0f379b64)
+- Update release.yml [`f49436f`](https://github.com/Cecilapp/Cecil/commit/f49436f3a7091584274d704c054cf3e11878d8a3)
 - doc: fix metatags configuration [`7daba4c`](https://github.com/Cecilapp/Cecil/commit/7daba4ce159700cdaf630b3d8d2ad2774f9f1b00)
+- Update CONTRIBUTING.md [`8f5b5dc`](https://github.com/Cecilapp/Cecil/commit/8f5b5dc1762f6334c04a33c12a0dac92ecbc702a)
 
 #### [5.58.1](https://github.com/Cecilapp/Cecil/compare/5.58.0...5.58.1)
 
 > 1 August 2021
 
 - chore: write version file during release workflow [`#1141`](https://github.com/Cecilapp/Cecil/pull/1141)
+- Update release.yml [`cb946e8`](https://github.com/Cecilapp/Cecil/commit/cb946e8da341ed5a5af0fc85fcf99685010de225)
+- Update release.yml [`6d8c599`](https://github.com/Cecilapp/Cecil/commit/6d8c599e270597b4a92474bbce586b86d3eae7ac)
+- Update release.yml [`ba9c3a8`](https://github.com/Cecilapp/Cecil/commit/ba9c3a82748a0e243341831974ef9b0effeb6bc4)
+- Update release.yml [`e032978`](https://github.com/Cecilapp/Cecil/commit/e032978ef05b3b1663897959f28053f890f90ad4)
+- Update release.yml [`37410b2`](https://github.com/Cecilapp/Cecil/commit/37410b2435688fff373617ce74aade1e411ae99e)
+- Update release.yml [`e3e3fdc`](https://github.com/Cecilapp/Cecil/commit/e3e3fdcb35ee03341303b6f1d9788927efa43c21)
 
 #### [5.58.0](https://github.com/Cecilapp/Cecil/compare/5.57.0...5.58.0)
 
@@ -7703,6 +8343,8 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - feat: add `preg_match_all` filter [`#1138`](https://github.com/Cecilapp/Cecil/pull/1138)
 - chore: update deps [`23846f0`](https://github.com/Cecilapp/Cecil/commit/23846f0f330d47138fbb4d56f2bb66b836699207)
+- Update 4.Configuration.md [`c82f78f`](https://github.com/Cecilapp/Cecil/commit/c82f78ffe0cca4ab2ce88527057c2d2fcf46c3e8)
+- Update 2.Content.md [`00836a6`](https://github.com/Cecilapp/Cecil/commit/00836a608ee9339a7d0f3032e711fa1f5f0520e1)
 
 #### [5.57.0](https://github.com/Cecilapp/Cecil/compare/5.56.6...5.57.0)
 
@@ -7716,12 +8358,18 @@ All notable changes to this project will be documented in this file. Dates are d
 > 26 July 2021
 
 - fix: commands description and help message [`#1129`](https://github.com/Cecilapp/Cecil/pull/1129)
+- Update release.yml [`bf7681f`](https://github.com/Cecilapp/Cecil/commit/bf7681fc2496228c3d9966eb2558ea501a4cf732)
+- Update release.yml [`2573f96`](https://github.com/Cecilapp/Cecil/commit/2573f966b3603f0d2b37d715f55a68d70c7cb903)
+- Update release.yml [`f54d7a8`](https://github.com/Cecilapp/Cecil/commit/f54d7a8c5254fbc907f39d7e3183ba5dffc7dde1)
+- Update release.yml [`b6c1f46`](https://github.com/Cecilapp/Cecil/commit/b6c1f463578dccd7a40736580ffbbb01c62b048a)
+- Update release.yml [`e18fc47`](https://github.com/Cecilapp/Cecil/commit/e18fc479d1100da0e9bdc61d2d1e6bfb9c50d947)
 
 #### [5.56.5](https://github.com/Cecilapp/Cecil/compare/5.56.4...5.56.5)
 
 > 25 July 2021
 
 - chore: update skeleton website [`#1128`](https://github.com/Cecilapp/Cecil/pull/1128)
+- Update deps [`c78b4f0`](https://github.com/Cecilapp/Cecil/commit/c78b4f093570cc2fe0bbf60c31c68dc9f09820e4)
 - Add changelog in release body [`ec5639c`](https://github.com/Cecilapp/Cecil/commit/ec5639c24d9f509c9ad2663d297e184eae863298)
 
 #### [5.56.4](https://github.com/Cecilapp/Cecil/compare/5.56.3...5.56.4)
@@ -7729,6 +8377,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 19 July 2021
 
 - Fix feeds [`#1124`](https://github.com/Cecilapp/Cecil/pull/1124)
+- Update deps [`569776f`](https://github.com/Cecilapp/Cecil/commit/569776f068e5bff7512373ecc87a8dd23540493e)
 
 #### [5.56.3](https://github.com/Cecilapp/Cecil/compare/5.56.2...5.56.3)
 
@@ -7741,13 +8390,25 @@ All notable changes to this project will be documented in this file. Dates are d
 > 19 July 2021
 
 - Fix published pages in collections [`#1122`](https://github.com/Cecilapp/Cecil/pull/1122)
+- Update deps [`7498757`](https://github.com/Cecilapp/Cecil/commit/74987573c925e550ea34659ebc2104f86163fc13)
+- Update deps [`0040ee2`](https://github.com/Cecilapp/Cecil/commit/0040ee2006af38fce88c73b4cbdce79131eeb4d1)
+- Update 2.Content.md [`ab73596`](https://github.com/Cecilapp/Cecil/commit/ab73596691bd5277259a788f9ea2cdee2da6b4f4)
+- Update 4.Configuration.md [`96430ce`](https://github.com/Cecilapp/Cecil/commit/96430ceddc51add858b1a3b94ce1e22c9974dd35)
+- Update 4.Configuration.md [`d5cfa75`](https://github.com/Cecilapp/Cecil/commit/d5cfa75db9a228b48e65c9cbd8ba386f8144d1e6)
 
 #### [5.56.1](https://github.com/Cecilapp/Cecil/compare/5.56.0...5.56.1)
 
 > 4 July 2021
 
 - Fix: should not delete unpublished pages [`#1112`](https://github.com/Cecilapp/Cecil/pull/1112)
+- Update docs [`be22d77`](https://github.com/Cecilapp/Cecil/commit/be22d77505c23ca173cce47a60a6fbb6a1641d95)
 - Clean docs [`56afb5c`](https://github.com/Cecilapp/Cecil/commit/56afb5c22a9f2f9b4b566e629510d3b091eaeb35)
+- Update 4.Configuration.md [`ff23dc8`](https://github.com/Cecilapp/Cecil/commit/ff23dc8c0ff8b5a9f4d539dff5f8056997b20127)
+- Update 7.Library.md [`51e81b5`](https://github.com/Cecilapp/Cecil/commit/51e81b5f51582518e174089ca1271d485c0b4611)
+- Update 3.Templates.md [`3851a69`](https://github.com/Cecilapp/Cecil/commit/3851a696675c4e5d53421afb89df5a650d8ba2e3)
+- Update 5.Commands.md [`10e61a4`](https://github.com/Cecilapp/Cecil/commit/10e61a44a43bce55d5cad6c88548b68d031f8b0f)
+- Update 4.Configuration.md [`6d5acd4`](https://github.com/Cecilapp/Cecil/commit/6d5acd4adcdcefb0c4b3fcabd1fc59bc65ade061)
+- Update 4.Configuration.md [`24eeba6`](https://github.com/Cecilapp/Cecil/commit/24eeba605ec7b63419503ddc0627de9b3f21eb4b)
 
 #### [5.56.0](https://github.com/Cecilapp/Cecil/compare/5.55.1...5.56.0)
 
@@ -7761,8 +8422,25 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Fix taxonomies front matter [`#1107`](https://github.com/Cecilapp/Cecil/pull/1107)
 - Fix tests suite [`#1101`](https://github.com/Cecilapp/Cecil/pull/1101)
+- Update deps [`793e10e`](https://github.com/Cecilapp/Cecil/commit/793e10eab74bd6ea6b0ba0602043eabcbf0d9caf)
 - Create bug_report.yml [`87de2ac`](https://github.com/Cecilapp/Cecil/commit/87de2ac5a7ba169a4c1347853c6fef8100cf8a5e)
 - Create feature_request.yml [`e41e549`](https://github.com/Cecilapp/Cecil/commit/e41e549f56b4baec5e0bdaaf46d71e25c70ecbdd)
+- Update bug_report.yml [`4d2e3d0`](https://github.com/Cecilapp/Cecil/commit/4d2e3d080bf02d2e742b0f30e52ff59a4dd07776)
+- Update bug_report.yml [`9517b21`](https://github.com/Cecilapp/Cecil/commit/9517b21b34e0cd6edcd8430474dbb37166530723)
+- Update bug_report.yml [`a492ccd`](https://github.com/Cecilapp/Cecil/commit/a492ccdaba640bfc875a4ad042fa4b668d0886ed)
+- Update feature_request.md [`048a8da`](https://github.com/Cecilapp/Cecil/commit/048a8daaa66abbaaeafdec72bde3c6ec8b662b9d)
+- Update and rename bug_report._md to bug_report.md [`7033fc2`](https://github.com/Cecilapp/Cecil/commit/7033fc2828ffa7d61d889413202bb1c0523def2a)
+- Update bug_report.yml [`16a8b25`](https://github.com/Cecilapp/Cecil/commit/16a8b25eb4657657def38b16783ada97dfdb8f9d)
+- Update bug_report.yml [`a65b457`](https://github.com/Cecilapp/Cecil/commit/a65b457e45b11d1e3683fb0532d7d17cae80da77)
+- Update feature_request.yml [`56f1cb2`](https://github.com/Cecilapp/Cecil/commit/56f1cb2690d2fe11a90b4ac284b3139e771c03da)
+- Update bug_report.yml [`3d0224f`](https://github.com/Cecilapp/Cecil/commit/3d0224f5ac79c60f1b65631fc6ca4e0ece34bcd3)
+- Update config.yml [`1e27f49`](https://github.com/Cecilapp/Cecil/commit/1e27f491d0b30d0c1c4f15f600b720b4f02e2f7b)
+- Update bug_report.md [`9a62891`](https://github.com/Cecilapp/Cecil/commit/9a62891c0dcc532e58526f68d8e5369a82131aa5)
+- Update feature_request.md [`a8b9c6d`](https://github.com/Cecilapp/Cecil/commit/a8b9c6d285bec601648881546c57032abe7a43ac)
+- Update feature_request.yml [`330bb9d`](https://github.com/Cecilapp/Cecil/commit/330bb9d30315444d1c21bf297c929fcc55501e90)
+- Update bug_report.yml [`b0ca067`](https://github.com/Cecilapp/Cecil/commit/b0ca0670e164e1bb999ce281dc744e6f6bb123af)
+- Update feature_request.yml [`21590e0`](https://github.com/Cecilapp/Cecil/commit/21590e012e9948b12b815d592deadea144732479)
+- Update feature_request.yml [`108b43d`](https://github.com/Cecilapp/Cecil/commit/108b43d046186695baa816d83ee7628ed27945e0)
 - Rename bug_report.md to bug_report._md [`c7570e4`](https://github.com/Cecilapp/Cecil/commit/c7570e487f1aaa6c68f049338c0df5db846854be)
 
 #### [5.55.0](https://github.com/Cecilapp/Cecil/compare/5.54.0...5.55.0)
@@ -7770,6 +8448,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 26 June 2021
 
 - Feature: ToC in Markdown [`#1100`](https://github.com/Cecilapp/Cecil/pull/1100)
+- Update deps [`fe88129`](https://github.com/Cecilapp/Cecil/commit/fe881291293f1a2ec2e9bee23a8f80f01f797140)
 
 #### [5.54.0](https://github.com/Cecilapp/Cecil/compare/5.53.1...5.54.0)
 
@@ -7794,6 +8473,8 @@ All notable changes to this project will be documented in this file. Dates are d
 > 17 June 2021
 
 - `index` is home page [`#1093`](https://github.com/Cecilapp/Cecil/pull/1093)
+- Update 2.Content.md [`0aaf160`](https://github.com/Cecilapp/Cecil/commit/0aaf160d9531bccbdcb59523adc86bc303e22cee)
+- Update 3.Templates.md [`5d271fb`](https://github.com/Cecilapp/Cecil/commit/5d271fb88207beaddeefab6d2278d49a10fb616d)
 
 #### [5.52.1](https://github.com/Cecilapp/Cecil/compare/5.52.0...5.52.1)
 
@@ -7801,6 +8482,8 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Fix exclude feature [`#1092`](https://github.com/Cecilapp/Cecil/pull/1092)
 - Clean code [`2c906c8`](https://github.com/Cecilapp/Cecil/commit/2c906c800c78476b8f3a367f79d4738ba85a552d)
+- Update deps [`02eb894`](https://github.com/Cecilapp/Cecil/commit/02eb894b4316736d71d2feafe17a641d2cee6a2d)
+- Update 4.Configuration.md [`cdf3858`](https://github.com/Cecilapp/Cecil/commit/cdf38583f4b780400d84f5afcfbd79ca308bd94b)
 
 #### [5.52.0](https://github.com/Cecilapp/Cecil/compare/5.51.0...5.52.0)
 
@@ -7819,6 +8502,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 14 June 2021
 
 - Fix Open Graph alt image [`#1085`](https://github.com/Cecilapp/Cecil/pull/1085)
+- Update deps [`806f7f1`](https://github.com/Cecilapp/Cecil/commit/806f7f17ffe5ff5aaccd315153a053acb82778f5)
 - Clean code [`19b8c88`](https://github.com/Cecilapp/Cecil/commit/19b8c887ee3eef78926389bb2efb8bf9c60c8917)
 
 #### [5.50.2](https://github.com/Cecilapp/Cecil/compare/5.50.1...5.50.2)
@@ -7856,6 +8540,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 6 June 2021
 
 - Fix: do not save asset if file already exists [`#1075`](https://github.com/Cecilapp/Cecil/pull/1075)
+- Update deps and changelog [`ae7146d`](https://github.com/Cecilapp/Cecil/commit/ae7146d4cc6521358bca983f334b331b7d24b8bc)
 
 #### [5.49.2](https://github.com/Cecilapp/Cecil/compare/5.49.1...5.49.2)
 
@@ -7880,7 +8565,10 @@ All notable changes to this project will be documented in this file. Dates are d
 > 27 May 2021
 
 - Fix asset bundle path [`#1068`](https://github.com/Cecilapp/Cecil/pull/1068)
+- Update 3.Templates.md [`61d9ca4`](https://github.com/Cecilapp/Cecil/commit/61d9ca4a5f1d9e4ecee1d54b931ba556c29af06b)
+- Update Extension.php [`6683622`](https://github.com/Cecilapp/Cecil/commit/6683622601fbcc1f9350d9c429835ecc5241da73)
 - Reorder assets default configuration [`5f6788e`](https://github.com/Cecilapp/Cecil/commit/5f6788e0a1ad4ba058b5ec1dc23f7d01d7d21604)
+- Update config.php [`6e971d7`](https://github.com/Cecilapp/Cecil/commit/6e971d7edfb5e42665b8d6373659b261519531fc)
 
 #### [5.48.0](https://github.com/Cecilapp/Cecil/compare/5.47.0...5.48.0)
 
@@ -7899,12 +8587,16 @@ All notable changes to this project will be documented in this file. Dates are d
 > 23 May 2021
 
 - Fix html filter options [`#1065`](https://github.com/Cecilapp/Cecil/pull/1065)
+- Update .scrutinizer.yml [`03a5dc1`](https://github.com/Cecilapp/Cecil/commit/03a5dc1f9476da9fcf1fec234e6278a94d30f7f7)
 
 #### [5.46.1](https://github.com/Cecilapp/Cecil/compare/5.46.0...5.46.1)
 
 > 20 May 2021
 
 - Fix Asset save in case of ignored [`#1063`](https://github.com/Cecilapp/Cecil/pull/1063)
+- Update deps [`#1057`](https://github.com/Cecilapp/Cecil/pull/1057)
+- Update 3.Templates.md [`fa24db2`](https://github.com/Cecilapp/Cecil/commit/fa24db272ba2ba3d12262318c532beb288e505b2)
+- Update 3.Templates.md [`7d84d1d`](https://github.com/Cecilapp/Cecil/commit/7d84d1df81e3a5798a359b594b0e93071da69c5c)
 
 #### [5.46.0](https://github.com/Cecilapp/Cecil/compare/5.45.6...5.46.0)
 
@@ -7917,6 +8609,8 @@ All notable changes to this project will be documented in this file. Dates are d
 > 16 May 2021
 
 - Enhance template error message [`#1053`](https://github.com/Cecilapp/Cecil/pull/1053)
+- Update Util class [`#1050`](https://github.com/Cecilapp/Cecil/pull/1050)
+- Update deps [`34279d1`](https://github.com/Cecilapp/Cecil/commit/34279d12dd9f236530c9515c95b369269f95c5fb)
 
 #### [5.45.5](https://github.com/Cecilapp/Cecil/compare/5.45.4...5.45.5)
 
@@ -7941,7 +8635,11 @@ All notable changes to this project will be documented in this file. Dates are d
 > 12 May 2021
 
 - Can change asset filename for single file too [`#1041`](https://github.com/Cecilapp/Cecil/pull/1041)
+- Update README.md [`cd68b89`](https://github.com/Cecilapp/Cecil/commit/cd68b8904b287b2bf11494e6cb7a81eaeb426c32)
+- Update 3.Templates.md [`763b21f`](https://github.com/Cecilapp/Cecil/commit/763b21fff668f5b4a0e5420f2a93f89f705e79aa)
+- Update dev deps [`9ffcb86`](https://github.com/Cecilapp/Cecil/commit/9ffcb86f79d3a374ec78fb42c9fa9bcb59d593cb)
 - Add sponsors [`aeeac0b`](https://github.com/Cecilapp/Cecil/commit/aeeac0b07a28493e2e1d326fedb5e5cf541ca611)
+- Update README.md [`87bf365`](https://github.com/Cecilapp/Cecil/commit/87bf365ee39a5bdf867bde695f32c9b9dd18dbbb)
 - Add contributing link [`4e624d6`](https://github.com/Cecilapp/Cecil/commit/4e624d6a8056cd368071c852bd3274b12545411f)
 - Fix sponsors logo [`6ddbbf1`](https://github.com/Cecilapp/Cecil/commit/6ddbbf1caa045c2c151c42979cb358f710486aa8)
 
@@ -7950,20 +8648,38 @@ All notable changes to this project will be documented in this file. Dates are d
 > 8 May 2021
 
 - Fix remote asset handling [`#1039`](https://github.com/Cecilapp/Cecil/pull/1039)
+- Update assets.html.twig [`1270f48`](https://github.com/Cecilapp/Cecil/commit/1270f48a9bfee6321e92b5a68b72c02246f82526)
+- Update docs [`e740afb`](https://github.com/Cecilapp/Cecil/commit/e740afb9bf27361227513e578e5d31fe4079ccd7)
 - Fix Asset function documentation [`deec052`](https://github.com/Cecilapp/Cecil/commit/deec0522e8984e27f5bae10df683b73e2dc627a2)
+- Update deps [`ece77ef`](https://github.com/Cecilapp/Cecil/commit/ece77efbed0247c98e59932161a345491959bac4)
 - Clean comments [`211b3ed`](https://github.com/Cecilapp/Cecil/commit/211b3ed7a3bc23ec46f6125b90e145b570110bcb)
+- Update assets.html.twig [`e812f26`](https://github.com/Cecilapp/Cecil/commit/e812f263b7f877d95d1e2004a1441c5ae0315ef8)
+- Update 3.Templates.md [`7e60a0a`](https://github.com/Cecilapp/Cecil/commit/7e60a0a1ce650fc967d1c204f68b0e9572a6010c)
+- Update 3.Templates.md [`07dbf26`](https://github.com/Cecilapp/Cecil/commit/07dbf2638dff1b58b6a6d90f54257f58c5ce30bc)
+- Update 3.Templates.md [`444c0d1`](https://github.com/Cecilapp/Cecil/commit/444c0d1db0a93953edcc4d000d3f8607e759003a)
+- Update 4.Configuration.md [`c114d58`](https://github.com/Cecilapp/Cecil/commit/c114d587bbed0d2188a87632bb6993a7536edc8b)
+- Update 4.Configuration.md [`cb9c328`](https://github.com/Cecilapp/Cecil/commit/cb9c328e904fe9849c72e8041f3155ea4e3bac94)
+- Update 3.Templates.md [`debde48`](https://github.com/Cecilapp/Cecil/commit/debde484faf1fdd643c51535dcbde619b3a482be)
 
 #### [5.45.0](https://github.com/Cecilapp/Cecil/compare/5.44.0...5.45.0)
 
 > 6 May 2021
 
 - Handles and cache remote assets [`#1038`](https://github.com/Cecilapp/Cecil/pull/1038)
+- Update deps [`a096295`](https://github.com/Cecilapp/Cecil/commit/a096295e7116f91ecf1847cf39998b2eb05ba27f)
+- Update docs [`e35781a`](https://github.com/Cecilapp/Cecil/commit/e35781a1fe67437902aa277319581e9cb80247c8)
+- Update 3.Templates.md [`9f053ec`](https://github.com/Cecilapp/Cecil/commit/9f053ecf55ae4e77174753a6c36eff7e3b4fe0ed)
+- Update 4.Configuration.md [`a95c411`](https://github.com/Cecilapp/Cecil/commit/a95c411e94425077d01c77632806c0dea0f373ba)
 
 #### [5.44.0](https://github.com/Cecilapp/Cecil/compare/5.43.0...5.44.0)
 
 > 3 May 2021
 
 - Section circular navigation [`#1030`](https://github.com/Cecilapp/Cecil/pull/1030)
+- Update docs [`c700b7a`](https://github.com/Cecilapp/Cecil/commit/c700b7a163a6d273be9d87ebdeaf5834d1f93268)
+- Update docs [`dcf6217`](https://github.com/Cecilapp/Cecil/commit/dcf6217cffcfd3c1ab6e10f39c8b99838f681525)
+- Update 2.Content.md [`e0960d5`](https://github.com/Cecilapp/Cecil/commit/e0960d59146196cd077510b6ceaa68f5c402f9bf)
+- Update 2.Content.md [`669e272`](https://github.com/Cecilapp/Cecil/commit/669e2728458fb3c92e136bc66757756ccddab205)
 
 #### [5.43.0](https://github.com/Cecilapp/Cecil/compare/5.42.15...5.43.0)
 
@@ -7971,6 +8687,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Cascading front matter [`#1028`](https://github.com/Cecilapp/Cecil/pull/1028)
 - Fix "Undefined index: Content-Type" [`#1025`](https://github.com/Cecilapp/Cecil/pull/1025)
+- Update dev deps [`37b6ae6`](https://github.com/Cecilapp/Cecil/commit/37b6ae6989ff2523a8016082821069276c7f123e)
 
 #### [5.42.15](https://github.com/Cecilapp/Cecil/compare/5.42.14...5.42.15)
 
@@ -7978,21 +8695,41 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Fix #1019 [`#1019`](https://github.com/Cecilapp/Cecil/issues/1019)
 - Add auto-changelog [`5f57c3a`](https://github.com/Cecilapp/Cecil/commit/5f57c3a62b00b3cea7102004ba7044f5501d0752)
+- Update deps [`53dfa60`](https://github.com/Cecilapp/Cecil/commit/53dfa6039cc198ec3598be1dad8879cc56cf27fc)
+- Update deps [`a5bc073`](https://github.com/Cecilapp/Cecil/commit/a5bc0735470eac6205eb94573865f23ddc43706f)
+- Update deps [`22e78a9`](https://github.com/Cecilapp/Cecil/commit/22e78a9659d2af54cea2c64ea73281e784483a46)
+- Update deps [`21587c7`](https://github.com/Cecilapp/Cecil/commit/21587c768f135b624e66d4be8483bdc40c42bbcc)
+- Update deps [`c8fc2a2`](https://github.com/Cecilapp/Cecil/commit/c8fc2a27ab4680c1c3960e1aead879422cd5c7b9)
 - Create CONTRIBUTING.md [`6522415`](https://github.com/Cecilapp/Cecil/commit/6522415628a09e54251dc3d5edcdc18d97024cdf)
 - Create index.fr.md [`c49f1f8`](https://github.com/Cecilapp/Cecil/commit/c49f1f832b2be91b537a8b8e3ca0d1254eea7e1d)
+- Update VERSION [`aef4bde`](https://github.com/Cecilapp/Cecil/commit/aef4bde951dcb9a03336f64dac74c30b12ddcca4)
+- Update composer.json [`79a3e4a`](https://github.com/Cecilapp/Cecil/commit/79a3e4a9c5d425591d55777902dc69db19eada19)
+- Update index.md [`60e579a`](https://github.com/Cecilapp/Cecil/commit/60e579a2a47da605acea99f758ac6007f9acdb76)
+- Update README.md [`81a7eb1`](https://github.com/Cecilapp/Cecil/commit/81a7eb13826dbfdb09cd5f0112c0a9ca99be142e)
+- Update README.md [`eb9ba36`](https://github.com/Cecilapp/Cecil/commit/eb9ba361b08fa976228b2570a6f80c9fb052023f)
 
 #### [5.42.14](https://github.com/Cecilapp/Cecil/compare/5.42.13...5.42.14)
 
 > 31 March 2021
 
 - Fix metatags [`#1020`](https://github.com/Cecilapp/Cecil/pull/1020)
+- Update deps [`6b455d3`](https://github.com/Cecilapp/Cecil/commit/6b455d3b0fc7e1b6d56f6264edfb2e689adf3e2b)
+- Update deps [`5a27885`](https://github.com/Cecilapp/Cecil/commit/5a27885ad386e0beff972878a8246b2f89facdc5)
+- Update bug_report.md [`4e76318`](https://github.com/Cecilapp/Cecil/commit/4e763184bf0d547075787d43d3b354a457d9bae8)
+- Update feature_request.md [`fa6c32b`](https://github.com/Cecilapp/Cecil/commit/fa6c32b269dcf607a415439bc6a2eb8a99bb8ff5)
 - Disable PHP 8.1 tests (temporary) [`23edbc4`](https://github.com/Cecilapp/Cecil/commit/23edbc4e25ed822303d670da98f655255a137237)
+- Update pull_request_template.md [`75fbbb7`](https://github.com/Cecilapp/Cecil/commit/75fbbb7bdbbcdd5b14c6c811dd7962717b0f8b3c)
+- Update bug_report.md [`2c05fc7`](https://github.com/Cecilapp/Cecil/commit/2c05fc79013e242b10b97fa38206de33fb20dfbe)
+- Update pull_request_template.md [`6669459`](https://github.com/Cecilapp/Cecil/commit/6669459e55ab340c327cbc021ab190c7cde70693)
 
 #### [5.42.13](https://github.com/Cecilapp/Cecil/compare/5.42.12...5.42.13)
 
 > 27 March 2021
 
 - Fix file permissions for LICENSE and README.md [`#1013`](https://github.com/Cecilapp/Cecil/pull/1013)
+- Update composer.lock [`78d0fe5`](https://github.com/Cecilapp/Cecil/commit/78d0fe5153969ee90af04c758e01e02962d0a930)
+- Update deps [`2bd635e`](https://github.com/Cecilapp/Cecil/commit/2bd635e2df6a90ca6f3b7d1d49f1b32506f4ebf0)
+- Update VERSION [`287eaac`](https://github.com/Cecilapp/Cecil/commit/287eaac335064989fc675327d8b036548f0a2cbf)
 
 #### [5.42.12](https://github.com/Cecilapp/Cecil/compare/5.42.11...5.42.12)
 
@@ -8000,6 +8737,14 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Fix single quote causing error [`#1004`](https://github.com/Cecilapp/Cecil/pull/1004)
 - deps dev(deps-dev): bump phpstan/phpstan from 0.12.67 to 0.12.68 [`#986`](https://github.com/Cecilapp/Cecil/pull/986)
+- Update deps [`51ad56b`](https://github.com/Cecilapp/Cecil/commit/51ad56b5233b352f70b44a7d084d709789e269ab)
+- Update deps [`ef89e6d`](https://github.com/Cecilapp/Cecil/commit/ef89e6d0c497dc6594c05556d8090fa21b16c9e8)
+- Update Utils [`9fa8830`](https://github.com/Cecilapp/Cecil/commit/9fa8830de61ecad4fe574d9e49155939c754714d)
+- Update deps [`10fb08a`](https://github.com/Cecilapp/Cecil/commit/10fb08a01a066299d577cf943a1e4f5d4cfe43a1)
+- Update deps and bump version [`b2bac9a`](https://github.com/Cecilapp/Cecil/commit/b2bac9a10c3b922b97676ff9913c3f1618b2c3af)
+- Update deps [`3ddf905`](https://github.com/Cecilapp/Cecil/commit/3ddf905d0920eefeecb33c1067464a6ff4e1e4cf)
+- Update deps [`fcd3811`](https://github.com/Cecilapp/Cecil/commit/fcd3811b84369736e6f2f038a27b9eb516aa14b5)
+- Update Util.php [`bf86737`](https://github.com/Cecilapp/Cecil/commit/bf86737e51678089ae25fdfa01ffb26e4063797d)
 
 #### [5.42.11](https://github.com/Cecilapp/Cecil/compare/5.42.10...5.42.11)
 
@@ -8007,9 +8752,13 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Fix feeds [`#987`](https://github.com/Cecilapp/Cecil/pull/987)
 - deps dev(deps-dev): bump phpstan/phpstan from 0.12.66 to 0.12.67 [`#985`](https://github.com/Cecilapp/Cecil/pull/985)
+- Update deps [`9fcd286`](https://github.com/Cecilapp/Cecil/commit/9fcd286d895ad7bac7a55d49e67a2c39e8968d39)
 - Clean Composer scripts [`48e315f`](https://github.com/Cecilapp/Cecil/commit/48e315f8e45342d460e3247b6dc33ae312b002ed)
+- Update deps [`a36d90a`](https://github.com/Cecilapp/Cecil/commit/a36d90acb9aaa7280940110109168921cd52eeb3)
 - Create dependabot.yml [`73261cb`](https://github.com/Cecilapp/Cecil/commit/73261cb2a91c083c1c19df5519cfa3679a4d2327)
 - Fix default page model [`b96ce7f`](https://github.com/Cecilapp/Cecil/commit/b96ce7f8b28f63f9aef20909714f71d3c8b4fe63)
+- Update 3.Templates.md [`e14251a`](https://github.com/Cecilapp/Cecil/commit/e14251ad522d866d899950ae748403d4cfc9d617)
+- Update .scrutinizer.yml [`730cfc1`](https://github.com/Cecilapp/Cecil/commit/730cfc1a79d18f28ca02973ad8c2772e40bcfb27)
 
 #### [5.42.10](https://github.com/Cecilapp/Cecil/compare/5.42.9...5.42.10)
 
@@ -8023,12 +8772,22 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Fix static copy target [`#980`](https://github.com/Cecilapp/Cecil/pull/980)
 
+#### [5.42.8](https://github.com/Cecilapp/Cecil/compare/5.42.7...5.42.8)
+
+> 4 January 2021
+
+- Update dot-access-data version [`#979`](https://github.com/Cecilapp/Cecil/pull/979)
+- Update composer.lock [`5ad5dcf`](https://github.com/Cecilapp/Cecil/commit/5ad5dcf0d311a14023cd3c9027b69f09a13f6429)
+- Update SCSS PHP [`51faf60`](https://github.com/Cecilapp/Cecil/commit/51faf601df8c6ecfcf960df16f174b7470b831e0)
+
 #### [5.42.7](https://github.com/Cecilapp/Cecil/compare/5.42.6...5.42.7)
 
 > 29 December 2020
 
 - Fix minify PHP 8 compatibility [`#977`](https://github.com/Cecilapp/Cecil/pull/977)
 - Bump matthiasmullie/minify from 1.3.64 to 1.3.65 [`ea5f102`](https://github.com/Cecilapp/Cecil/commit/ea5f1028d15f03ab851d3b81d9c4f55bace2e241)
+- Update test.yml [`49fef50`](https://github.com/Cecilapp/Cecil/commit/49fef50ef4709e653a8c79782a16c397cc62f454)
+- Update test.yml [`8115cb3`](https://github.com/Cecilapp/Cecil/commit/8115cb373add8015a0d8147e128e33dbe222f068)
 - Merge pull request #975 from Cecilapp/dependabot/composer/matthiasmullie/minify-1.3.65 [`634062b`](https://github.com/Cecilapp/Cecil/commit/634062bd194a0768af94b7775741b02aa0070fb7)
 
 #### [5.42.6](https://github.com/Cecilapp/Cecil/compare/5.42.5...5.42.6)
@@ -8043,6 +8802,10 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Fix Asset log [`#973`](https://github.com/Cecilapp/Cecil/pull/973)
 - Add static code analysis [`#971`](https://github.com/Cecilapp/Cecil/pull/971)
+- Update 3.Templates.md [`e1e0d35`](https://github.com/Cecilapp/Cecil/commit/e1e0d35210123f52203e1f19b8d0410ab979c2b9)
+- Update 4.Configuration.md [`00b5d44`](https://github.com/Cecilapp/Cecil/commit/00b5d448974de6804c77d6061fa54af6c1cc429e)
+- Update 3.Templates.md [`3af87ef`](https://github.com/Cecilapp/Cecil/commit/3af87ef86fc0f072692a488738cfc806138c2a97)
+- Update 2.Content.md [`c87d641`](https://github.com/Cecilapp/Cecil/commit/c87d64100c5aa803fba77f2e8aedde8f710e3dc4)
 
 #### [5.42.4](https://github.com/Cecilapp/Cecil/compare/5.42.3...5.42.4)
 
@@ -8050,6 +8813,8 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Rollback previous fix... [`#961`](https://github.com/Cecilapp/Cecil/pull/961)
 - Fix date of docs files. [`24edbf5`](https://github.com/Cecilapp/Cecil/commit/24edbf5b3c815a5f07d2f0664fdffbcf4909cfbd)
+- Update docs.yml [`071fea9`](https://github.com/Cecilapp/Cecil/commit/071fea94483b84c09c63f20e118e2084a50e89ac)
+- Update 2.Content.md [`051e11c`](https://github.com/Cecilapp/Cecil/commit/051e11c7b1ce16e41d721d67edd29b316551fb44)
 
 #### [5.42.3](https://github.com/Cecilapp/Cecil/compare/5.42.2...5.42.3)
 
@@ -8082,10 +8847,38 @@ All notable changes to this project will be documented in this file. Dates are d
 - Fix path to local generators [`#955`](https://github.com/Cecilapp/Cecil/pull/955)
 - Clean code [`#954`](https://github.com/Cecilapp/Cecil/pull/954)
 - Enhances test workflow [`8669225`](https://github.com/Cecilapp/Cecil/commit/8669225de06c43f7052515dd3878114943eeab99)
+- Update .scrutinizer.yml [`b9d8967`](https://github.com/Cecilapp/Cecil/commit/b9d89676ea64592b605aefee5978471dfafe9ab9)
 - Cache PHP extensions [`13afa65`](https://github.com/Cecilapp/Cecil/commit/13afa65c65ee005e33bf6ac0acfe71f7342d44b3)
 - Delete .codeclimate.yml [`75dd62e`](https://github.com/Cecilapp/Cecil/commit/75dd62eb59b497a18001bae7066c172f3d603af4)
+- Update README.md [`62c0af0`](https://github.com/Cecilapp/Cecil/commit/62c0af05d36decd1966a1d583747190c4dc65250)
 - Fix workflows [`9bc1ffe`](https://github.com/Cecilapp/Cecil/commit/9bc1ffeb7231ccc698d892fd5f0fd5f05b146418)
+- Update .scrutinizer.yml [`943cf1d`](https://github.com/Cecilapp/Cecil/commit/943cf1dd2159cf9b59b91c794461c42afc12dd0b)
+- Update test.yml [`6660f76`](https://github.com/Cecilapp/Cecil/commit/6660f761297498bbf55f26591cd71b350e854248)
+- Update .scrutinizer.yml [`085f24b`](https://github.com/Cecilapp/Cecil/commit/085f24b797abb7148592c3c177ab5f7b03cc029d)
 - Scrutinizer coverage? [`f66011a`](https://github.com/Cecilapp/Cecil/commit/f66011a0aafd0f3967b21919725a1b671c52c8a0)
+- Update README.md [`6a0b831`](https://github.com/Cecilapp/Cecil/commit/6a0b831cee6ee99ab2ff70bdeb212abb5dead958)
+- Update test.yml [`60be16b`](https://github.com/Cecilapp/Cecil/commit/60be16b34de0239355a84e6fb2970b21a822cb46)
+- Update test.yml [`e89f093`](https://github.com/Cecilapp/Cecil/commit/e89f093bc4fa3b66b5556adaacbc300c95331986)
+- Update test.yml [`a33c297`](https://github.com/Cecilapp/Cecil/commit/a33c29734d8d88035d3d9e2faab106852a2e7145)
+- Update README.md [`42c6bf7`](https://github.com/Cecilapp/Cecil/commit/42c6bf7ebc30996f16f97abee1ab669f84cf7246)
+- Update 7.Library.md [`e5fbfc3`](https://github.com/Cecilapp/Cecil/commit/e5fbfc3a923e07c8c9fa9e54e40013a521f70593)
+- Update .scrutinizer.yml [`a454c23`](https://github.com/Cecilapp/Cecil/commit/a454c23c05b7ed3e0c8490e5aec4162325289543)
+- Update .scrutinizer.yml [`aa561d2`](https://github.com/Cecilapp/Cecil/commit/aa561d2862eb2aff993e6f82e311f9253cb1e5d2)
+- Update test.yml [`f4ccbd0`](https://github.com/Cecilapp/Cecil/commit/f4ccbd05a938d162982f281509c35e561f9e5952)
+- Update test.yml [`be92671`](https://github.com/Cecilapp/Cecil/commit/be9267115c3ccefeb3e0801d479a922cff79d030)
+- Update test.yml [`5218e65`](https://github.com/Cecilapp/Cecil/commit/5218e6599b4f173737eaf0bad9aa0fc2701f004f)
+- Update test.yml [`7c34a25`](https://github.com/Cecilapp/Cecil/commit/7c34a250d849b9570ba2fdd79194861128eb5769)
+- Update test.yml [`59c33b2`](https://github.com/Cecilapp/Cecil/commit/59c33b2e7b5910491e9f52250024e3fd856f1560)
+- Update test.yml [`12d06e0`](https://github.com/Cecilapp/Cecil/commit/12d06e0e891eb91b47cbd36ce34dc71511ffbdd6)
+- Update test.yml [`53461a6`](https://github.com/Cecilapp/Cecil/commit/53461a6a2c314ae9ed6ff7b10e6d1b29dbbebcdb)
+- Update test.yml [`bec0a88`](https://github.com/Cecilapp/Cecil/commit/bec0a88656e4dd985e5727a66826a8de2d7f92ad)
+- Update test.yml [`d9cf9be`](https://github.com/Cecilapp/Cecil/commit/d9cf9be0b6c5120b95f299c6148a3efac26ce48f)
+- Update config.yml [`684d770`](https://github.com/Cecilapp/Cecil/commit/684d770725b8d1e3ffa7a1bd53bbac8c67529997)
+- Update config.yml [`f02dceb`](https://github.com/Cecilapp/Cecil/commit/f02dcebfb1dd52a3b50d4e82f36159504fca6fd4)
+- Update .scrutinizer.yml [`27ba9a0`](https://github.com/Cecilapp/Cecil/commit/27ba9a0f763bcb51132118a6998c8579641b1750)
+- Update .scrutinizer.yml [`d375488`](https://github.com/Cecilapp/Cecil/commit/d375488d99f3e7cbfe33ae542f10008698983fb6)
+- Update test.yml [`d4a9393`](https://github.com/Cecilapp/Cecil/commit/d4a9393793a1d7070d29a541e3a00b85d57e5379)
+- Update .gitattributes [`3a54b27`](https://github.com/Cecilapp/Cecil/commit/3a54b27bcfd8c11aa445b51b0fdd3ddb74eff242)
 - Delete codecov.yml [`88b94ce`](https://github.com/Cecilapp/Cecil/commit/88b94ce7028705405f3439fb2c11a2618f9a6b50)
 - Rename .travis.yml to .travis.yml.disabled [`05ec2f0`](https://github.com/Cecilapp/Cecil/commit/05ec2f0497315364fe2cbd23cbf1fcbe00a397d7)
 
@@ -8095,8 +8888,38 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - New filter: `json_decode` [`#950`](https://github.com/Cecilapp/Cecil/pull/950)
 - Move CI pipeline to GitHub Actions [`#952`](https://github.com/Cecilapp/Cecil/pull/952)
+- Update deps [`b759054`](https://github.com/Cecilapp/Cecil/commit/b759054aa0931a72c89d1823fd265dde4671a625)
+- Update workflow [`a1379e1`](https://github.com/Cecilapp/Cecil/commit/a1379e187ee6169cf7f0fabe10e19e04d06833e1)
+- Update deploy-dist.sh [`05ac6dd`](https://github.com/Cecilapp/Cecil/commit/05ac6dd1fc529def31dad05961ba1ad9b89a179d)
+- Update 3.Templates.md [`7f29ea3`](https://github.com/Cecilapp/Cecil/commit/7f29ea35e56cbe734a68e4320d0bd0e686e2f0d9)
+- Update deploy-docs.sh [`aa1238c`](https://github.com/Cecilapp/Cecil/commit/aa1238cd2d850c60336edb333c99976a382cacc2)
+- Update release.yml [`434bb4d`](https://github.com/Cecilapp/Cecil/commit/434bb4d57a12395f4fe59b1647053acaef59ccd3)
+- Update workflows [`86a8f15`](https://github.com/Cecilapp/Cecil/commit/86a8f1568d4c9639fc2b35a9a1650e713ef80f06)
 - Delete test.md [`7cfe471`](https://github.com/Cecilapp/Cecil/commit/7cfe4710d646b72e8882e9d9ad799037e86f711b)
+- Update release.yml [`b0b0211`](https://github.com/Cecilapp/Cecil/commit/b0b0211ddcb61840e841084f773701bfe7e85b3b)
+- Update 2.Content.md [`8c246d3`](https://github.com/Cecilapp/Cecil/commit/8c246d38f62447ded4e76e215cd34b99d78729c3)
 - Rename workflow [`b4288b6`](https://github.com/Cecilapp/Cecil/commit/b4288b6f1c8934c148f1fc5d45303694070371c4)
+- Update deploy workflow [`baed548`](https://github.com/Cecilapp/Cecil/commit/baed5485a4782edfaecbbb5493167f7e4166a526)
+- Update deploy-docs.sh [`823c7b7`](https://github.com/Cecilapp/Cecil/commit/823c7b70fceb1e65f2a55b18f54523bc05d6406d)
+- Update deploy-docs.sh [`30f96d5`](https://github.com/Cecilapp/Cecil/commit/30f96d5bf655dc6a25211833e6b47652b1460c25)
+- Update deploy-dist.sh [`772e901`](https://github.com/Cecilapp/Cecil/commit/772e901f44e9c0fc15a0a3422bc68c3527d041c7)
+- Update docs.yml [`ea862cf`](https://github.com/Cecilapp/Cecil/commit/ea862cf45d5acc8f0355af409db26e5e180623ed)
+- Update deploy-docs.sh [`91e90e8`](https://github.com/Cecilapp/Cecil/commit/91e90e896e383d4837c23b971d1bbdf86db642b1)
+- Update 1.Quick Start.md [`7b1be65`](https://github.com/Cecilapp/Cecil/commit/7b1be658d1c5743d69d16174b9e4e4ebb8d7a51e)
+- Update docs.yml [`ec5c01c`](https://github.com/Cecilapp/Cecil/commit/ec5c01c1135c094509d81de7e5d8485245468492)
+- Update deploy.yml [`540371d`](https://github.com/Cecilapp/Cecil/commit/540371dc296a2810223522c6c1d169c901dc3ca1)
+- Update 1.Quick Start.md [`e3e7446`](https://github.com/Cecilapp/Cecil/commit/e3e7446dc5145432bd02491da686e91cbecca654)
+- Update docs.yml [`d2c0ca4`](https://github.com/Cecilapp/Cecil/commit/d2c0ca4aeaf6a80580427091d3c3b30be7dc397b)
+- Update test.yml [`fc89eb3`](https://github.com/Cecilapp/Cecil/commit/fc89eb3ab8e95b746c9208f2f78b478ead56add7)
+- Update 1.Quick Start.md [`42e2d65`](https://github.com/Cecilapp/Cecil/commit/42e2d65c5fb49c2cbb992062ad3758157ec272b2)
+- Update release.yml [`45b7587`](https://github.com/Cecilapp/Cecil/commit/45b758768bd6bdd36c69b9b87f30b669000f22f1)
+- Update test.md [`11417ec`](https://github.com/Cecilapp/Cecil/commit/11417ec5fc6bc7d3cdccae76ce3741fdedb85775)
+- Update test.md [`be9b3c5`](https://github.com/Cecilapp/Cecil/commit/be9b3c5372705ab38a3a1e3960e1b2adb290d604)
+- Update test.md [`ef90e28`](https://github.com/Cecilapp/Cecil/commit/ef90e284265619ca4734f9dc9ab4187a60ad1afb)
+- Update test.md [`69f8d96`](https://github.com/Cecilapp/Cecil/commit/69f8d96bfc62998e8c0b96fc7fdba5d1a2d52fab)
+- Update deploy-docs.sh [`0707c9a`](https://github.com/Cecilapp/Cecil/commit/0707c9a2086e854fb5767d37c095af75f90ad25d)
+- Update test.md [`88a9a7f`](https://github.com/Cecilapp/Cecil/commit/88a9a7f84537c2cfadfdfdfe9b0b12b4f68abaa2)
+- Update test.md [`1fa1928`](https://github.com/Cecilapp/Cecil/commit/1fa1928d9fa01ae291c092c5705d65a359844712)
 - Create test.md [`edda091`](https://github.com/Cecilapp/Cecil/commit/edda09174ca829bd7ba72e56181b18244d352622)
 
 #### [5.40.0](https://github.com/Cecilapp/Cecil/compare/5.39.2...5.40.0)
@@ -8130,7 +8953,9 @@ All notable changes to this project will be documented in this file. Dates are d
 - Trying to optimize Twig rendering time [`#935`](https://github.com/Cecilapp/Cecil/pull/935)
 - Delete the Progress Bar code [`#934`](https://github.com/Cecilapp/Cecil/pull/934)
 - Apply fixes from StyleCI [`#932`](https://github.com/Cecilapp/Cecil/pull/932)
+- Update 1.Quick Start.md [`f2a9a48`](https://github.com/Cecilapp/Cecil/commit/f2a9a483458a88c74943eae14acb4b41385982bd)
 - PHP 8? [`ddb4b2f`](https://github.com/Cecilapp/Cecil/commit/ddb4b2fc6ebf5841d6cc56de5f0e946faf28bae6)
+- Update 1.Quick Start.md [`cb93774`](https://github.com/Cecilapp/Cecil/commit/cb937744b5ad4e2b60847c02f1811414beb47b6d)
 
 #### [5.37.3](https://github.com/Cecilapp/Cecil/compare/5.37.2...5.37.3)
 
@@ -8160,13 +8985,18 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Fix "serve" command not applying template changes [`#879`](https://github.com/Cecilapp/Cecil/pull/879)
 - Revamp build life cycle schema [`11e931f`](https://github.com/Cecilapp/Cecil/commit/11e931fcc178cef09147d44c3be024f168d25709)
+- Update 3.Templates.md [`5b2bc57`](https://github.com/Cecilapp/Cecil/commit/5b2bc57833c23c70ec0c270f183e233f261f182f)
+- Update 3.Templates.md [`a789970`](https://github.com/Cecilapp/Cecil/commit/a7899707e64bbdc3c00722eb04e8a834844d9f5c)
 - Bump version after the PR #879 merge [`9d483f0`](https://github.com/Cecilapp/Cecil/commit/9d483f0bd0e169b0eb385ec709a85556359c9093)
+- Update README.md [`cfe0904`](https://github.com/Cecilapp/Cecil/commit/cfe09048f78d86cc7e053a45bf142e1b58db351d)
 
 #### [5.36.0](https://github.com/Cecilapp/Cecil/compare/5.35.0...5.36.0)
 
 > 15 November 2020
 
 - Cleaning and optimizing default templates [`426ae59`](https://github.com/Cecilapp/Cecil/commit/426ae595681cbde615e7e9c4eaff6bba513d9a7b)
+- Update deps [`d15b841`](https://github.com/Cecilapp/Cecil/commit/d15b84108016f651ef3a707a83a075f2eb0a25cc)
+- Update VERSION [`92afec9`](https://github.com/Cecilapp/Cecil/commit/92afec9259aebf3ccd3c110090cf3f3ec218b9fc)
 
 #### [5.35.0](https://github.com/Cecilapp/Cecil/compare/5.34.4...5.35.0)
 
@@ -8175,10 +9005,15 @@ All notable changes to this project will be documented in this file. Dates are d
 - Disable RSS by default [`#928`](https://github.com/Cecilapp/Cecil/pull/928)
 - Enhance use cases tests coverage [`#927`](https://github.com/Cecilapp/Cecil/pull/927)
 - Apply fixes from StyleCI [`#926`](https://github.com/Cecilapp/Cecil/pull/926)
+- Update to Composer 2 [`#924`](https://github.com/Cecilapp/Cecil/pull/924)
 - Fix code for scssphp 1.4 [`875cca8`](https://github.com/Cecilapp/Cecil/commit/875cca8c66e2838704e6c9acc1de8a6499e3af8e)
+- Update scssphp [`f1a7063`](https://github.com/Cecilapp/Cecil/commit/f1a70633fcfb7c741d8d2f7415122d0962bdfac1)
 - Code clean [`fecb0d7`](https://github.com/Cecilapp/Cecil/commit/fecb0d763fefbf4f3bf4d04ab08b73b054868188)
 - Clean code [`4192460`](https://github.com/Cecilapp/Cecil/commit/41924606df0e0a6cfe8ed0a769518e7a89a0eccd)
+- Update Asset.php [`915c982`](https://github.com/Cecilapp/Cecil/commit/915c98224bb9eadd41a8ccbf6d097fabc65f6ea9)
 - Fix "avoid excessively long variable" [`eba0cc2`](https://github.com/Cecilapp/Cecil/commit/eba0cc2648578ba3699d6a6f6073f0ff1dab8220)
+- Update Image.php [`19f41e6`](https://github.com/Cecilapp/Cecil/commit/19f41e6aabbde6d804cecb5e3e4e9d85021c102e)
+- Update Asset.php [`0a22f65`](https://github.com/Cecilapp/Cecil/commit/0a22f65a818dc716fa3a9857098ff615c9ee6881)
 - Fix list.json template [`eb4e993`](https://github.com/Cecilapp/Cecil/commit/eb4e993b6ad43312d322694b2e6ce3baa7d99488)
 
 #### [5.34.4](https://github.com/Cecilapp/Cecil/compare/5.34.3...5.34.4)
@@ -8186,12 +9021,14 @@ All notable changes to this project will be documented in this file. Dates are d
 > 2 November 2020
 
 - Fix metatags template [`#923`](https://github.com/Cecilapp/Cecil/pull/923)
+- Update composer.lock [`4235522`](https://github.com/Cecilapp/Cecil/commit/4235522cdb1acfaa4c7a495b28d4df0ec4cbec39)
 
 #### [5.34.3](https://github.com/Cecilapp/Cecil/compare/5.34.2...5.34.3)
 
 > 2 November 2020
 
 - Clean generator tag injection and default templates [`#922`](https://github.com/Cecilapp/Cecil/pull/922)
+- Update metatags.html.twig [`6ea20b7`](https://github.com/Cecilapp/Cecil/commit/6ea20b74202bc4b8ebe535ee2ceea6118a6763cf)
 
 #### [5.34.2](https://github.com/Cecilapp/Cecil/compare/5.34.1...5.34.2)
 
@@ -8204,13 +9041,21 @@ All notable changes to this project will be documented in this file. Dates are d
 > 29 October 2020
 
 - Fix Open Graph image [`#919`](https://github.com/Cecilapp/Cecil/pull/919)
+- Update deps [`#918`](https://github.com/Cecilapp/Cecil/pull/918)
 - Fix #908 [`#908`](https://github.com/Cecilapp/Cecil/issues/908)
+- Update 1.Quick Start.md [`0aaabfd`](https://github.com/Cecilapp/Cecil/commit/0aaabfd01a36d57f9edf2c4b1bf8ac260278568e)
+- Update README.md [`b95c168`](https://github.com/Cecilapp/Cecil/commit/b95c168827e217278eccbcff5cbeb56da8d4c757)
+- Update 4.Configuration.md [`bd7b3d9`](https://github.com/Cecilapp/Cecil/commit/bd7b3d9ef9b29b756cea7b52b6235e15807c4cba)
+- Update 1.Quick Start.md [`ccdb11a`](https://github.com/Cecilapp/Cecil/commit/ccdb11a9dae65cf249196e5aba87c8f07a040fb9)
+- Update README.md [`294b02a`](https://github.com/Cecilapp/Cecil/commit/294b02ab7cf378914d2283d24687b03496df399f)
 
 #### [5.34.0](https://github.com/Cecilapp/Cecil/compare/5.33.5...5.34.0)
 
 > 25 October 2020
 
 - Display the absolute template path in rendering error message [`#907`](https://github.com/Cecilapp/Cecil/pull/907)
+- Update composer.lock [`8eda6bc`](https://github.com/Cecilapp/Cecil/commit/8eda6bce97f9155be142b5eac127b272eefac1f5)
+- Update composer.lock [`c594099`](https://github.com/Cecilapp/Cecil/commit/c59409973d3408ba7dad0505203b70232ebc0089)
 - Fix metatags template [`7a2f4ab`](https://github.com/Cecilapp/Cecil/commit/7a2f4ab9e8b6ace32218d082b2b9ad3f47d142d6)
 
 #### [5.33.5](https://github.com/Cecilapp/Cecil/compare/5.33.4...5.33.5)
@@ -8242,6 +9087,9 @@ All notable changes to this project will be documented in this file. Dates are d
 > 15 October 2020
 
 - Fix `sort_by_weight` template filter [`#902`](https://github.com/Cecilapp/Cecil/pull/902)
+- Update deps [`#901`](https://github.com/Cecilapp/Cecil/pull/901)
+- Update deps [`#892`](https://github.com/Cecilapp/Cecil/pull/892)
+- Update 2.Content.md [`96787aa`](https://github.com/Cecilapp/Cecil/commit/96787aa841fe63529b16938d0c8ef1a754831360)
 
 #### [5.33.0](https://github.com/Cecilapp/Cecil/compare/5.32.1...5.33.0)
 
@@ -8254,6 +9102,10 @@ All notable changes to this project will be documented in this file. Dates are d
 > 8 September 2020
 
 - Fix virtual pages display on homepage [`#877`](https://github.com/Cecilapp/Cecil/pull/877)
+- Update deps [`#875`](https://github.com/Cecilapp/Cecil/pull/875)
+- Update deps [`#864`](https://github.com/Cecilapp/Cecil/pull/864)
+- Update deps [`#853`](https://github.com/Cecilapp/Cecil/pull/853)
+- Update composer.lock [`dccee75`](https://github.com/Cecilapp/Cecil/commit/dccee759b6b7daf347f15341d5ce05abfe7f7cb8)
 - Cleaning docs [`ce2f21b`](https://github.com/Cecilapp/Cecil/commit/ce2f21b00c03c6b8eff88fa844fd5050712e5ef7)
 
 #### [5.32.0](https://github.com/Cecilapp/Cecil/compare/5.31.4...5.32.0)
@@ -8291,7 +9143,9 @@ All notable changes to this project will be documented in this file. Dates are d
 > 11 June 2020
 
 - Podcast example [`#822`](https://github.com/Cecilapp/Cecil/pull/822)
+- Update deps [`7798807`](https://github.com/Cecilapp/Cecil/commit/7798807fe4fadb7a758641234c83b416b097d7a0)
 - Clean code [`6346961`](https://github.com/Cecilapp/Cecil/commit/63469618db9e0b35a2b56ea15aee8534fdd86f9e)
+- Update GeneratorManager.php [`7032977`](https://github.com/Cecilapp/Cecil/commit/7032977f74fa626cd148431a1a232960617acde0)
 
 #### [5.30.4](https://github.com/Cecilapp/Cecil/compare/5.30.3...5.30.4)
 
@@ -8315,15 +9169,23 @@ All notable changes to this project will be documented in this file. Dates are d
 
 > 5 June 2020
 
+- Update deps [`e2100ab`](https://github.com/Cecilapp/Cecil/commit/e2100ab829dc82b854b288a3f298e0118351af52)
 - res -&gt; resources [`69d03da`](https://github.com/Cecilapp/Cecil/commit/69d03da77e35821a6ab88ed26ad2f18aa81a71dd)
 - Fix server 404 [`3281cb0`](https://github.com/Cecilapp/Cecil/commit/3281cb0d389e3f4f0529515b51af3806d2308c93)
 - Fix + bump version [`d81d321`](https://github.com/Cecilapp/Cecil/commit/d81d3218e71094b8f9d22f8de69098137b596cb4)
+- Update box.json [`19de13e`](https://github.com/Cecilapp/Cecil/commit/19de13ea0986810bed34ca6c711a28ec8bf16292)
 
 #### [5.30.0](https://github.com/Cecilapp/Cecil/compare/5.29.2...5.30.0)
 
 > 3 June 2020
 
 - Feature: customize pages' path from config [`#815`](https://github.com/Cecilapp/Cecil/pull/815)
+- Update config.yml [`21c6eef`](https://github.com/Cecilapp/Cecil/commit/21c6eef1a7c21231ac227cbe2584c050478e48a5)
+- Update config.yml [`1ada9da`](https://github.com/Cecilapp/Cecil/commit/1ada9dadc3cc419fdbef3d4fb3410c331a4dd213)
+- Update config.yml [`d2817a4`](https://github.com/Cecilapp/Cecil/commit/d2817a4ddec99a6d4edc165efcafccde715751b1)
+- Update config.yml [`6ea3aca`](https://github.com/Cecilapp/Cecil/commit/6ea3aca989fde0bb9fcd287cc0e160f7a5da8db8)
+- Update config.yml [`b5a55f0`](https://github.com/Cecilapp/Cecil/commit/b5a55f0454c7b374a50d571bd4d0316a7bf4cad3)
+- Update config.yml [`ca47b56`](https://github.com/Cecilapp/Cecil/commit/ca47b56d4f3e498d002fe6b1e6112116f941a323)
 
 #### [5.29.2](https://github.com/Cecilapp/Cecil/compare/5.29.1...5.29.2)
 
@@ -8372,30 +9234,39 @@ All notable changes to this project will be documented in this file. Dates are d
 > 19 May 2020
 
 - Fixing Sass configuration [`#794`](https://github.com/Cecilapp/Cecil/pull/794)
+- Update deploy-dist.sh [`bf11758`](https://github.com/Cecilapp/Cecil/commit/bf117584147bed0767e3d746d129858be6b68302)
+- Update deploy-dist.sh [`b58217f`](https://github.com/Cecilapp/Cecil/commit/b58217fe9bac5b0dce47d7dfd7a26621ad25a12f)
+- Update 3.Templates.md [`96b1bcf`](https://github.com/Cecilapp/Cecil/commit/96b1bcff1441054f674476b816ca72ca50e177ac)
 
 #### [5.27.3](https://github.com/Cecilapp/Cecil/compare/5.27.2...5.27.3)
 
 > 18 May 2020
 
 - Fixing documentation and some namings [`#793`](https://github.com/Cecilapp/Cecil/pull/793)
+- Update composer.lock [`d522bd1`](https://github.com/Cecilapp/Cecil/commit/d522bd1d107db18d19ac58e6ec5ca3f15ffc87e9)
 
 #### [5.27.2](https://github.com/Cecilapp/Cecil/compare/5.27.1...5.27.2)
 
 > 14 May 2020
 
 - Should works with PHP 7.4 [`#792`](https://github.com/Cecilapp/Cecil/pull/792)
+- Update .travis.yml [`21ce636`](https://github.com/Cecilapp/Cecil/commit/21ce6365e2925b48f109e3d8f634ed6511ba8984)
+- Update .travis.yml [`9b92559`](https://github.com/Cecilapp/Cecil/commit/9b92559bde0d147747c0b8511a0fc7cdabf44350)
 
 #### [5.27.1](https://github.com/Cecilapp/Cecil/compare/5.27.0...5.27.1)
 
 > 14 May 2020
 
 - Fixing post-process cache [`#791`](https://github.com/Cecilapp/Cecil/pull/791)
+- Update fixtures [`2226c45`](https://github.com/Cecilapp/Cecil/commit/2226c4599d2d74e1261b6d53187448ead3f6471b)
 
 #### [5.27.0](https://github.com/Cecilapp/Cecil/compare/5.26.1...5.27.0)
 
 > 13 May 2020
 
 - Changes Twig filters and functions [`#786`](https://github.com/Cecilapp/Cecil/pull/786)
+- Updates docs [`9661135`](https://github.com/Cecilapp/Cecil/commit/966113533bc442123447419b73ac2b19c74fa5a1)
+- Update 3.Templates.md [`3640a6b`](https://github.com/Cecilapp/Cecil/commit/3640a6bd8d40726703ada3672f01f465498f0cce)
 
 #### [5.26.1](https://github.com/Cecilapp/Cecil/compare/5.26.0...5.26.1)
 
@@ -8410,6 +9281,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - Enhances Twig's extensions [`#775`](https://github.com/Cecilapp/Cecil/pull/775)
 - Fix deploy [`#774`](https://github.com/Cecilapp/Cecil/pull/774)
 - Revert "Fix deploy (#774)" [`16ee2b7`](https://github.com/Cecilapp/Cecil/commit/16ee2b7785c7cf652cc811ecf3746c2a2cbeb9ea)
+- Update deploy-dist.sh [`dbdcd61`](https://github.com/Cecilapp/Cecil/commit/dbdcd61a878957fe505c14674a7ddcffda4b77ca)
 
 #### [5.25.1](https://github.com/Cecilapp/Cecil/compare/5.25.0...5.25.1)
 
@@ -8453,6 +9325,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 28 April 2020
 
 - Enhances console output [`#760`](https://github.com/Cecilapp/Cecil/pull/760)
+- Update Util.php [`349ab83`](https://github.com/Cecilapp/Cecil/commit/349ab837ee8b81c7ab9c37b96f8e1e4e06c831bf)
 
 #### [5.23.3](https://github.com/Cecilapp/Cecil/compare/5.23.2...5.23.3)
 
@@ -8484,6 +9357,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 21 April 2020
 
 - Fix console error messages display [`#750`](https://github.com/Cecilapp/Cecil/pull/750)
+- Update Command.php [`5468f8c`](https://github.com/Cecilapp/Cecil/commit/5468f8cd652463b62abdcc0b4bb1ec1734cc00d6)
 
 #### [5.22.0](https://github.com/Cecilapp/Cecil/compare/5.21.2...5.22.0)
 
@@ -8508,6 +9382,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 20 April 2020
 
 - Better console output/messages [`#736`](https://github.com/Cecilapp/Cecil/pull/736)
+- Update composer config [`#735`](https://github.com/Cecilapp/Cecil/pull/735)
 
 #### [5.20.3](https://github.com/Cecilapp/Cecil/compare/5.20.2...5.20.3)
 
@@ -8538,6 +9413,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 16 April 2020
 
 - Fix cache configuration [`#729`](https://github.com/Cecilapp/Cecil/pull/729)
+- Update 3.Templates.md [`fd8e068`](https://github.com/Cecilapp/Cecil/commit/fd8e0689b90654b08ee445b81f7b0e6bde721b5b)
 
 #### [5.19.12](https://github.com/Cecilapp/Cecil/compare/5.19.11...5.19.12)
 
@@ -8556,6 +9432,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 11 April 2020
 
 - Fix postprocess cache [`#721`](https://github.com/Cecilapp/Cecil/pull/721)
+- Update Travis config [`#720`](https://github.com/Cecilapp/Cecil/pull/720)
 
 #### [5.19.9](https://github.com/Cecilapp/Cecil/compare/5.19.8...5.19.9)
 
@@ -8568,6 +9445,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 8 April 2020
 
 - Enhances Assets/Image [`#714`](https://github.com/Cecilapp/Cecil/pull/714)
+- Updates deps [`4b591ac`](https://github.com/Cecilapp/Cecil/commit/4b591ac75dfdf7e29330dc8f1010246787d77041)
 
 #### [5.19.7](https://github.com/Cecilapp/Cecil/compare/5.19.6...5.19.7)
 
@@ -8579,7 +9457,9 @@ All notable changes to this project will be documented in this file. Dates are d
 
 > 4 April 2020
 
+- Update deps + clean code [`#709`](https://github.com/Cecilapp/Cecil/pull/709)
 - Cleaning code and comments [`#701`](https://github.com/Cecilapp/Cecil/pull/701)
+- Update deps [`f03f96c`](https://github.com/Cecilapp/Cecil/commit/f03f96c04da3b318e4c4ee81e6c6bf7b99ab7e77)
 
 #### [5.19.5](https://github.com/Cecilapp/Cecil/compare/5.19.4...5.19.5)
 
@@ -8616,6 +9496,9 @@ All notable changes to this project will be documented in this file. Dates are d
 > 31 March 2020
 
 - Rebuild optimizers [`#672`](https://github.com/Cecilapp/Cecil/pull/672)
+- Update deps [`7c9208d`](https://github.com/Cecilapp/Cecil/commit/7c9208d44e087e12b70057666c349e098044872b)
+- Update 1.Quick Start.md [`85a3b0c`](https://github.com/Cecilapp/Cecil/commit/85a3b0c92712e2eeb4d069a773cc81ba44a37790)
+- Update 1.Quick Start.md [`4abfa61`](https://github.com/Cecilapp/Cecil/commit/4abfa61cd538217b806fb9c26a5ec62048b19613)
 
 #### [5.18.1](https://github.com/Cecilapp/Cecil/compare/5.18.0...5.18.1)
 
@@ -8629,6 +9512,11 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Homepage is now a default page [`#681`](https://github.com/Cecilapp/Cecil/pull/681)
 - Create DynamicComparisons.php [`3325cd9`](https://github.com/Cecilapp/Cecil/commit/3325cd9324d7e7648a3b7f30930a289e6c1766a4)
+- Update 3.Templates.md [`0708c71`](https://github.com/Cecilapp/Cecil/commit/0708c7164f6bb61ff470c4c2c8006b5777b5a446)
+- Update Extension.php [`913f239`](https://github.com/Cecilapp/Cecil/commit/913f23944d87895b03473ce35e7a2a57d103e172)
+- Update default.php [`98661b1`](https://github.com/Cecilapp/Cecil/commit/98661b1e353214fe4dc11f9a98e200f09c416203)
+- Update Extension.php [`9bcc0a2`](https://github.com/Cecilapp/Cecil/commit/9bcc0a2abbace41a61d31d7ea56aaf2bd1085aa4)
+- Update default.php [`4efa349`](https://github.com/Cecilapp/Cecil/commit/4efa349c136e673d14bb3491d7336025cd12c894)
 
 #### [5.17.17](https://github.com/Cecilapp/Cecil/compare/5.17.16...5.17.17)
 
@@ -8648,6 +9536,8 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Fix/rendering log [`#675`](https://github.com/Cecilapp/Cecil/pull/675)
 - Enhances code [`d77d143`](https://github.com/Cecilapp/Cecil/commit/d77d14385a6de90e906bb2e2c1ca386ad359da3d)
+- Update PagesRender.php [`d791fe0`](https://github.com/Cecilapp/Cecil/commit/d791fe05ef92847400d2b6a25366f02499c82eb2)
+- Update Build.php [`c5e9c9c`](https://github.com/Cecilapp/Cecil/commit/c5e9c9cef493bcc572680e684408106ad9b46c2d)
 
 #### [5.17.14](https://github.com/Cecilapp/Cecil/compare/5.17.13...5.17.14)
 
@@ -8660,6 +9550,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 27 March 2020
 
 - `content` directory should not be required [`#673`](https://github.com/Cecilapp/Cecil/pull/673)
+- Update PagesRender.php [`35872ad`](https://github.com/Cecilapp/Cecil/commit/35872ad8cd78a1971a8ef9d5cae9f2a3d9acbbaa)
 
 #### [5.17.12](https://github.com/Cecilapp/Cecil/compare/5.17.11...5.17.12)
 
@@ -8685,6 +9576,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Fix `new:site` command [`#668`](https://github.com/Cecilapp/Cecil/pull/668)
 - Revert "Update composer.json" [`6cd2987`](https://github.com/Cecilapp/Cecil/commit/6cd2987c77ae67b26755926496063e82de100779)
+- Update composer.json [`1418c08`](https://github.com/Cecilapp/Cecil/commit/1418c082835fd65ec6567264163e1466fa9a32c1)
 
 #### [5.17.8](https://github.com/Cecilapp/Cecil/compare/5.17.7...5.17.8)
 
@@ -8709,6 +9601,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 24 March 2020
 
 - Fix memory limit [`#663`](https://github.com/Cecilapp/Cecil/pull/663)
+- Update composer.lock [`30464f7`](https://github.com/Cecilapp/Cecil/commit/30464f7ed6cf78e85eef414b3864fb5fbe0fbb03)
 
 #### [5.17.4](https://github.com/Cecilapp/Cecil/compare/5.17.3...5.17.4)
 
@@ -8721,6 +9614,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 24 March 2020
 
 - Enhance code [`#659`](https://github.com/Cecilapp/Cecil/pull/659)
+- Update voku/html-min [`bdae6de`](https://github.com/Cecilapp/Cecil/commit/bdae6def629a038699cc331a94b7babbe9656a8e)
 
 #### [5.17.2](https://github.com/Cecilapp/Cecil/compare/5.17.1...5.17.2)
 
@@ -8733,7 +9627,13 @@ All notable changes to this project will be documented in this file. Dates are d
 > 22 March 2020
 
 - Fix images process [`#654`](https://github.com/Cecilapp/Cecil/pull/654)
+- Update 3.Templates.md [`97247aa`](https://github.com/Cecilapp/Cecil/commit/97247aa57eb84550868f672ee3f778bc9f4039f9)
 - Clean code [`d7fb761`](https://github.com/Cecilapp/Cecil/commit/d7fb761fdedafbd42e41ca277c442c91de451bdc)
+- Update 4.Configuration.md [`f75f61c`](https://github.com/Cecilapp/Cecil/commit/f75f61cf974ee045b97ad4e318f71e9a54e5bda0)
+- Update 2.Content.md [`3c617a2`](https://github.com/Cecilapp/Cecil/commit/3c617a2a01f8c54b96bfb80e812f78153fa828c6)
+- Update 4.Configuration.md [`3676346`](https://github.com/Cecilapp/Cecil/commit/36763464890b6cb06dc37545ba3263475615d71b)
+- Update 4.Configuration.md [`573722b`](https://github.com/Cecilapp/Cecil/commit/573722be6fc6106e41799a2ad36fd057d2b3f67b)
+- Update TitleReplace.php [`ae7693d`](https://github.com/Cecilapp/Cecil/commit/ae7693d4d5685638134abc3a7e226da3eda54016)
 
 #### [5.17.0](https://github.com/Cecilapp/Cecil/compare/5.16.0...5.17.0)
 
@@ -8744,7 +9644,15 @@ All notable changes to this project will be documented in this file. Dates are d
 - Apply fixes from StyleCI [`#651`](https://github.com/Cecilapp/Cecil/pull/651)
 - Apply fixes from StyleCI [`#650`](https://github.com/Cecilapp/Cecil/pull/650)
 - Clean code [`a72cbd9`](https://github.com/Cecilapp/Cecil/commit/a72cbd9f273c7fa0e4592eaab64a64b01559e344)
+- Update Builder.php [`e93d3a0`](https://github.com/Cecilapp/Cecil/commit/e93d3a0cc915830edc83e8333d53d2350d978548)
 - Clean code [`06e59ed`](https://github.com/Cecilapp/Cecil/commit/06e59ed1dc66f1a739e30185e0875479e4be3292)
+- Update default.php [`d57fbfe`](https://github.com/Cecilapp/Cecil/commit/d57fbfec1e093f51ffa4e2056a11c2a1d9646b6b)
+- Update 4.Configuration.md [`b53ff5b`](https://github.com/Cecilapp/Cecil/commit/b53ff5b872227b939d05d1bcba19efaa224f0d4e)
+- Update composer.lock [`91dd791`](https://github.com/Cecilapp/Cecil/commit/91dd791a12fcb1140cededfe794b4cd4fce922ac)
+- Update Site.php [`f34fab8`](https://github.com/Cecilapp/Cecil/commit/f34fab84722d163bfe67863b6733d365314c4890)
+- Update 4.Configuration.md [`bb34f12`](https://github.com/Cecilapp/Cecil/commit/bb34f124b0c824422a2008dbe850c4d6649b6494)
+- Update Builder.php [`cb0423a`](https://github.com/Cecilapp/Cecil/commit/cb0423ad30dc72cc8244228d5bd9dd21ded0e925)
+- Update Build.php [`691a561`](https://github.com/Cecilapp/Cecil/commit/691a5613440974af474fd905c0a8495378c07251)
 
 #### [5.16.0](https://github.com/Cecilapp/Cecil/compare/5.15.2...5.16.0)
 
@@ -8758,6 +9666,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 18 March 2020
 
 - Fix Assets/Image [`#648`](https://github.com/Cecilapp/Cecil/pull/648)
+- Update 2.Content.md [`fb0b306`](https://github.com/Cecilapp/Cecil/commit/fb0b306eaf84ec4b00a9dbaa6490e3e7b06fecc1)
 
 #### [5.15.1](https://github.com/Cecilapp/Cecil/compare/5.15.0...5.15.1)
 
@@ -8765,6 +9674,8 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Fix Markdown links with anchor [`#647`](https://github.com/Cecilapp/Cecil/pull/647)
 - Fix docs [`3224b49`](https://github.com/Cecilapp/Cecil/commit/3224b491e737c3196d5d0cfb41aaa68408f2ff44)
+- Update 4.Configuration.md [`7c22cbf`](https://github.com/Cecilapp/Cecil/commit/7c22cbf37cb7ac128d8a5e8fe8b2b4e0b64e25e1)
+- Update locale-codes.md [`5028681`](https://github.com/Cecilapp/Cecil/commit/502868146c7467f006a5f8f6650674f1504735ac)
 
 #### [5.15.0](https://github.com/Cecilapp/Cecil/compare/5.14.9...5.15.0)
 
@@ -8790,6 +9701,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Enhances post process rendering code [`#641`](https://github.com/Cecilapp/Cecil/pull/641)
 - Test CLI [`#639`](https://github.com/Cecilapp/Cecil/pull/639)
+- Update deps [`10db0b7`](https://github.com/Cecilapp/Cecil/commit/10db0b7c724cbf9efd2f3153e3b65d25acaecd47)
 
 #### [5.14.6](https://github.com/Cecilapp/Cecil/compare/5.14.5...5.14.6)
 
@@ -8804,14 +9716,20 @@ All notable changes to this project will be documented in this file. Dates are d
 - Fix skeleton SCSS import [`#637`](https://github.com/Cecilapp/Cecil/pull/637)
 - Apply fixes from StyleCI [`#635`](https://github.com/Cecilapp/Cecil/pull/635)
 - Chart export [`3392c81`](https://github.com/Cecilapp/Cecil/commit/3392c812faaf5696d65bef855ef2414c4993e30a)
+- Update issue templates [`3c552d9`](https://github.com/Cecilapp/Cecil/commit/3c552d937fc8c832a0a426708ec096b92b6972bd)
 - Delete bug_report.md [`7b2b296`](https://github.com/Cecilapp/Cecil/commit/7b2b2961c4e6e68a1911235a8bbd2bc88c1dfb1f)
 - Delete config.yml [`1f39fb1`](https://github.com/Cecilapp/Cecil/commit/1f39fb1703966296753ecfa6452e6a4f09f1fe54)
 - Delete feature_request.md [`6da493c`](https://github.com/Cecilapp/Cecil/commit/6da493cfea2f7da405355902b06f57f7bfab4724)
+- Update bug_report.md [`90680a0`](https://github.com/Cecilapp/Cecil/commit/90680a0d6e24005f000e30e2bd055c688c4788f1)
 - Create pull_request_template.md [`579a7d4`](https://github.com/Cecilapp/Cecil/commit/579a7d4e8b71640964d637cd82bacf5ae7f60df9)
 - Delete pull_request_template.md [`96159b9`](https://github.com/Cecilapp/Cecil/commit/96159b957795b2ae41baf65403c20a162f66d82e)
+- Update pull_request_template.md [`de27a18`](https://github.com/Cecilapp/Cecil/commit/de27a18ce2d0fc483fd789c8b34d207ba227fdee)
 - Create config.yml [`00557da`](https://github.com/Cecilapp/Cecil/commit/00557da1ae6f47c60a7a7d3c7a86ab062aa5b75f)
 - Delete config.yml [`0ae2ec1`](https://github.com/Cecilapp/Cecil/commit/0ae2ec18c7ca36fcead4a950d081385242231ffb)
 - Create config.yml [`27b47c0`](https://github.com/Cecilapp/Cecil/commit/27b47c02f58bfbda1ea3312803491ee559570d78)
+- Update pull_request_template.md [`9eeff07`](https://github.com/Cecilapp/Cecil/commit/9eeff07ffa48a00f83cc27315b34369f1dd07b1b)
+- Update config.yml [`f8b2919`](https://github.com/Cecilapp/Cecil/commit/f8b29191da919b696c6658033771c0f196236b61)
+- Update StyleCI badge [`5549a17`](https://github.com/Cecilapp/Cecil/commit/5549a1785c2b6fa152640befe4e198f79ea873f7)
 - Delete .gitignore [`6fa3ff1`](https://github.com/Cecilapp/Cecil/commit/6fa3ff123d8beaa9ee75d978cedb3e33f785600d)
 - Create CHANGELOG.md [`6b431f4`](https://github.com/Cecilapp/Cecil/commit/6b431f49e7ead8b19eb193314f055acf1248f26d)
 - Create pull_request_template.md [`0bf91d1`](https://github.com/Cecilapp/Cecil/commit/0bf91d1ecd98c9e85ce6b034d892043b08294690)
@@ -8853,17 +9771,20 @@ All notable changes to this project will be documented in this file. Dates are d
 > 3 March 2020
 
 - Feature responsive images [`#627`](https://github.com/Cecilapp/Cecil/pull/627)
+- Update README.md [`84bc3ce`](https://github.com/Cecilapp/Cecil/commit/84bc3ce3326981585819918420ee54e2e613f66a)
 
 #### [5.13.5](https://github.com/Cecilapp/Cecil/compare/5.13.4...5.13.5)
 
 > 2 March 2020
 
 - Fix links to Markdown files [`#624`](https://github.com/Cecilapp/Cecil/pull/624)
+- Update deploy-dist.sh [`64b4ef3`](https://github.com/Cecilapp/Cecil/commit/64b4ef32ac7c9458226711bcfcefa77f7467cad9)
 
 #### [5.13.4](https://github.com/Cecilapp/Cecil/compare/5.13.3...5.13.4)
 
 > 2 March 2020
 
+- Update Travis config [`#623`](https://github.com/Cecilapp/Cecil/pull/623)
 - Maintenance [`296bcad`](https://github.com/Cecilapp/Cecil/commit/296bcad3596219bb90693304b08195fddad9dccd)
 - Maintenance [`4866bc9`](https://github.com/Cecilapp/Cecil/commit/4866bc9ae90b8ef574a1eaf572d3a6083e01cd30)
 
@@ -8878,6 +9799,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 2 March 2020
 
 - Fix Assets/Image [`#621`](https://github.com/Cecilapp/Cecil/pull/621)
+- Update deps [`e5177f4`](https://github.com/Cecilapp/Cecil/commit/e5177f4640dde59b2bcda7d6204e159106ed425a)
 
 #### [5.13.1](https://github.com/Cecilapp/Cecil/compare/5.13.0...5.13.1)
 
@@ -8891,6 +9813,12 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Assets/Image [`#597`](https://github.com/Cecilapp/Cecil/pull/597)
 - Code Style [`#608`](https://github.com/Cecilapp/Cecil/pull/608)
+- Update readme [`a988c82`](https://github.com/Cecilapp/Cecil/commit/a988c82ffb70fbfd763e35f8d7bacd58758e9959)
+- Update 7.Library.md [`8df1760`](https://github.com/Cecilapp/Cecil/commit/8df1760c056cd44b4b0357d84d9ca7e846329481)
+- Update README.md [`31720ac`](https://github.com/Cecilapp/Cecil/commit/31720ac13a61f8e9ec324fdc94ef83c57dd825a0)
+- Update README.md [`efd46b7`](https://github.com/Cecilapp/Cecil/commit/efd46b73de82846b7cedaed0935a9fc4b0fff365)
+- Update 2.Content.md [`03b6497`](https://github.com/Cecilapp/Cecil/commit/03b64970c402e7a6ae432daa34bff9955c79be3e)
+- Update cecil-demo.gif [`2d50e70`](https://github.com/Cecilapp/Cecil/commit/2d50e70a87101485b47e56304a60b660f140358f)
 
 #### [5.12.1](https://github.com/Cecilapp/Cecil/compare/5.12.0...5.12.1)
 
@@ -8899,15 +9827,32 @@ All notable changes to this project will be documented in this file. Dates are d
 - 🚧 Fix menus [`#604`](https://github.com/Cecilapp/Cecil/pull/604)
 - Code Style (bis) [`#600`](https://github.com/Cecilapp/Cecil/pull/600)
 - Code Style [`#599`](https://github.com/Cecilapp/Cecil/pull/599)
+- Update .scrutinizer.yml [`#596`](https://github.com/Cecilapp/Cecil/pull/596)
 - Add Util::isExternalUrl [`#595`](https://github.com/Cecilapp/Cecil/pull/595)
 - Cleaning utils [`#594`](https://github.com/Cecilapp/Cecil/pull/594)
+- Update deps [`f53db28`](https://github.com/Cecilapp/Cecil/commit/f53db288ba69565b2568b507847d5828eb410687)
+- Update 2.Content.md [`7434650`](https://github.com/Cecilapp/Cecil/commit/7434650e56456d319760f39be4ab52b6bd59ffdd)
+- Update 3.Templates.md [`43f9be5`](https://github.com/Cecilapp/Cecil/commit/43f9be551d16fa38f0fac083c158ffa8c8403bb6)
+- Update 4.Configuration.md [`54bbf21`](https://github.com/Cecilapp/Cecil/commit/54bbf21a80d43c6bee0732da1eabd472e4f60172)
+- Update 3.Templates.md [`86c9f1b`](https://github.com/Cecilapp/Cecil/commit/86c9f1be0db60e450cc49561f7c8b638230ae559)
+- Update 3.Templates.md [`f9c9fc5`](https://github.com/Cecilapp/Cecil/commit/f9c9fc55d3036aabcb94616125b643437efcfb0e)
 - Fix menus docs [`55992f7`](https://github.com/Cecilapp/Cecil/commit/55992f7b95e9ce1e184886b12c9dba5a385dcc7b)
+- Update 2.Content.md [`cf15932`](https://github.com/Cecilapp/Cecil/commit/cf159325750b0d081317f248b402a22ccb324a38)
+- Update 2.Content.md [`bd377de`](https://github.com/Cecilapp/Cecil/commit/bd377de7f8919afd814e915740bf78497f66033a)
+- Update Build.php [`5e6b959`](https://github.com/Cecilapp/Cecil/commit/5e6b95912c42c11bb2ff4e1990938f72eb44c11f)
+- Update 6.Deploy.md [`61464ff`](https://github.com/Cecilapp/Cecil/commit/61464fff425f31f5e45f53f8461e355a017ce4d8)
+- Update 3.Templates.md [`648ef84`](https://github.com/Cecilapp/Cecil/commit/648ef843a90bd2430ac138ad047e8c7d98042bb9)
+- Update deploy-dist.sh [`a19ae1a`](https://github.com/Cecilapp/Cecil/commit/a19ae1a1660f0b3b949f36a7968605ef8540f065)
+- Update 4.Configuration.md [`0ff8e67`](https://github.com/Cecilapp/Cecil/commit/0ff8e67da07924a819439a72abb056af7309edf0)
+- Update 4.Configuration.md [`6d25893`](https://github.com/Cecilapp/Cecil/commit/6d25893eed548d1c4b1545d0cf6a3530498ef093)
+- Update 1.Quick Start.md [`cebed90`](https://github.com/Cecilapp/Cecil/commit/cebed90da4c7b2deeba8f426dc362067a64387cd)
 
 #### [5.12.0](https://github.com/Cecilapp/Cecil/compare/5.11.1...5.12.0)
 
 > 24 February 2020
 
 - Add feature: Twig filter image resize(width) [`#593`](https://github.com/Cecilapp/Cecil/pull/593)
+- Update docs [`520fe1f`](https://github.com/Cecilapp/Cecil/commit/520fe1fcb0d616322887352c0c1ee49411b0c1a1)
 
 #### [5.11.1](https://github.com/Cecilapp/Cecil/compare/5.11.0...5.11.1)
 
@@ -8921,19 +9866,38 @@ All notable changes to this project will be documented in this file. Dates are d
 > 24 February 2020
 
 - Add image resize feature [`#587`](https://github.com/Cecilapp/Cecil/pull/587)
+- Update docs [`ab21d49`](https://github.com/Cecilapp/Cecil/commit/ab21d4903bd59c0b2cb27e7b7f728f2fb2ccb41d)
+- Update 3.Templates.md [`23d357f`](https://github.com/Cecilapp/Cecil/commit/23d357f44ac7ff7baa1f21c008761593c3e1ce33)
+- Update docs [`21edf03`](https://github.com/Cecilapp/Cecil/commit/21edf0313ac4305eba030d987d442a16b4bccc53)
+- Update docs [`626df84`](https://github.com/Cecilapp/Cecil/commit/626df84017dd6984a6be5f1084166341a41184b3)
+- Update 2.Content.md [`66024c7`](https://github.com/Cecilapp/Cecil/commit/66024c7ce1e9549b0463407c451d60b53c38ab8a)
+- Update 2.Content.md [`0fee287`](https://github.com/Cecilapp/Cecil/commit/0fee287647880f253ef275b3c504ed2a8863ee0c)
 - Fix server router [`97c7935`](https://github.com/Cecilapp/Cecil/commit/97c7935b512604eff0780e460d9b28d22110f142)
+- Update 1.Quick Start.md [`6dd0e56`](https://github.com/Cecilapp/Cecil/commit/6dd0e560fbe289b9fa4db2355f6f49c66b7fafeb)
+- Update 4.Configuration.md [`16e555e`](https://github.com/Cecilapp/Cecil/commit/16e555e7df77101eb5a32f11cc32c0565238ee1e)
+- Update 3.Templates.md [`6d919c6`](https://github.com/Cecilapp/Cecil/commit/6d919c698e2781547949331c3f8e94ecd9779805)
+- Update 2.Content.md [`9a6b1a8`](https://github.com/Cecilapp/Cecil/commit/9a6b1a86b37ec8326b9f839be4e88092e92c4896)
+- Update fixtures [`55fb5eb`](https://github.com/Cecilapp/Cecil/commit/55fb5eb54d70c5ee208d0bf5b0fcbd88f900b197)
+- Update 2.Content.md [`be2ec20`](https://github.com/Cecilapp/Cecil/commit/be2ec20abe4ea90be4115fb39904c1238a8f360e)
+- Update 2.Content.md [`4ea1d91`](https://github.com/Cecilapp/Cecil/commit/4ea1d91f5ec0774ff3c831088ad52c141d3ccb09)
+- Update 4.Configuration.md [`a1b2869`](https://github.com/Cecilapp/Cecil/commit/a1b286992f31588bc7f68c8772c117d520e62a98)
+- Update 2.Content.md [`d753d25`](https://github.com/Cecilapp/Cecil/commit/d753d25502d34116aae9e406958140daf36921ed)
+- Update 4.Configuration.md [`db2b104`](https://github.com/Cecilapp/Cecil/commit/db2b104249d12bafce493a3d2f7aba963db9b545)
 
 #### [5.10.2](https://github.com/Cecilapp/Cecil/compare/5.10.1...5.10.2)
 
 > 10 February 2020
 
 - Fix 'show:content' command [`#583`](https://github.com/Cecilapp/Cecil/pull/583)
+- Update 4.Configuration.md [`242606d`](https://github.com/Cecilapp/Cecil/commit/242606dccc2d5169f899bd93d5fd58e353e21723)
 
 #### [5.10.1](https://github.com/Cecilapp/Cecil/compare/5.10.0...5.10.1)
 
 > 10 February 2020
 
 - Fix static copy [`#581`](https://github.com/Cecilapp/Cecil/pull/581)
+- Update docs [`dc1269c`](https://github.com/Cecilapp/Cecil/commit/dc1269cd03bf93bea4d40d2e9bcd9af2a149db56)
+- Update deps [`0d4306c`](https://github.com/Cecilapp/Cecil/commit/0d4306c6db487a7ddfa9a3c51380cd328b13a69a)
 
 #### [5.10.0](https://github.com/Cecilapp/Cecil/compare/5.9.2...5.10.0)
 
@@ -8946,18 +9910,22 @@ All notable changes to this project will be documented in this file. Dates are d
 > 10 February 2020
 
 - Fix skeleton [`#579`](https://github.com/Cecilapp/Cecil/pull/579)
+- Update 4.Configuration.md [`59e5eca`](https://github.com/Cecilapp/Cecil/commit/59e5eca79b7a8b99628890b91a6aad438fb765eb)
+- Update 4.Configuration.md [`c2b34b9`](https://github.com/Cecilapp/Cecil/commit/c2b34b9adc57e76b8a811f91e3abca0cf8879c03)
 
 #### [5.9.1](https://github.com/Cecilapp/Cecil/compare/5.9.0...5.9.1)
 
 > 7 February 2020
 
 - Fix Twig deprecated class [`#576`](https://github.com/Cecilapp/Cecil/pull/576)
+- Update 4.Configuration.md [`eef7b6c`](https://github.com/Cecilapp/Cecil/commit/eef7b6c1618fc90b72c223ddad935a4263dcab70)
 
 #### [5.9.0](https://github.com/Cecilapp/Cecil/compare/5.8.3...5.9.0)
 
 > 6 February 2020
 
 - Rebuilds output formats configuration structure [`#575`](https://github.com/Cecilapp/Cecil/pull/575)
+- Update README.md [`82516da`](https://github.com/Cecilapp/Cecil/commit/82516da269193569324f647a2e2dd479476a5447)
 
 #### [5.8.3](https://github.com/Cecilapp/Cecil/compare/5.8.2...5.8.3)
 
@@ -8983,6 +9951,8 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Rebuilds virtual pages configuration structure [`#571`](https://github.com/Cecilapp/Cecil/pull/571)
 - Clean code [`#569`](https://github.com/Cecilapp/Cecil/pull/569)
+- Update deps [`0711144`](https://github.com/Cecilapp/Cecil/commit/071114462618a3096ca5f5be9c563d81a78bff14)
+- Update Util.php [`a0686c0`](https://github.com/Cecilapp/Cecil/commit/a0686c0d576e670c2ac0dfdbeb193f3f8fe0a85a)
 
 #### [5.7.0](https://github.com/Cecilapp/Cecil/compare/5.6.1...5.7.0)
 
@@ -9008,6 +9978,8 @@ All notable changes to this project will be documented in this file. Dates are d
 > 29 January 2020
 
 - Enhance data loader [`#553`](https://github.com/Cecilapp/Cecil/pull/553)
+- Update Docs [`85a9a1a`](https://github.com/Cecilapp/Cecil/commit/85a9a1af3d65e74befd7cbe7669455018e455beb)
+- Update 5.Commands.md [`f2f283a`](https://github.com/Cecilapp/Cecil/commit/f2f283a3c1c468028a3abdecc91449b7913dc045)
 - Clean code [`d00c475`](https://github.com/Cecilapp/Cecil/commit/d00c4755a2772a775e430b6cad3c94c7b21b0536)
 
 #### [5.4.3](https://github.com/Cecilapp/Cecil/compare/5.4.2...5.4.3)
@@ -9027,12 +9999,19 @@ All notable changes to this project will be documented in this file. Dates are d
 > 28 January 2020
 
 - Fix index output file [`#549`](https://github.com/Cecilapp/Cecil/pull/549)
+- Update README.md [`9eeb742`](https://github.com/Cecilapp/Cecil/commit/9eeb7427eac3c66cd7db944dbe06699cf0d7714b)
 
 #### [5.4.0](https://github.com/Cecilapp/Cecil/compare/5.3.2...5.4.0)
 
 > 27 January 2020
 
 - Optimization file feature [`#548`](https://github.com/Cecilapp/Cecil/pull/548)
+
+#### [5.3.2](https://github.com/Cecilapp/Cecil/compare/5.3.1...5.3.2)
+
+> 27 January 2020
+
+- Update deps [`20b5fdb`](https://github.com/Cecilapp/Cecil/commit/20b5fdb41b85d24464dda41a5c83616dcddba5bf)
 
 #### [5.3.1](https://github.com/Cecilapp/Cecil/compare/5.3.0...5.3.1)
 
@@ -9052,11 +10031,18 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Fix scssphp [`#534`](https://github.com/Cecilapp/Cecil/pull/534)
 
+#### [5.2.2](https://github.com/Cecilapp/Cecil/compare/5.2.1...5.2.2)
+
+> 20 January 2020
+
+- Update scssphp [`#532`](https://github.com/Cecilapp/Cecil/pull/532)
+
 #### [5.2.1](https://github.com/Cecilapp/Cecil/compare/5.2.0...5.2.1)
 
 > 16 January 2020
 
 - Fix data sub dir [`#531`](https://github.com/Cecilapp/Cecil/pull/531)
+- Update FUNDING.yml [`f2d1ded`](https://github.com/Cecilapp/Cecil/commit/f2d1dedb7f18f31d7bfe20bb505e5042e8bd3dae)
 
 #### [5.2.0](https://github.com/Cecilapp/Cecil/compare/5.1.1...5.2.0)
 
@@ -9082,6 +10068,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - 5.0.1 [`#524`](https://github.com/Cecilapp/Cecil/pull/524)
 - Minor fix [`1cf77de`](https://github.com/Cecilapp/Cecil/commit/1cf77dea2debffcb0dbd44bca1a5e255026dd76c)
+- Update composer.lock [`0ad8f64`](https://github.com/Cecilapp/Cecil/commit/0ad8f64cd7ef5437f8a9440025e3a61b2d20c280)
 - Add Composer command [`549de64`](https://github.com/Cecilapp/Cecil/commit/549de64f31a56fc300164fa413c26414422edce5)
 
 ### [5.0.0](https://github.com/Cecilapp/Cecil/compare/4.31.3...5.0.0)
@@ -9103,6 +10090,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - Apply fixes from StyleCI [`#491`](https://github.com/Cecilapp/Cecil/pull/491)
 - Rename commands [`15dc787`](https://github.com/Cecilapp/Cecil/commit/15dc787694922245049d2fd1a074eed007e86abc)
 - WIP [`9880c9c`](https://github.com/Cecilapp/Cecil/commit/9880c9c0b768e8e5a6242f2367fddc2fedd9efaa)
+- Update composer.lock [`462bbbe`](https://github.com/Cecilapp/Cecil/commit/462bbbe05096c4ea1d01e9fc3d02e7e0be81f6cb)
 - WIP [`c5adef6`](https://github.com/Cecilapp/Cecil/commit/c5adef60264d599d7635daddfe06f01f91b12675)
 - Delete AbstractCommand.php [`1e8afb8`](https://github.com/Cecilapp/Cecil/commit/1e8afb8ae6bded54155add369f2df5efc8b3a56f)
 - Create CommandServe.php [`7f13a56`](https://github.com/Cecilapp/Cecil/commit/7f13a5689e017a3c87fc66ccd66813000501132d)
@@ -9118,10 +10106,53 @@ All notable changes to this project will be documented in this file. Dates are d
 - CS [`439ffcd`](https://github.com/Cecilapp/Cecil/commit/439ffcdf2fd2636d0f70ab63e165fee7d3c26c85)
 - Clean code [`f34f7f0`](https://github.com/Cecilapp/Cecil/commit/f34f7f001a810300938e57f2a21454de2bb45b81)
 - WIP [`5eb48f9`](https://github.com/Cecilapp/Cecil/commit/5eb48f9aa13ba7c7f9a122c128bacb89453a30dc)
+- Update Command.php [`4e4ad37`](https://github.com/Cecilapp/Cecil/commit/4e4ad370bb06d982c6b9fefbdbecb2975818a46d)
+- Update Command.php [`995583b`](https://github.com/Cecilapp/Cecil/commit/995583b6c48acceaec8ae06370f812605e59689b)
+- Update composer.json [`e8fdf1f`](https://github.com/Cecilapp/Cecil/commit/e8fdf1fdd81bfafe997433e4db69c25aaa057bb5)
 - Delete CommandTest.php [`a283fff`](https://github.com/Cecilapp/Cecil/commit/a283fffd099d7f1000754637ffd46515777291db)
+- Update cecil [`460f0c7`](https://github.com/Cecilapp/Cecil/commit/460f0c75fc214cdf1d272c0f469d9a10072187a0)
+- Update Application.php [`f4655c2`](https://github.com/Cecilapp/Cecil/commit/f4655c24b46d5fa4d31ac981ca7fb4f4e6e5fa47)
 - Bump yosymfony/resource-watcher from 2.0.0 to 2.0.1 [`3d64f47`](https://github.com/Cecilapp/Cecil/commit/3d64f47fcfe1d0da815ebdf13f033cd6aaad38a4)
+- Update Command.php [`3f4922d`](https://github.com/Cecilapp/Cecil/commit/3f4922ddf135f7d736645703c2f70da77f540f92)
 - Clean code [`c3b3e5d`](https://github.com/Cecilapp/Cecil/commit/c3b3e5d379311a12b05fe7ba384d1b7fa06a53e1)
 - CS [`7a5fb03`](https://github.com/Cecilapp/Cecil/commit/7a5fb03b2c067951f43144300a6761baced48e48)
+- Update Command.php [`ba034b4`](https://github.com/Cecilapp/Cecil/commit/ba034b49b866998bd58c493464cb6375a41e0fe7)
+- Update CommandBuild.php [`7b06c51`](https://github.com/Cecilapp/Cecil/commit/7b06c51a37ed96d013b2d6f3afb2a1da89596f18)
+- Update CommandBuild.php [`81598ec`](https://github.com/Cecilapp/Cecil/commit/81598ec2463d8ef85ac4b9b5348f902b2030f9ec)
+- Update Command.php [`82e3b30`](https://github.com/Cecilapp/Cecil/commit/82e3b30dc27ccfe2c5e3d7d7b55f1f9d7d548d6f)
+- Update CommandNewSite.php [`7c6660d`](https://github.com/Cecilapp/Cecil/commit/7c6660dc37835c0e47bbe85ffafa1abcf6818623)
+- Update Clean.php [`fab7bfa`](https://github.com/Cecilapp/Cecil/commit/fab7bfa54c8613d335c95ff78cf86140e418bcbe)
+- Update Command.php [`572e023`](https://github.com/Cecilapp/Cecil/commit/572e023f98a000343b4896e6a323adc0ff069098)
+- Update CommandBuild.php [`689f46f`](https://github.com/Cecilapp/Cecil/commit/689f46f67e548082c0633f9b8a4571fa85c05d89)
+- Update ShowContent.php [`4dad7e1`](https://github.com/Cecilapp/Cecil/commit/4dad7e1b43aa896e0c2ba0cf5a979c51ae8ea003)
+- Update Command.php [`2124009`](https://github.com/Cecilapp/Cecil/commit/2124009dbcc4d06dd2520c474b771aac76c4d6ba)
+- Update NewPage.php [`a827316`](https://github.com/Cecilapp/Cecil/commit/a8273165e6267abf54d595b6d34cd50ec828faa0)
+- Update Build.php [`03d337f`](https://github.com/Cecilapp/Cecil/commit/03d337f76f90baeee00f82b3e17b945c85caccc4)
+- Update CommandBuild.php [`6549b11`](https://github.com/Cecilapp/Cecil/commit/6549b11412c0b2be78cb6a0f6ee8ab976e94e2ef)
+- Update Command.php [`a38411f`](https://github.com/Cecilapp/Cecil/commit/a38411f0094569bdb0734513073bb1bfefe62bc2)
+- Update Command.php [`be5f046`](https://github.com/Cecilapp/Cecil/commit/be5f046223edcd29d6f4517422f3e0ea25b95c5a)
+- Update Builder.php [`63c13e3`](https://github.com/Cecilapp/Cecil/commit/63c13e32abe31e4572fc42f3e750a493c0cf43d9)
+- Update ShowConfig.php [`ccd43d3`](https://github.com/Cecilapp/Cecil/commit/ccd43d3080253796ad96818c1e0f0d8ceaa19f0b)
+- Update Serve.php [`9c880cb`](https://github.com/Cecilapp/Cecil/commit/9c880cb0e18e081a7e7d727b97a716d2b88fb628)
+- Update SelfUpdate.php [`bdf3cc0`](https://github.com/Cecilapp/Cecil/commit/bdf3cc02b4ed021a673b0a865c15f8cecdc59d39)
+- Update NewSite.php [`1807c78`](https://github.com/Cecilapp/Cecil/commit/1807c78884c7c0d339fe6668b8fb06a4d8d09c77)
+- Update NewPage.php [`a589710`](https://github.com/Cecilapp/Cecil/commit/a5897105f4885c62c354187b3229001ab6c5667c)
+- Update Command.php [`749e240`](https://github.com/Cecilapp/Cecil/commit/749e24044165f74f8bb8b05fc604a80f222bfd69)
+- Update SelfUpdate.php [`d42e422`](https://github.com/Cecilapp/Cecil/commit/d42e422fdd116d3fa5038ff1742e8cdc262b84ad)
+- Update Command.php [`cf8aa3b`](https://github.com/Cecilapp/Cecil/commit/cf8aa3b37679cb55ca9f2e9958ff83663ee81e62)
+- Update Application.php [`26a6406`](https://github.com/Cecilapp/Cecil/commit/26a640682e1de1c45e22fe37a66e62511bd04f12)
+- Update Command.php [`6fee0b7`](https://github.com/Cecilapp/Cecil/commit/6fee0b71c676a1e3fdf83c8cad3c37ba7d4e4ac3)
+- Update 1.Quick Start.md [`aa1ba28`](https://github.com/Cecilapp/Cecil/commit/aa1ba287c31b051d243bc20068d1aeb26d438047)
+- Update README.md [`1bcc7a3`](https://github.com/Cecilapp/Cecil/commit/1bcc7a36f92a14185a63d90185601cea4d2a58eb)
+- Update CommandSelfUpdate.php [`eed6e93`](https://github.com/Cecilapp/Cecil/commit/eed6e93478975df7165cc4c06ac3dd67ca2a1557)
+- Update CommandServe.php [`c2e3c7e`](https://github.com/Cecilapp/Cecil/commit/c2e3c7e3711fe939f1e350a8e7776cca58401b6b)
+- Update CommandBuild.php [`da98c57`](https://github.com/Cecilapp/Cecil/commit/da98c57c3222b57b52275540c0a28b1e49bb8703)
+- Update Application.php [`a4d361f`](https://github.com/Cecilapp/Cecil/commit/a4d361fed36310892d4845da005c2e5b5649dade)
+- Update Application.php [`ca7e609`](https://github.com/Cecilapp/Cecil/commit/ca7e609adc9113d0af7e7106f1a28d6477c14ef1)
+- Update Application.php [`575c8e6`](https://github.com/Cecilapp/Cecil/commit/575c8e6a4978e76f1784e8bc9650f094e9b8080e)
+- Update CommandSelfUpdate.php [`3fbe37f`](https://github.com/Cecilapp/Cecil/commit/3fbe37f4cfdcbcdfac7216c4a52926ab3a5c1aa1)
+- Update CommandBuild.php [`54514be`](https://github.com/Cecilapp/Cecil/commit/54514bef75fb017a06de078f2e307fb94172e985)
+- Update Command.php [`42f9952`](https://github.com/Cecilapp/Cecil/commit/42f995286abd8fa2bfb033d9f11305b4fd5c2109)
 - Merge pull request #511 from Cecilapp/dependabot/composer/yosymfony/resource-watcher-2.0.1 [`23385bb`](https://github.com/Cecilapp/Cecil/commit/23385bb7f513713b929eac97d8a8d2bae5a4fcc9)
 
 #### [4.31.3](https://github.com/Cecilapp/Cecil/compare/4.31.2...4.31.3)
@@ -9201,12 +10232,14 @@ All notable changes to this project will be documented in this file. Dates are d
 > 12 December 2019
 
 - Replace internal link to *.md files with the right URL [`#482`](https://github.com/Cecilapp/Cecil/pull/482)
+- Update 2.Content.md [`79e4dbf`](https://github.com/Cecilapp/Cecil/commit/79e4dbffd0e8a677be76c91a5ced677872590c0b)
 
 #### [4.27.0](https://github.com/Cecilapp/Cecil/compare/4.26.0...4.27.0)
 
 > 11 December 2019
 
 - Enhances Internationalization [`#478`](https://github.com/Cecilapp/Cecil/pull/478)
+- Update 5.Commands.md [`117d48d`](https://github.com/Cecilapp/Cecil/commit/117d48d36e942fbe7b63cce1fbd5a8c63aa4226a)
 
 #### [4.26.0](https://github.com/Cecilapp/Cecil/compare/4.25.1...4.26.0)
 
@@ -9214,6 +10247,10 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Add verbose mode for serve command [`#479`](https://github.com/Cecilapp/Cecil/pull/479)
 - Create locale-codes.md [`e37dada`](https://github.com/Cecilapp/Cecil/commit/e37dadaff3c486f9b27fea3e1c37e115ea55a35b)
+- Update 3.Templates.md [`2223fb2`](https://github.com/Cecilapp/Cecil/commit/2223fb2ec0ddd2822262f97b650e014af994a417)
+- Update 3.Templates.md [`8a8ff82`](https://github.com/Cecilapp/Cecil/commit/8a8ff823f0460bbed1caabfc2612088a3c407148)
+- Update 3.Templates.md [`fae4e54`](https://github.com/Cecilapp/Cecil/commit/fae4e54cabffba8e818193cc96d9e8665f237df8)
+- Update 4.Configuration.md [`6986f12`](https://github.com/Cecilapp/Cecil/commit/6986f121af91b6c60dfd66343f3c764b7794deb7)
 
 #### [4.25.1](https://github.com/Cecilapp/Cecil/compare/4.25.0...4.25.1)
 
@@ -9237,6 +10274,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 > 3 December 2019
 
+- Update VERSION [`770ab1b`](https://github.com/Cecilapp/Cecil/commit/770ab1bd9a4593308b533c7a48215ca91ef84057)
 - Fix VERSION [`ba488d4`](https://github.com/Cecilapp/Cecil/commit/ba488d47eeb46c081ea342f8a70b1518c313fac3)
 
 #### [4.24.0](https://github.com/Cecilapp/Cecil/compare/4.23.0...4.24.0)
@@ -9244,6 +10282,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 2 December 2019
 
 - Add version number in `generator` meta [`#473`](https://github.com/Cecilapp/Cecil/pull/473)
+- Update deps [`c522e86`](https://github.com/Cecilapp/Cecil/commit/c522e867f79c1662b8c47e8d64d2b1065799b4b2)
 - Clean comments [`340ace3`](https://github.com/Cecilapp/Cecil/commit/340ace35fddc945388a8e2e7208f48b83c8fd297)
 
 #### [4.23.0](https://github.com/Cecilapp/Cecil/compare/4.22.1...4.23.0)
@@ -9257,15 +10296,26 @@ All notable changes to this project will be documented in this file. Dates are d
 > 2 December 2019
 
 - Fix pagination templates [`#472`](https://github.com/Cecilapp/Cecil/pull/472)
+- Update composer.lock [`59dd598`](https://github.com/Cecilapp/Cecil/commit/59dd59896c7869162b12781a2d633150255c828a)
 - Fix getenv fixture [`4579f6d`](https://github.com/Cecilapp/Cecil/commit/4579f6d1be1583d00ea9c54b30f0d302cc9a061e)
 
 #### [4.22.0](https://github.com/Cecilapp/Cecil/compare/4.21.2...4.22.0)
 
 > 26 November 2019
 
+- Update .travis.yml [`#461`](https://github.com/Cecilapp/Cecil/pull/461)
+- Update deps [`c3c6275`](https://github.com/Cecilapp/Cecil/commit/c3c62754556eec534948a0cf9a5fcc9dc7db93a4)
+- Update deps [`392ba1a`](https://github.com/Cecilapp/Cecil/commit/392ba1a4d72d46036aa039e9cda0615255f0649e)
 - Bump twig/twig from 2.11.3 to 2.12.1 [`e61c587`](https://github.com/Cecilapp/Cecil/commit/e61c58740d5e5a017f78998ec0893841a48e0c68)
 - Bump phpmd/phpmd from 2.6.1 to 2.7.0 [`7cc402c`](https://github.com/Cecilapp/Cecil/commit/7cc402c1a9cfb364a93da14354c4fa962d75c46e)
 - Bump zendframework/zend-progressbar from 2.6.0 to 2.7.0 [`a3f291e`](https://github.com/Cecilapp/Cecil/commit/a3f291ead866615eb4c4064701b1ea21e2d84b5a)
+- Update README.md [`3191062`](https://github.com/Cecilapp/Cecil/commit/319106210f4b59eca3fa36d11bcbb54af2ac9505)
+- Update 2.Content.md [`014634b`](https://github.com/Cecilapp/Cecil/commit/014634ba2975703c82475ebbf1c987872b26a505)
+- Update 6.Deploy.md [`80274db`](https://github.com/Cecilapp/Cecil/commit/80274dbda7fad990d94fd8342a50d3ef4e5c1361)
+- Update 1.Quick Start.md [`1a6437e`](https://github.com/Cecilapp/Cecil/commit/1a6437e8f79786a67b537e5e5665968a6566f34c)
+- Update README.md [`e1f630b`](https://github.com/Cecilapp/Cecil/commit/e1f630b7d6436255c1ff9f2a164a0b2bd9269cf1)
+- Update README.md [`1f62352`](https://github.com/Cecilapp/Cecil/commit/1f623524281e5a4cdac8eac6a8cd99a8d6330a62)
+- Update FUNDING.yml [`bcdbc78`](https://github.com/Cecilapp/Cecil/commit/bcdbc787aabe02c8157428e270edb58a7aa2149f)
 - Fix "alternates" template [`a119cda`](https://github.com/Cecilapp/Cecil/commit/a119cdaa795b4da5fb6f81b677f18c536194ad6e)
 - Merge pull request #448 from Cecilapp/dependabot/composer/zendframework/zend-progressbar-2.7.0 [`d1b7183`](https://github.com/Cecilapp/Cecil/commit/d1b71834b17ad4218ec5aa6e83f81b0e8b7b577f)
 - Merge pull request #449 from Cecilapp/dependabot/composer/twig/twig-2.12.1 [`5b5b4e5`](https://github.com/Cecilapp/Cecil/commit/5b5b4e5d28eb29a86f8e7820ef6ea7b0e3911aa4)
@@ -9276,6 +10326,9 @@ All notable changes to this project will be documented in this file. Dates are d
 > 7 August 2019
 
 - Fix config path ("site.") [`#433`](https://github.com/Cecilapp/Cecil/pull/433)
+- Update and rename 6.Publish.md to 6.Deploy.md [`47712f9`](https://github.com/Cecilapp/Cecil/commit/47712f9048bde60b9b108fe62e73f1e9564d75cb)
+- Update 6.Deploy.md [`bd8c241`](https://github.com/Cecilapp/Cecil/commit/bd8c24145b5e928d060a77464799086690c4387a)
+- Update 6.Deploy.md [`835ba7a`](https://github.com/Cecilapp/Cecil/commit/835ba7ac27f1920177091a82ce96d3453a011a83)
 
 #### [4.21.1](https://github.com/Cecilapp/Cecil/compare/4.21.0...4.21.1)
 
@@ -9283,20 +10336,29 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Fix --open option of New command [`#432`](https://github.com/Cecilapp/Cecil/pull/432)
 - Clean documentation [`df32ee6`](https://github.com/Cecilapp/Cecil/commit/df32ee6e443d95bd2b2157fa30f18bdfb707f02c)
+- Update 3.Templates.md [`3563d49`](https://github.com/Cecilapp/Cecil/commit/3563d49bc5146bdcc4a03b231757152f166b3185)
 
 #### [4.21.0](https://github.com/Cecilapp/Cecil/compare/4.20.0...4.21.0)
 
 > 31 July 2019
 
 - i18n support! 🎉 [`#428`](https://github.com/Cecilapp/Cecil/pull/428)
+- Update deps [`79cee0a`](https://github.com/Cecilapp/Cecil/commit/79cee0ae94c4da40aebc311f8e7472d29675f006)
+- Update composer.lock [`4294edf`](https://github.com/Cecilapp/Cecil/commit/4294edf1522ab68d869de1d97173d24a506a748b)
+- Update banner [`1a34179`](https://github.com/Cecilapp/Cecil/commit/1a34179ae9a78c47f246b9b68dae9615a155a585)
 
 #### [4.20.0](https://github.com/Cecilapp/Cecil/compare/4.19.2...4.20.0)
 
 > 20 July 2019
 
 - New skeleton based on Primer [`8153251`](https://github.com/Cecilapp/Cecil/commit/81532516883742886add7cb7d678a883bd72eafa)
+- Update 4.Configuration.md [`b2a3f5f`](https://github.com/Cecilapp/Cecil/commit/b2a3f5fe3672530e8030ad8b177f2151c10ca21d)
+- Update 3.Templates.md [`fcad7b0`](https://github.com/Cecilapp/Cecil/commit/fcad7b0ba3c19d46801ad59626105bab7388ec3d)
+- Update deps [`657db2b`](https://github.com/Cecilapp/Cecil/commit/657db2b9b06dd289b54e1e6eec0e9b5cbd95a485)
 - Fix skeleton config [`22c90c6`](https://github.com/Cecilapp/Cecil/commit/22c90c6c97eec3e7024e0723d0ad88e99636004d)
+- Update README.md [`7accf19`](https://github.com/Cecilapp/Cecil/commit/7accf19998c8b20c42e68f61e7bab43602dc53b3)
 - Fix menu entry null weight [`baaee3a`](https://github.com/Cecilapp/Cecil/commit/baaee3a0321bdecf9df45b0a97945b394454ea13)
+- Update cecil-demo.png [`db699d6`](https://github.com/Cecilapp/Cecil/commit/db699d6fbc32d7c5b57dc85147a5c1375f540af3)
 
 #### [4.19.2](https://github.com/Cecilapp/Cecil/compare/4.19.1...4.19.2)
 
@@ -9340,6 +10402,8 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Fix deploy [`#403`](https://github.com/Cecilapp/Cecil/pull/403)
 - Deploy to cecil.app [`#402`](https://github.com/Cecilapp/Cecil/pull/402)
+- Update composer.lock [`f1469e2`](https://github.com/Cecilapp/Cecil/commit/f1469e20e229a359e637485f85b0db67e9dce7ed)
+- Update issue templates [`bb4a566`](https://github.com/Cecilapp/Cecil/commit/bb4a56670a66fafe7a7c428e0b1ceb7dc49d2f54)
 - Create config.yml [`78374bf`](https://github.com/Cecilapp/Cecil/commit/78374bf68fbbc8c3ec838fc743c281e546245e7f)
 - Bump leafo/scssphp from 0.7.7 to 0.8.2 [`7c6557f`](https://github.com/Cecilapp/Cecil/commit/7c6557f1f514d08c52c08910fe1f196c77bcda10)
 - Create stale.yml [`5a9a537`](https://github.com/Cecilapp/Cecil/commit/5a9a537bfb8320f738b53da47d5c0365a6968844)
@@ -9354,8 +10418,11 @@ All notable changes to this project will be documented in this file. Dates are d
 - Bump phpunit/phpunit from 7.5.11 to 7.5.12 [`9146a9b`](https://github.com/Cecilapp/Cecil/commit/9146a9b3edfc8ba18ae75dca8c9835e64831b140)
 - Bump symfony/finder from 4.3.0 to 4.3.1 [`a6fb11a`](https://github.com/Cecilapp/Cecil/commit/a6fb11a6e7382e0e07add10328adfa25c7703ebe)
 - Create release-drafter.yml [`17f8cc6`](https://github.com/Cecilapp/Cecil/commit/17f8cc6d6bc2813e61983a02a06b87626edf49cb)
+- Update FUNDING.yml [`fd541d4`](https://github.com/Cecilapp/Cecil/commit/fd541d42e2cc5839b58451f291ceb19d66dfb546)
 - Create FUNDING.yml [`abb7655`](https://github.com/Cecilapp/Cecil/commit/abb76552523299760f29bffd96fcc30058418990)
 - Revert "Update .travis.yml" [`ea2adcc`](https://github.com/Cecilapp/Cecil/commit/ea2adcc3ccfd9a8b732521c294bc914fe3fe1b12)
+- Update .travis.yml [`76915f0`](https://github.com/Cecilapp/Cecil/commit/76915f0bc22444774c84b7a6fc00730e5053f94d)
+- Update FUNDING.yml [`d8d3e62`](https://github.com/Cecilapp/Cecil/commit/d8d3e621ecdaf2fac830b3b4ba14bbb07d072eaa)
 - Merge pull request #399 from Cecilapp/dependabot/composer/twig/twig-2.11.2 [`09f3c16`](https://github.com/Cecilapp/Cecil/commit/09f3c1644e4e740dcffb4c7789eb93587dde5453)
 - Merge pull request #396 from Cecilapp/dependabot/composer/symfony/finder-4.3.1 [`cae003c`](https://github.com/Cecilapp/Cecil/commit/cae003c194468bc5b457244bd5f65b777f50bdf1)
 - Merge pull request #398 from Cecilapp/dependabot/composer/symfony/process-4.3.1 [`d751b0a`](https://github.com/Cecilapp/Cecil/commit/d751b0a955ad366746f07075c3da0ee9bec75197)
@@ -9385,6 +10452,10 @@ All notable changes to this project will be documented in this file. Dates are d
 - Fix break [`#385`](https://github.com/Cecilapp/Cecil/pull/385)
 - Apply fixes from StyleCI [`#384`](https://github.com/Cecilapp/Cecil/pull/384)
 - Clean code [`1f9215d`](https://github.com/Cecilapp/Cecil/commit/1f9215dd314751e77c8bdcdc8040179b14d6d543)
+- Update composer.lock [`2905708`](https://github.com/Cecilapp/Cecil/commit/290570879145f1ae100b92067679e932837320a2)
+- Update Config.php [`cba716c`](https://github.com/Cecilapp/Cecil/commit/cba716caa97e4c4cbe3ced66ede4f67c9a12575d)
+- Update config.yml [`cbc3965`](https://github.com/Cecilapp/Cecil/commit/cbc39656078467319b613e5e47be4d18019b91cd)
+- Update intl fixture [`ba1e653`](https://github.com/Cecilapp/Cecil/commit/ba1e6530e267e92f69ccefbedda7e1745fb7c83a)
 
 #### [4.17.0](https://github.com/Cecilapp/Cecil/compare/4.16.6...4.17.0)
 
@@ -9392,6 +10463,13 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Feature config variables [`#383`](https://github.com/Cecilapp/Cecil/pull/383)
 - Bump phpunit/phpunit from 7.5.9 to 7.5.10 [`e7f2a44`](https://github.com/Cecilapp/Cecil/commit/e7f2a445df8b17e50e61dc1ded26647d91ec99a1)
+- Update config.yml [`ee06897`](https://github.com/Cecilapp/Cecil/commit/ee068979d3c130dacf623f172c2d32569ea64ed9)
+- Update intl/locale/language fixtures [`55c0dda`](https://github.com/Cecilapp/Cecil/commit/55c0dda7d5e4ee083115222e2684858b6abc4fb3)
+- Update config.yml [`71ab934`](https://github.com/Cecilapp/Cecil/commit/71ab9343b4f685274cef7401de0482fd31ec553f)
+- Update config.yml [`3edad9e`](https://github.com/Cecilapp/Cecil/commit/3edad9e93de09d9b0656379d05774079a528f00b)
+- Update config.yml [`eea7450`](https://github.com/Cecilapp/Cecil/commit/eea74509d15e09c1163cdafd42439d674169b3e4)
+- Update config.yml [`e82ffd5`](https://github.com/Cecilapp/Cecil/commit/e82ffd570cd5f884641d9f531f39e346d3e4acbd)
+- Update date-format.md [`1f6d0de`](https://github.com/Cecilapp/Cecil/commit/1f6d0de3d52cf08385d7d7b526f18e8844ace3ba)
 - Merge pull request #378 from Cecilapp/dependabot/composer/phpunit/phpunit-7.5.10 [`8d5ea57`](https://github.com/Cecilapp/Cecil/commit/8d5ea57eaed0c2e262e4a21f8dbb4bf18d25081f)
 
 #### [4.16.6](https://github.com/Cecilapp/Cecil/compare/4.16.5...4.16.6)
@@ -9416,7 +10494,9 @@ All notable changes to this project will be documented in this file. Dates are d
 
 > 13 May 2019
 
+- Update composer.lock [`721db23`](https://github.com/Cecilapp/Cecil/commit/721db23f83fc670360a928b1e1f635fd4b4f3bb5)
 - Fix excerpt|break [`60a4265`](https://github.com/Cecilapp/Cecil/commit/60a42655aa06ee747cea501f81de31b8e1755be2)
+- Update VERSION [`3460b52`](https://github.com/Cecilapp/Cecil/commit/3460b5274223b99b0b1b55cbdeef480322a34dd6)
 
 #### [4.16.2](https://github.com/Cecilapp/Cecil/compare/4.16.1...4.16.2)
 
@@ -9437,6 +10517,7 @@ All notable changes to this project will be documented in this file. Dates are d
 - Internationalisation (Intl+i18n) [`#372`](https://github.com/Cecilapp/Cecil/pull/372)
 - Force roave/better-reflection version [`41ba90f`](https://github.com/Cecilapp/Cecil/commit/41ba90ffa8fbec3870564c3745c9f3d90d825e75)
 - Bump myclabs/php-enum from 1.6.6 to 1.7.1 [`d73ecfd`](https://github.com/Cecilapp/Cecil/commit/d73ecfdb53cb1bd4c1c355956cf9cb146f346506)
+- Update 6.Publish.md [`082bc18`](https://github.com/Cecilapp/Cecil/commit/082bc18ef1f544a7065185dfe2bf7c314e1775a8)
 - Bump symfony/process from 4.2.7 to 4.2.8 [`c2ac855`](https://github.com/Cecilapp/Cecil/commit/c2ac855a530b4493b37db5e1f57ddc8485d9bbfe)
 - Bump symfony/filesystem from 4.2.7 to 4.2.8 [`697bad3`](https://github.com/Cecilapp/Cecil/commit/697bad3f7dcda7b56a92706463fec4271e3c3352)
 - Bump symfony/finder from 4.2.7 to 4.2.8 [`5575d6c`](https://github.com/Cecilapp/Cecil/commit/5575d6c1b3dec4e388bce2e402d92d1976b8e97f)
@@ -9461,6 +10542,12 @@ All notable changes to this project will be documented in this file. Dates are d
 - Fix #363 [`#364`](https://github.com/Cecilapp/Cecil/pull/364)
 - Fix #363 (#364) [`#363`](https://github.com/Cecilapp/Cecil/issues/363)
 
+#### [4.15.0](https://github.com/Cecilapp/Cecil/compare/4.14.2...4.15.0)
+
+> 30 April 2019
+
+- Update dependencies [`#361`](https://github.com/Cecilapp/Cecil/pull/361)
+
 #### [4.14.2](https://github.com/Cecilapp/Cecil/compare/4.14.1...4.14.2)
 
 > 29 April 2019
@@ -9478,7 +10565,17 @@ All notable changes to this project will be documented in this file. Dates are d
 > 24 April 2019
 
 - Add "break" as excerpt [`#356`](https://github.com/Cecilapp/Cecil/pull/356)
+- Update 6.Publish.md [`313e821`](https://github.com/Cecilapp/Cecil/commit/313e821d9cb6ec9c476443b0ec4dbf1c2c589dcd)
+- Update 2.Content.md [`f88526f`](https://github.com/Cecilapp/Cecil/commit/f88526f1fcd296a59c8bf2629452497bdeeb2487)
 - Prefix documentation [`571d66f`](https://github.com/Cecilapp/Cecil/commit/571d66ff15939493b7eb671df4cff992ad26ea12)
+- Update 2.Content.md [`3b3b317`](https://github.com/Cecilapp/Cecil/commit/3b3b317ac32a5833fb148796e8bcc638bf45873f)
+- Update 2.Content.md [`859d87f`](https://github.com/Cecilapp/Cecil/commit/859d87fe0f4148173563af514976eafcc7e61f69)
+- Update 2.Content.md [`cfe6523`](https://github.com/Cecilapp/Cecil/commit/cfe652309649745540be26275c9923525697c676)
+- Update 2.Content.md [`d9ca738`](https://github.com/Cecilapp/Cecil/commit/d9ca7380269e309b2553f2ea5a09beb9e2d8a0b4)
+- Update 6.Publish.md [`76a170c`](https://github.com/Cecilapp/Cecil/commit/76a170c418b474a94421b8118899c8b973a49772)
+- Update 6.Publish.md [`6523a7a`](https://github.com/Cecilapp/Cecil/commit/6523a7aa350a23201cbadc45d1028e2332e8cb3c)
+- Update 6.Publish.md [`8f9ed43`](https://github.com/Cecilapp/Cecil/commit/8f9ed43ff9ba43949c6b3695652b2b4336c7e5ae)
+- Update 2.Content.md [`1f20be1`](https://github.com/Cecilapp/Cecil/commit/1f20be1b7d593c96e17945385d55d86c9c80db0c)
 
 #### [4.13.0](https://github.com/Cecilapp/Cecil/compare/4.12.3...4.13.0)
 
@@ -9491,6 +10588,21 @@ All notable changes to this project will be documented in this file. Dates are d
 > 21 April 2019
 
 - Fix prefix [`#348`](https://github.com/Cecilapp/Cecil/pull/348)
+- Update 4.Configuration.md [`d81a59a`](https://github.com/Cecilapp/Cecil/commit/d81a59aa3ade39cbb114e1dbef7f175f80a04029)
+- Update 2.Content.md [`0552cee`](https://github.com/Cecilapp/Cecil/commit/0552ceec77e7486d6bb4828f2bf8066cb681f6a8)
+- Update 5.Commands.md [`a92a8a9`](https://github.com/Cecilapp/Cecil/commit/a92a8a964abe0796eb53d4e81d41c9e0157f6dac)
+
+#### [4.12.2](https://github.com/Cecilapp/Cecil/compare/4.12.1...4.12.2)
+
+> 17 April 2019
+
+- Update deps [`#347`](https://github.com/Cecilapp/Cecil/pull/347)
+- Update docs [`#341`](https://github.com/Cecilapp/Cecil/pull/341)
+- Update 2.Content.md [`071f251`](https://github.com/Cecilapp/Cecil/commit/071f25151d66c74de2e499a59b1a5044921876f1)
+- Update 6.Publish.md [`7499b59`](https://github.com/Cecilapp/Cecil/commit/7499b59a917c6f07062feb1ac8bba895721ef31f)
+- Update 2.Content.md [`08b8b48`](https://github.com/Cecilapp/Cecil/commit/08b8b48c749ad346178929fcad3e695251f9fbdc)
+- Update 6.Publish.md [`17b146a`](https://github.com/Cecilapp/Cecil/commit/17b146ad003e855f31645c6f67993a8cab0b3b76)
+- Update 1.Quick Start.md [`b0ea075`](https://github.com/Cecilapp/Cecil/commit/b0ea0755f4469917b786c1cccd714ccc1c9f5b45)
 
 #### [4.12.1](https://github.com/Cecilapp/Cecil/compare/4.12.0...4.12.1)
 
@@ -9503,12 +10615,14 @@ All notable changes to this project will be documented in this file. Dates are d
 > 12 April 2019
 
 - Enhance menus entries creation [`#337`](https://github.com/Cecilapp/Cecil/pull/337)
+- Update docs [`be5722b`](https://github.com/Cecilapp/Cecil/commit/be5722b2dc9595153090787fac9dff82623dcd6a)
 
 #### [4.11.4](https://github.com/Cecilapp/Cecil/compare/4.11.3...4.11.4)
 
 > 11 April 2019
 
 - Fix menu URL [`#334`](https://github.com/Cecilapp/Cecil/pull/334)
+- Update composer.lock [`72a1bfb`](https://github.com/Cecilapp/Cecil/commit/72a1bfbc894563d1fa84449ce0e69a11a56254e7)
 
 #### [4.11.3](https://github.com/Cecilapp/Cecil/compare/4.11.2...4.11.3)
 
@@ -9538,16 +10652,25 @@ All notable changes to this project will be documented in this file. Dates are d
 
 > 5 April 2019
 
+- Update docs [`65c0817`](https://github.com/Cecilapp/Cecil/commit/65c0817af5dc7feac267868507b8f2e439272f2d)
+- Update docs [`286a13e`](https://github.com/Cecilapp/Cecil/commit/286a13e547c4f6079e294e32d71df54de5d45f6c)
+- Update 3.Templates.md [`ba739c0`](https://github.com/Cecilapp/Cecil/commit/ba739c0e6c69a037d367f4d7db15cf30bfc82f95)
 - Create list.html.twig [`096367d`](https://github.com/Cecilapp/Cecil/commit/096367d7125c0975e5ddc8551697de1eb82bbc20)
 - Create page.html.twig [`8daec43`](https://github.com/Cecilapp/Cecil/commit/8daec43838bf106f624884c98739e3584c226783)
 - Create pagination.html.twig [`8ea4c5d`](https://github.com/Cecilapp/Cecil/commit/8ea4c5de43a81ced63d9540604265af8387ce8db)
 - Delete term.html.twig [`f33458f`](https://github.com/Cecilapp/Cecil/commit/f33458f34e7df54d6f2110378e104cd2ae6d7d1e)
+- Update skeleton [`c3b5e9c`](https://github.com/Cecilapp/Cecil/commit/c3b5e9ca14886e00e3bbfef72ec1acbd5c0fb693)
+- Update list.html.twig [`8686673`](https://github.com/Cecilapp/Cecil/commit/868667302cc546c95764d0db28b84bddd7cda223)
 
 #### [4.10.1](https://github.com/Cecilapp/Cecil/compare/4.10.0...4.10.1)
 
 > 3 April 2019
 
+- Update skeleton [`d0d518e`](https://github.com/Cecilapp/Cecil/commit/d0d518e872e7cc4c5a727bb97991fb3fc5affc2b)
+- Update deps [`633c512`](https://github.com/Cecilapp/Cecil/commit/633c5129671c2cdd93f84ed5698ee53f3b3aba18)
 - Use 'pagination' in front matter [`7517b67`](https://github.com/Cecilapp/Cecil/commit/7517b672f2e3851ed6d924652b5488b5facabb7c)
+- Update docs [`e76cf0c`](https://github.com/Cecilapp/Cecil/commit/e76cf0c813f798573c5368df749cfaf600fb85b9)
+- Update VERSION [`1c4e2e0`](https://github.com/Cecilapp/Cecil/commit/1c4e2e046cf9ca57cce0b4f09f48d56845d60396)
 - Clean code [`9e99d52`](https://github.com/Cecilapp/Cecil/commit/9e99d520e23242f9258d838e114a37c0d7aa15f4)
 
 #### [4.10.0](https://github.com/Cecilapp/Cecil/compare/4.9.0...4.10.0)
@@ -9561,6 +10684,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 21 March 2019
 
 - New Serve cmd option: --no-watcher [`#308`](https://github.com/Cecilapp/Cecil/pull/308)
+- Update deploy-dist.sh [`306966c`](https://github.com/Cecilapp/Cecil/commit/306966c579d8d608ca1df7c923f6aa70c8ca7a79)
 
 #### [4.8.1](https://github.com/Cecilapp/Cecil/compare/4.8.0...4.8.1)
 
@@ -9603,6 +10727,8 @@ All notable changes to this project will be documented in this file. Dates are d
 > 19 March 2019
 
 - Fix alternates template title [`#299`](https://github.com/Cecilapp/Cecil/pull/299)
+- Update deps [`816b751`](https://github.com/Cecilapp/Cecil/commit/816b7512764cca0219ef922026bdf42e51a06dba)
+- Update VERSION [`3890415`](https://github.com/Cecilapp/Cecil/commit/3890415c166715f99b32c5b012c559732278207c)
 
 #### [4.6.4](https://github.com/Cecilapp/Cecil/compare/4.6.3...4.6.4)
 
@@ -9615,12 +10741,14 @@ All notable changes to this project will be documented in this file. Dates are d
 > 15 March 2019
 
 - Clean ressource templates [`#294`](https://github.com/Cecilapp/Cecil/pull/294)
+- Update readme image [`912c6ea`](https://github.com/Cecilapp/Cecil/commit/912c6ea6876dd490f69261b1a9b60f397d240482)
 
 #### [4.6.2](https://github.com/Cecilapp/Cecil/compare/4.6.1...4.6.2)
 
 > 14 March 2019
 
 - Enhance rending error message [`#293`](https://github.com/Cecilapp/Cecil/pull/293)
+- Update 2.Content.md [`76a2b17`](https://github.com/Cecilapp/Cecil/commit/76a2b170405cc95964953e9d19b6a5b849ace323)
 
 #### [4.6.1](https://github.com/Cecilapp/Cecil/compare/4.6.0...4.6.1)
 
@@ -9648,12 +10776,18 @@ All notable changes to this project will be documented in this file. Dates are d
 - Clean skeleton [`28c37c5`](https://github.com/Cecilapp/Cecil/commit/28c37c5904547707c8dc8a9c0564f7bbfb215c4e)
 - Clean default layouts [`bb0946d`](https://github.com/Cecilapp/Cecil/commit/bb0946dd089e594ad9fec4c7ef106839a6f09c99)
 - Delete googleanalytics.js.twig [`7e1cabc`](https://github.com/Cecilapp/Cecil/commit/7e1cabc82a161f0794b732f48e16ac4783a3f454)
+- Update deploy-dist.sh [`2dbf1f4`](https://github.com/Cecilapp/Cecil/commit/2dbf1f4dd99c6322efdf59fc6548c1dfb9858173)
 
 #### [4.5.2](https://github.com/Cecilapp/Cecil/compare/4.5.1...4.5.2)
 
 > 8 March 2019
 
 - Clean layouts [`#284`](https://github.com/Cecilapp/Cecil/pull/284)
+- Update 3.Templates.md [`6c2e27f`](https://github.com/Cecilapp/Cecil/commit/6c2e27fc60d018b6372347507500434153dff088)
+- Update 3.Templates.md [`04b0ef4`](https://github.com/Cecilapp/Cecil/commit/04b0ef4428effd819f1b801cffd0ca29fb5d3375)
+- Update 4.Configuration.md [`5a56840`](https://github.com/Cecilapp/Cecil/commit/5a5684028d71f8fd504e20a39b77e7b068fbc1aa)
+- Update deploy-dist.sh [`b00a08e`](https://github.com/Cecilapp/Cecil/commit/b00a08e6a2b6efcfce12a8a14c39778285929ddb)
+- Update deploy-dist.sh [`440a89d`](https://github.com/Cecilapp/Cecil/commit/440a89dbb37f667790fc1a47253d18824bb98cca)
 
 #### [4.5.1](https://github.com/Cecilapp/Cecil/compare/4.5.0...4.5.1)
 
@@ -9666,6 +10800,8 @@ All notable changes to this project will be documented in this file. Dates are d
 > 5 March 2019
 
 - Output formats [`#244`](https://github.com/Cecilapp/Cecil/pull/244)
+- Update README.md [`277dd93`](https://github.com/Cecilapp/Cecil/commit/277dd93cd8e07e794209d361293601a952e8428c)
+- Update Build.php [`0d1f447`](https://github.com/Cecilapp/Cecil/commit/0d1f447963b086db1f26475692ac8a09cb5391ae)
 
 #### [4.4.0](https://github.com/Cecilapp/Cecil/compare/4.3.5...4.4.0)
 
@@ -9684,6 +10820,8 @@ All notable changes to this project will be documented in this file. Dates are d
 > 16 January 2019
 
 - Apply fixes from StyleCI [`#237`](https://github.com/Cecilapp/Cecil/pull/237)
+- Update router.php [`#232`](https://github.com/Cecilapp/Cecil/pull/232)
+- Update VERSION [`baf9030`](https://github.com/Cecilapp/Cecil/commit/baf9030e074fbb9013d88ffa7210b6baf5ef619f)
 - Fix build command exception [`5e8aa99`](https://github.com/Cecilapp/Cecil/commit/5e8aa99b57fffd722fba61be6c8d69e764a70df1)
 
 #### [4.3.3](https://github.com/Cecilapp/Cecil/compare/4.3.2...4.3.3)
@@ -9715,6 +10853,15 @@ All notable changes to this project will be documented in this file. Dates are d
 > 3 January 2019
 
 - Fix 'newsite' command. [`#218`](https://github.com/Cecilapp/Cecil/pull/218)
+- Update README.md [`c311537`](https://github.com/Cecilapp/Cecil/commit/c31153777c6b682393aab82e68bd22e4ba9ad75a)
+- Update and rename 2.Content Organization.md to 2.Content.md [`aecd851`](https://github.com/Cecilapp/Cecil/commit/aecd8518aef6e2692acc168b79ea66f66f8ca8be)
+- Update 3.Templates.md [`2f273c9`](https://github.com/Cecilapp/Cecil/commit/2f273c97a7a266e0aece3ae8e2ca77df53392eb4)
+
+#### [4.2.0](https://github.com/Cecilapp/Cecil/compare/4.1.6...4.2.0)
+
+> 21 December 2018
+
+- Update commands [`#217`](https://github.com/Cecilapp/Cecil/pull/217)
 
 #### [4.1.6](https://github.com/Cecilapp/Cecil/compare/4.1.5...4.1.6)
 
@@ -9751,7 +10898,13 @@ All notable changes to this project will be documented in this file. Dates are d
 > 5 December 2018
 
 - Fix `cecil.version` variable. [`#196`](https://github.com/Cecilapp/Cecil/pull/196)
+- Update docs. [`2af8550`](https://github.com/Cecilapp/Cecil/commit/2af85506bc5bbe1fe31ef7549572137c7f4ce765)
+- Update docs. [`9d96943`](https://github.com/Cecilapp/Cecil/commit/9d969436082143160bf3b495f068765c9fc725b3)
+- Update README.md [`7c61324`](https://github.com/Cecilapp/Cecil/commit/7c613242e3922b8c2abfe330f1029e6c07b1f2c4)
 - Add Alias test fixture. [`e559ea4`](https://github.com/Cecilapp/Cecil/commit/e559ea48fad654019b7765886a75a6545812e10b)
+- Update 2.Content Organization.md [`defe07f`](https://github.com/Cecilapp/Cecil/commit/defe07fa80fa365793966a9f80c71ae95b705124)
+- Update .travis.yml [`0c2ce5d`](https://github.com/Cecilapp/Cecil/commit/0c2ce5d5dcdb2d019eb86243e7228140dd3ada88)
+- Update .travis.yml [`61c30e8`](https://github.com/Cecilapp/Cecil/commit/61c30e8ca9d54807f0e4c4e55b77fd33fc33104c)
 
 #### [4.1.0](https://github.com/Cecilapp/Cecil/compare/4.0.0...4.1.0)
 
@@ -9765,8 +10918,21 @@ All notable changes to this project will be documented in this file. Dates are d
 > 2 December 2018
 
 - Include the library in the app [`#189`](https://github.com/Cecilapp/Cecil/pull/189)
+- Update skeleton. [`#188`](https://github.com/Cecilapp/Cecil/pull/188)
 - PHPoole -&gt; Cecil [`#187`](https://github.com/Cecilapp/Cecil/pull/187)
 - [WIP] PHPoole to Cecil [`#186`](https://github.com/Cecilapp/Cecil/pull/186)
+- Update .travis.yml [`68da9cb`](https://github.com/Cecilapp/Cecil/commit/68da9cbee810be2174aa075bdaefd13fb5f995df)
+- Update deploy-dist.sh [`b3109a9`](https://github.com/Cecilapp/Cecil/commit/b3109a95dcdaf577834b4e307968201fa6eff00e)
+- Update deploy-dist.sh [`b3e1f5d`](https://github.com/Cecilapp/Cecil/commit/b3e1f5daa5ff08d9b255ababed870d89fece2de3)
+- Update deploy-dist.sh [`a5f107b`](https://github.com/Cecilapp/Cecil/commit/a5f107b95e31d292ecc5da8c901fe66b29c516e3)
+- Update .travis.yml [`82f7a90`](https://github.com/Cecilapp/Cecil/commit/82f7a90de2f0c7856e06a8c223e1183b8a0c8406)
+- Update deploy-dist.sh [`b0b5494`](https://github.com/Cecilapp/Cecil/commit/b0b54941c56cc6f018e951fc458d4bac3e71b191)
+- Update deploy-dist.sh [`dc58986`](https://github.com/Cecilapp/Cecil/commit/dc589868023b587cdc94e758ed1de07fc889dd40)
+- Update .travis.yml [`fc793cd`](https://github.com/Cecilapp/Cecil/commit/fc793cdac897af383e326103b06a26be217e3a16)
+- Update deploy-dist.sh [`8a74668`](https://github.com/Cecilapp/Cecil/commit/8a74668f4e6628b67d49de44e336c41482a66ae7)
+- Update Travis scripts. [`bd97a05`](https://github.com/Cecilapp/Cecil/commit/bd97a056610d0a74b86a43ba72139b4b24050e56)
+- Update deploy-dist.sh [`e34bc96`](https://github.com/Cecilapp/Cecil/commit/e34bc96cd9d65d43f4512c46c67c185066769920)
+- Update deploy-dist.sh [`b53abb2`](https://github.com/Cecilapp/Cecil/commit/b53abb2433a5d375debbc35645befcf59d87e1aa)
 
 #### [3.15.0](https://github.com/Cecilapp/Cecil/compare/3.14.2...3.15.0)
 
@@ -9827,6 +10993,7 @@ All notable changes to this project will be documented in this file. Dates are d
 > 29 October 2018
 
 - phpoole/library 2.7.0 [`73ff2e0`](https://github.com/Cecilapp/Cecil/commit/73ff2e0a1b7d01e649f304fd0933786853b8b628)
+- Update head.html.twig [`32ce4f3`](https://github.com/Cecilapp/Cecil/commit/32ce4f340919766ae12be00e84e3915a68ec9ff1)
 
 #### [3.9.1](https://github.com/Cecilapp/Cecil/compare/3.9.0...3.9.1)
 
@@ -9840,9 +11007,12 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Docs: Quick Start content review [`#169`](https://github.com/Cecilapp/Cecil/pull/169)
 - Docs [`#168`](https://github.com/Cecilapp/Cecil/pull/168)
+- Update docs. [`#167`](https://github.com/Cecilapp/Cecil/pull/167)
 - phpoole/library 2.6.1 [`2e7176f`](https://github.com/Cecilapp/Cecil/commit/2e7176f6f45dcc63c3ca9ed2ea35ae73b1a429af)
 - Revamp Quick-Start page. [`1ec82e9`](https://github.com/Cecilapp/Cecil/commit/1ec82e93360949c57a0db67e0cf0ed60a7302c34)
 - Fix docs. [`1aa72c7`](https://github.com/Cecilapp/Cecil/commit/1aa72c767103ed0e0617485b2e34ec02e2cff253)
+- Update 2.Pages.md [`0186945`](https://github.com/Cecilapp/Cecil/commit/0186945657a16848dcf4b8249b2f9c896c793bc2)
+- Update 2.Pages.md [`6fe0ede`](https://github.com/Cecilapp/Cecil/commit/6fe0ede0e316bc92654369f7fe8a79a9408d2d2f)
 
 #### [3.8.1](https://github.com/Cecilapp/Cecil/compare/3.8.0...3.8.1)
 
@@ -9862,6 +11032,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Enhance documentation. [`#155`](https://github.com/Cecilapp/Cecil/pull/155)
 - phpoole/library 2.3.7 [`3171590`](https://github.com/Cecilapp/Cecil/commit/317159057f00b9b5da05f02ddb54e6578935a080)
+- Update 3.Layouts.md [`2bed032`](https://github.com/Cecilapp/Cecil/commit/2bed032c68ab344f15300a020669eaa1f4bc2950)
 
 #### [3.7.8](https://github.com/Cecilapp/Cecil/compare/3.7.7...3.7.8)
 
@@ -9927,12 +11098,14 @@ All notable changes to this project will be documented in this file. Dates are d
 > 22 August 2018
 
 - Fix config cmd. [`#150`](https://github.com/Cecilapp/Cecil/pull/150)
+- Update 1.Quick Start.md [`a062dcf`](https://github.com/Cecilapp/Cecil/commit/a062dcfd871471e2728986e4dc89ad13d3f5bb4b)
 
 #### [3.6.0](https://github.com/Cecilapp/Cecil/compare/3.5.1...3.6.0)
 
 > 21 August 2018
 
 - New commands! \o/ [`#147`](https://github.com/Cecilapp/Cecil/pull/147)
+- Update docs. [`68d2f4c`](https://github.com/Cecilapp/Cecil/commit/68d2f4c4de14d369c7c720f40d1816c8d7672d24)
 
 #### [3.5.1](https://github.com/Cecilapp/Cecil/compare/3.5.0...3.5.1)
 
@@ -9979,11 +11152,19 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - phpoole/library 2.0.3 [`a1d7081`](https://github.com/Cecilapp/Cecil/commit/a1d70814484469d733745c07ad2d55fdb31b5c5b)
 
+#### [3.2.3](https://github.com/Cecilapp/Cecil/compare/3.2.2...3.2.3)
+
+> 2 August 2018
+
+- Update watcher [`75409fe`](https://github.com/Cecilapp/Cecil/commit/75409fe9efdb4b3ac533d964441247d432ab10bf)
+
 #### [3.2.2](https://github.com/Cecilapp/Cecil/compare/3.2.1...3.2.2)
 
 > 31 July 2018
 
 - phpoole/library 2.0.2 [`f4f0f84`](https://github.com/Cecilapp/Cecil/commit/f4f0f84ad2258fc7cdcf635a46145318c155a7c8)
+- Update docs. [`4177edb`](https://github.com/Cecilapp/Cecil/commit/4177edb67f21228538c418918b74ff74d3c3823e)
+- Update 1.Quick Start.md [`7ed0de7`](https://github.com/Cecilapp/Cecil/commit/7ed0de73e675bdfc5d739b0335cdf3df307fc318)
 - Quick Start [`ab80df9`](https://github.com/Cecilapp/Cecil/commit/ab80df97f1759801ee63f274673c460ab6debc4f)
 
 #### [3.2.1](https://github.com/Cecilapp/Cecil/compare/3.2.0...3.2.1)
@@ -10026,12 +11207,35 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Support PHP 7.1+ only. [`#125`](https://github.com/Cecilapp/Cecil/pull/125)
 
+#### [2.3.5](https://github.com/Cecilapp/Cecil/compare/2.3.4...2.3.5)
+
+> 25 July 2018
+
+- Update composer.json [`ca693ce`](https://github.com/Cecilapp/Cecil/commit/ca693cec77ad94d8ded8a7eba089a803c630d920)
+
+#### [2.3.4](https://github.com/Cecilapp/Cecil/compare/2.3.3...2.3.4)
+
+> 25 July 2018
+
+- Update composer.json [`3ebeab1`](https://github.com/Cecilapp/Cecil/commit/3ebeab120e6ec6e2ebf6e9c0f8ff6317a77e57f9)
+
+#### [2.3.3](https://github.com/Cecilapp/Cecil/compare/2.3.2...2.3.3)
+
+> 25 July 2018
+
+- Update composer.json [`819f964`](https://github.com/Cecilapp/Cecil/commit/819f9643ed4e4473c0113e5b8c8baf4c270d0c3c)
+
 #### [2.3.2](https://github.com/Cecilapp/Cecil/compare/2.3.1...2.3.2)
 
 > 24 July 2018
 
+- Update .travis.yml [`#120`](https://github.com/Cecilapp/Cecil/pull/120)
 - Delete composer.lock [`3749fa7`](https://github.com/Cecilapp/Cecil/commit/3749fa7305928a165f47ab0a55d06e2a75e730f3)
+- Update README.md [`ca10eed`](https://github.com/Cecilapp/Cecil/commit/ca10eed532210aae219efa51df2d94716b84ca88)
+- Update README.md [`df5765e`](https://github.com/Cecilapp/Cecil/commit/df5765e2143c92820ff4c55e8059d1e23ac9b6ba)
 - PHPoole/library 1.11.1 [`8dd92d1`](https://github.com/Cecilapp/Cecil/commit/8dd92d1b7f723e8cd7e9e3c10adf083c9fd1532d)
+- Update LICENSE [`9ec8b1f`](https://github.com/Cecilapp/Cecil/commit/9ec8b1f69df3cbc2724d35b58a1cd6a69020761f)
+- Update README.md [`bf6c3d5`](https://github.com/Cecilapp/Cecil/commit/bf6c3d58d8453f8cbe76cca5a85a3a309f81db7d)
 
 #### [2.3.1](https://github.com/Cecilapp/Cecil/compare/2.3.0...2.3.1)
 
@@ -10040,21 +11244,28 @@ All notable changes to this project will be documented in this file. Dates are d
 - Bump dependencies [`#117`](https://github.com/Cecilapp/Cecil/pull/117)
 - Delete composer.lock [`5000cdd`](https://github.com/Cecilapp/Cecil/commit/5000cddab4c0ba507be6fc13cffe244a0e351632)
 - Temp package name rollback [`c46dca6`](https://github.com/Cecilapp/Cecil/commit/c46dca69e7462e3356aa3989bc9ec716e85f478b)
+- Update 3.Layouts.md [`94c4c79`](https://github.com/Cecilapp/Cecil/commit/94c4c79601ea909cf657d35679692c3ffba68bc2)
 - Fix composer.lock [`f5bcafa`](https://github.com/Cecilapp/Cecil/commit/f5bcafa8bbec7b80c372394ce5d1a70257ca940b)
 - phpoole/phpoole [`6140533`](https://github.com/Cecilapp/Cecil/commit/6140533d9998e2732059930ab64195eef7119f64)
+- Update README.md [`be8d331`](https://github.com/Cecilapp/Cecil/commit/be8d331df822389b066cd85f8cb68b028cb6996a)
 
 #### [2.3.0](https://github.com/Cecilapp/Cecil/compare/2.2.0...2.3.0)
 
 > 16 January 2018
 
 - Apply fixes from StyleCI [`#110`](https://github.com/Cecilapp/Cecil/pull/110)
+- Update Docs description [`#109`](https://github.com/Cecilapp/Cecil/pull/109)
+- Update docs page [`#108`](https://github.com/Cecilapp/Cecil/pull/108)
 - Rename package and update deps. [`1d571ef`](https://github.com/Cecilapp/Cecil/commit/1d571ef6b7534b4e9ef225ab12634aace4e3065b)
 
 #### [2.2.0](https://github.com/Cecilapp/Cecil/compare/2.1.0...2.2.0)
 
 > 3 January 2018
 
+- Update deps [`#106`](https://github.com/Cecilapp/Cecil/pull/106)
+- Update docs (for v2) [`#103`](https://github.com/Cecilapp/Cecil/pull/103)
 - Fix PHP version for deploy... [`9052b93`](https://github.com/Cecilapp/Cecil/commit/9052b935d65c1669ec798e1ab0e36794fff24259)
+- Update tty gif. [`428e173`](https://github.com/Cecilapp/Cecil/commit/428e17340ad818241457ec429ed0ca08fc184342)
 
 #### [2.1.0](https://github.com/Cecilapp/Cecil/compare/2.0.0...2.1.0)
 
@@ -10066,16 +11277,32 @@ All notable changes to this project will be documented in this file. Dates are d
 
 > 13 November 2017
 
+- Update deploy scripts. [`#102`](https://github.com/Cecilapp/Cecil/pull/102)
+- Update deploy [`#101`](https://github.com/Cecilapp/Cecil/pull/101)
 - Fix deploy script. [`1516b26`](https://github.com/Cecilapp/Cecil/commit/1516b264843c43b52b1e761e754cfd78bddaaedd)
 - Fix deploy script. [`fdb1a93`](https://github.com/Cecilapp/Cecil/commit/fdb1a9373d991dea28395cca1b249ad6f2d4a8ca)
+- Update dependencies. [`b580fee`](https://github.com/Cecilapp/Cecil/commit/b580fee2cec34b64301ed122bc482609f5f67eb8)
 - Add 'VERSION' file. [`49e3851`](https://github.com/Cecilapp/Cecil/commit/49e3851bf8038d7a31d291339b3d17c0587f2770)
 - Check git status [`9cd48ff`](https://github.com/Cecilapp/Cecil/commit/9cd48ff2fe589e918072f55398708682da626ddb)
 - Fix rm files. [`c95e308`](https://github.com/Cecilapp/Cecil/commit/c95e30865c0916d196842e4ee3de96b2796e896c)
 - Fix docs deploy script? [`fcfb43b`](https://github.com/Cecilapp/Cecil/commit/fcfb43b3dd89e2021c991152920db3babc6600b5)
 - Say if nothing [`8520ceb`](https://github.com/Cecilapp/Cecil/commit/8520cebfe864ac09f2fef7ab9f2f8996a358f560)
+- Update EditorConfig. [`9b6cdac`](https://github.com/Cecilapp/Cecil/commit/9b6cdac89f8513b2a5705b634cb0c0d2921c68e9)
 - Fix file checksum [`d3468c1`](https://github.com/Cecilapp/Cecil/commit/d3468c15e2ccc86cf15c060f44d6ea429a1345ca)
 - Fix VERSION file again. [`fba80b4`](https://github.com/Cecilapp/Cecil/commit/fba80b4487363ab30213af770ea2e20bfe3396a0)
 - Fix VERSION file. [`58b5c38`](https://github.com/Cecilapp/Cecil/commit/58b5c383f2efa72aae7b06492ae474ecfda95e76)
+
+#### [2.0.0-rc.27](https://github.com/Cecilapp/Cecil/compare/2.0.0-rc.26...2.0.0-rc.27)
+
+> 11 November 2017
+
+- Update deps + lib 1.8.1 [`ed23fdd`](https://github.com/Cecilapp/Cecil/commit/ed23fdd4392a886078282fa9a4e6d8df9f566000)
+- Update deploy-dist.sh [`0576656`](https://github.com/Cecilapp/Cecil/commit/0576656f23eeb51ea2bd56c84129f97de042faf5)
+- Update deploy-dist.sh [`f9bb6bd`](https://github.com/Cecilapp/Cecil/commit/f9bb6bdcf224749b34e4e38cff0fe85d384d7b4f)
+- Update deploy-dist.sh [`625efa0`](https://github.com/Cecilapp/Cecil/commit/625efa05bea290d4b562ef4979639fc78dc273b5)
+- Update deploy-dist.sh [`0e7a438`](https://github.com/Cecilapp/Cecil/commit/0e7a4383ed2f567616a01b3df4ec33daaae27412)
+- Update deploy-dist.sh [`9791488`](https://github.com/Cecilapp/Cecil/commit/9791488723fbf7135462d49dbf21d4cdd9f5ed23)
+- Update deploy-dist.sh [`633f76f`](https://github.com/Cecilapp/Cecil/commit/633f76f2225e84647faca865da182df64198d3af)
 
 #### [2.0.0-rc.26](https://github.com/Cecilapp/Cecil/compare/2.0.0-rc.25...2.0.0-rc.26)
 
@@ -10102,7 +11329,16 @@ All notable changes to this project will be documented in this file. Dates are d
 - Add param to build site with drafts [`#95`](https://github.com/Cecilapp/Cecil/pull/95)
 - Apply fixes from StyleCI [`#94`](https://github.com/Cecilapp/Cecil/pull/94)
 - Add docs alias [`#90`](https://github.com/Cecilapp/Cecil/pull/90)
+- Update PHPUnit. [`6b12000`](https://github.com/Cecilapp/Cecil/commit/6b12000ee6c4e8ede2a5f46ca1784b40d505a39d)
 - "getMock" is deprecated? [`c643e25`](https://github.com/Cecilapp/Cecil/commit/c643e25f8fc4c0c82eed6937a90ca57ecb4a3b9d)
+
+#### [2.0.0-rc.22](https://github.com/Cecilapp/Cecil/compare/2.0.0-rc.21...2.0.0-rc.22)
+
+> 27 October 2017
+
+- Update docs [`#88`](https://github.com/Cecilapp/Cecil/pull/88)
+- Update docs [`#87`](https://github.com/Cecilapp/Cecil/pull/87)
+- Update lib to 1.7.15. [`bf3c6bb`](https://github.com/Cecilapp/Cecil/commit/bf3c6bb077a4acb4d71b82def16def24cb54ce2a)
 
 #### [2.0.0-rc.21](https://github.com/Cecilapp/Cecil/compare/2.0.0-rc.20...2.0.0-rc.21)
 
@@ -10134,8 +11370,18 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Update padraic/humbug_get_contents from 1.0.5 to 1.1.1 [`#79`](https://github.com/Cecilapp/Cecil/pull/79)
 - Add dependencies.yml for dependencies.io [`#73`](https://github.com/Cecilapp/Cecil/pull/73)
+- Updates dps. [`a63b9c1`](https://github.com/Cecilapp/Cecil/commit/a63b9c174e615b7e4e413f56275e67dbb9c05834)
+- Updates deps. [`758061f`](https://github.com/Cecilapp/Cecil/commit/758061f19f88c16c960f039d2266eaa879bef07d)
 - Switch to library 1.6.5. [`b44f5f3`](https://github.com/Cecilapp/Cecil/commit/b44f5f3fcbb6b38a2750a7bb532a28ec8d548a32)
 - Create initial dependencies.yml config [`77ac61d`](https://github.com/Cecilapp/Cecil/commit/77ac61d927b46fdc44e2fe48888c0fad91c1e526)
+- Update dependencies.yml [`0f86947`](https://github.com/Cecilapp/Cecil/commit/0f8694779b9591ce941d4e51bdeb8d3ff7bac3fa)
+- Update dependencies.yml [`ebfb634`](https://github.com/Cecilapp/Cecil/commit/ebfb6342fa848d255ebf15401b3480e1eb1f34bb)
+
+#### [2.0.0-rc.16](https://github.com/Cecilapp/Cecil/compare/2.0.0-rc.15...2.0.0-rc.16)
+
+> 20 September 2017
+
+- Update box.json [`#72`](https://github.com/Cecilapp/Cecil/pull/72)
 
 #### [2.0.0-rc.15](https://github.com/Cecilapp/Cecil/compare/2.0.0-rc.14...2.0.0-rc.15)
 
@@ -10143,7 +11389,11 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Switch to phpoole-library 1.6 [`#70`](https://github.com/Cecilapp/Cecil/pull/70)
 - Fix #64 [`#68`](https://github.com/Cecilapp/Cecil/pull/68)
+- Update docs [`#66`](https://github.com/Cecilapp/Cecil/pull/66)
 - Fix #64 (#68) [`#64`](https://github.com/Cecilapp/Cecil/issues/64) [`#64`](https://github.com/Cecilapp/Cecil/issues/64)
+- Update 4.Configuration.md [`f184882`](https://github.com/Cecilapp/Cecil/commit/f1848822bb2479d85985f40694e10437f9be6474)
+- Update 4.Configuration.md [`d3a7904`](https://github.com/Cecilapp/Cecil/commit/d3a790497a8316b35fde9ed59fcca6ac46a271da)
+- Update README.md [`fb14c84`](https://github.com/Cecilapp/Cecil/commit/fb14c8489858f7e5f70068804d20df9430d01451)
 
 #### [2.0.0-rc.14](https://github.com/Cecilapp/Cecil/compare/2.0.0-rc.13...2.0.0-rc.14)
 
@@ -10153,13 +11403,29 @@ All notable changes to this project will be documented in this file. Dates are d
 - Add editorconfig file. [`d135636`](https://github.com/Cecilapp/Cecil/commit/d1356363d28a6f200ba45f763187d14809583999)
 - Nop, bad idea for PHP 5.5. [`58823fd`](https://github.com/Cecilapp/Cecil/commit/58823fd36f28b39f77728e7b67181985285c4d35)
 - Fix serve router. [`116b276`](https://github.com/Cecilapp/Cecil/commit/116b2769cef19205273e537037acb2f8fd62d03c)
+- Update README.md [`31467d9`](https://github.com/Cecilapp/Cecil/commit/31467d9496e718c0de74b408db4ac7ef400f54a3)
+- Update README.md [`a5412cd`](https://github.com/Cecilapp/Cecil/commit/a5412cdd254a8787440870da13c2234ed9ab6b8c)
+
+#### [2.0.0-rc.13](https://github.com/Cecilapp/Cecil/compare/2.0.0-rc.12...2.0.0-rc.13)
+
+> 26 February 2017
+
+- Updates core lib version. [`d1f711e`](https://github.com/Cecilapp/Cecil/commit/d1f711ed86834bdd1be57cf0e7442fd5560ad0e2)
 
 #### [2.0.0-rc.12](https://github.com/Cecilapp/Cecil/compare/2.0.0-rc.11...2.0.0-rc.12)
 
 > 26 February 2017
 
+- Update SelfUpdate.php [`#63`](https://github.com/Cecilapp/Cecil/pull/63)
+- Update box.json [`#62`](https://github.com/Cecilapp/Cecil/pull/62)
 - Delete "layout" variable from docs pages. [`#59`](https://github.com/Cecilapp/Cecil/pull/59)
+- Update docs [`#58`](https://github.com/Cecilapp/Cecil/pull/58)
+- Update SelfUpdate.php (#63) [`#60`](https://github.com/Cecilapp/Cecil/issues/60)
+- Update 3.Layouts.md [`fc7efa5`](https://github.com/Cecilapp/Cecil/commit/fc7efa508d9e3dae64c1ecf0a3918bbf89f06a1e)
+- Update 1.Overview.md [`1547e28`](https://github.com/Cecilapp/Cecil/commit/1547e2816c71d3e16e6b96388b7259837f7061cb)
 - Add next link in documentation pages. [`da05aef`](https://github.com/Cecilapp/Cecil/commit/da05aef5f3b011fcb39d054f5b8db4ff7a2a783b)
+- Update 4.Configuration.md [`b5934b1`](https://github.com/Cecilapp/Cecil/commit/b5934b1b0df3c7088733d84377dc08788473c951)
+- Update 4.Configuration.md [`b6ba0c5`](https://github.com/Cecilapp/Cecil/commit/b6ba0c507160a40e6a44ca08e623372fa8b0ad9f)
 
 #### [2.0.0-rc.11](https://github.com/Cecilapp/Cecil/compare/2.0.0-rc.10...2.0.0-rc.11)
 
@@ -10175,8 +11441,11 @@ All notable changes to this project will be documented in this file. Dates are d
 - Docs repo [`#56`](https://github.com/Cecilapp/Cecil/pull/56)
 - Documentation [`#55`](https://github.com/Cecilapp/Cecil/pull/55)
 - Move to org [`#54`](https://github.com/Cecilapp/Cecil/pull/54)
+- Updates deps. [`6ac4f06`](https://github.com/Cecilapp/Cecil/commit/6ac4f06ef2deeefc024c91c783128628c939af6c)
 - Fix "getConfig()". [`eb65629`](https://github.com/Cecilapp/Cecil/commit/eb65629d1163cfb1089721efbd8dec69780dce9c)
 - Fix "getConfig()". [`348f133`](https://github.com/Cecilapp/Cecil/commit/348f13324c6462df7ef03c1a08533c0f5bcc4cbe)
+- Update composer.json [`f573726`](https://github.com/Cecilapp/Cecil/commit/f573726c218a5ba4c4d5f2e36381aa7429bba48a)
+- Update 1.Overview.md [`31c69ed`](https://github.com/Cecilapp/Cecil/commit/31c69edfe74b23a85a4353f6cb93d19b9aa276c9)
 - Add files via upload [`64594f0`](https://github.com/Cecilapp/Cecil/commit/64594f099168bdefd497d81eae84865642b8b37f)
 - Add files via upload [`64cf9e1`](https://github.com/Cecilapp/Cecil/commit/64cf9e13e828ad82758acacd31ea1774b484b4f5)
 - Delete phpoole.gif [`b36dca9`](https://github.com/Cecilapp/Cecil/commit/b36dca99d2bcb7ec48e058c272de5f00b4b0b39b)
@@ -10186,6 +11455,14 @@ All notable changes to this project will be documented in this file. Dates are d
 > 9 February 2017
 
 - Release 2.0.0 rc.9 [`#53`](https://github.com/Cecilapp/Cecil/pull/53)
+- Update deploy.sh [`#52`](https://github.com/Cecilapp/Cecil/issues/52)
+- Update to lib v1.4. [`d12fd8c`](https://github.com/Cecilapp/Cecil/commit/d12fd8c8977870739a3c0c7df9e4d240914ca8c9)
+- Update deploy.sh [`87ea060`](https://github.com/Cecilapp/Cecil/commit/87ea0601002d8024b95d14c6100ffe2a0f7c3c19)
+- Update LICENSE [`8f80629`](https://github.com/Cecilapp/Cecil/commit/8f80629d62fc0d011686d0731bcf06d2420722ce)
+- Update deploy.sh [`aa16f2b`](https://github.com/Cecilapp/Cecil/commit/aa16f2bd6d0954480b59c39a66b092b5b99a365b)
+- Update index.md [`43049db`](https://github.com/Cecilapp/Cecil/commit/43049db13dccbb0c95cffd4587cbb66b7e3ad428)
+- Updates link to documentation. [`190c1fe`](https://github.com/Cecilapp/Cecil/commit/190c1fe168a0c9962268cdccbdd576044c846fa0)
+- Update index.html.twig [`9c7b5d8`](https://github.com/Cecilapp/Cecil/commit/9c7b5d8d6cd615c17a000b2159aa80d9f8c7b8aa)
 
 #### [2.0.0-rc.8](https://github.com/Cecilapp/Cecil/compare/2.0.0-rc.7...2.0.0-rc.8)
 
@@ -10205,6 +11482,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Updating core lib and deps. [`a5647d5`](https://github.com/Cecilapp/Cecil/commit/a5647d587df4fd0770dd8ed331f0d009f5b9b2cc)
 - Updating core lib and deps. [`cd309f0`](https://github.com/Cecilapp/Cecil/commit/cd309f04f2c20c460b1fc803ddfeaed178284a04)
+- Updates gitignore. [`78472f5`](https://github.com/Cecilapp/Cecil/commit/78472f58998f0b63af12016e767503447603ee45)
 
 #### [2.0.0-rc.5](https://github.com/Cecilapp/Cecil/compare/2.0.0-rc.4...2.0.0-rc.5)
 
@@ -10218,13 +11496,17 @@ All notable changes to this project will be documented in this file. Dates are d
 > 1 August 2016
 
 - Applied fixes from StyleCI [`#48`](https://github.com/Cecilapp/Cecil/pull/48)
+- Updates packages. [`62befbd`](https://github.com/Cecilapp/Cecil/commit/62befbd3938f9a7b68a4e6ff3adec0c8837aa620)
+- Updates dependencies. [`5d73be9`](https://github.com/Cecilapp/Cecil/commit/5d73be998fda232390f5dbb4ca85fccec2b393ad)
 - Fixing openBrowser (Windows case). [`4158fc5`](https://github.com/Cecilapp/Cecil/commit/4158fc5a4c0b4f910c0816a1ac555742e84b0010)
 
 #### [2.0.0-rc.3](https://github.com/Cecilapp/Cecil/compare/2.0.0-rc.2...2.0.0-rc.3)
 
 > 21 July 2016
 
+- Update README.md [`1e5db31`](https://github.com/Cecilapp/Cecil/commit/1e5db31e4fd479cede3b222c9ca0c9795b54c572)
 - Fetch version from git repo (in case of Phar file). [`95ce8d5`](https://github.com/Cecilapp/Cecil/commit/95ce8d5d3d5a9c1202b05bced599edfe8e119c82)
+- Updates header comment. [`b0c8b97`](https://github.com/Cecilapp/Cecil/commit/b0c8b9769cd3751c57f21424aaec8500815631c6)
 
 #### [2.0.0-rc.2](https://github.com/Cecilapp/Cecil/compare/2.0.0-rc.1...2.0.0-rc.2)
 
@@ -10233,9 +11515,13 @@ All notable changes to this project will be documented in this file. Dates are d
 - Applied fixes from StyleCI [`#47`](https://github.com/Cecilapp/Cecil/pull/47)
 - Applied fixes from StyleCI [`#46`](https://github.com/Cecilapp/Cecil/pull/46)
 - Applied fixes from StyleCI [`#45`](https://github.com/Cecilapp/Cecil/pull/45)
+- Updates composer.lock. [`01463c8`](https://github.com/Cecilapp/Cecil/commit/01463c82e85794a452c988837a3e1412d7b351f4)
 - Code cleaning (Codacy). [`61b3087`](https://github.com/Cecilapp/Cecil/commit/61b3087e0f2f8ca98bc0af010e14a553576b890f)
 - Reoganizes Utils. [`f4c3fb5`](https://github.com/Cecilapp/Cecil/commit/f4c3fb5ce18aef27d31118fda15214daedca6d9c)
+- Updates packages. [`4ea4f63`](https://github.com/Cecilapp/Cecil/commit/4ea4f638efd0a5743aa63bb44172c739e87360b3)
 - Open browser on "serve" command. [`b07b38a`](https://github.com/Cecilapp/Cecil/commit/b07b38a1b82f45992d95ae1970982a9a5672a201)
+- Update .gitattributes [`134456c`](https://github.com/Cecilapp/Cecil/commit/134456c5b1f129aecf3920323d93970ae528cfa7)
+- Update deploy.sh [`541f3a8`](https://github.com/Cecilapp/Cecil/commit/541f3a8acd142f92ce0efd3a3348f98fba348546)
 - Removes Coveralls. [`278225b`](https://github.com/Cecilapp/Cecil/commit/278225b9d6cd78ddaca30c72ca6e9f69559280b7)
 - RC2 [`bc908dd`](https://github.com/Cecilapp/Cecil/commit/bc908dd6d07f933f0ee439afbe1c7a853ccd766a)
 - Disable banner for user commands. [`f0f9e6e`](https://github.com/Cecilapp/Cecil/commit/f0f9e6e53539422252e84c1fb9c0687f45e1267c)
@@ -10246,6 +11532,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Fixes #40. [`#40`](https://github.com/Cecilapp/Cecil/issues/40)
 - Should fixes #41. [`#41`](https://github.com/Cecilapp/Cecil/issues/41)
+- Update README.md [`26ce53e`](https://github.com/Cecilapp/Cecil/commit/26ce53efca73e958531cd1bd3c281f506b1d6d5c)
 - Prepares RC1. [`20445d4`](https://github.com/Cecilapp/Cecil/commit/20445d49939c690955b5af4bebbd55fc4c0ee484)
 
 #### [2.0.0-beta.5](https://github.com/Cecilapp/Cecil/compare/2.0.0-beta.4...2.0.0-beta.5)
@@ -10260,21 +11547,32 @@ All notable changes to this project will be documented in this file. Dates are d
 - Unit tests? [`27f0934`](https://github.com/Cecilapp/Cecil/commit/27f09348cc69f1673b32e793ddbabd1ec60f5cf0)
 - Revamps Server command. [`d842d01`](https://github.com/Cecilapp/Cecil/commit/d842d01f3094a3aae1840f36f53f6998e153ed15)
 - Auto deploy phar file? [`99816bb`](https://github.com/Cecilapp/Cecil/commit/99816bb0d9a48ba4ce93492709d4cd16b9bf92db)
+- Update .scrutinizer.yml [`cc7cc65`](https://github.com/Cecilapp/Cecil/commit/cc7cc65236bf0f1530529c6966c0d406b2a1c659)
 - Rollback handling of router and livereload script [`5d2d029`](https://github.com/Cecilapp/Cecil/commit/5d2d029b6baa5c1414fb9a9bd02c784fb67f5e00)
 - Create release with Travis? [`3b4d4a5`](https://github.com/Cecilapp/Cecil/commit/3b4d4a5f100827297c03953fd69f3b024366caa4)
 - Last updates? [`131d1f7`](https://github.com/Cecilapp/Cecil/commit/131d1f7bed6bccc64ebc2c1065968a92bb0f8cb5)
 - Testing travis post deploy. [`79b8a6a`](https://github.com/Cecilapp/Cecil/commit/79b8a6a88c4c048ddbf2474d563ffcfb96d3ff95)
+- Updates packages. [`bcaab82`](https://github.com/Cecilapp/Cecil/commit/bcaab82a4593a012fdb0d243232070d734b0f8e6)
 - Cleaning skeleton. [`3a9c5fa`](https://github.com/Cecilapp/Cecil/commit/3a9c5fae7a4f4b76788c2f92a4736bcfb02977a9)
+- Update deploy.sh [`dbd1656`](https://github.com/Cecilapp/Cecil/commit/dbd165662b0664ad47dbfff8cb7a892ef8c72268)
 - Cleaning Travis config (last test?). [`56f82d5`](https://github.com/Cecilapp/Cecil/commit/56f82d5d248c61336a8d67d3de0072e98c59ae2d)
 - fixing deploy script. [`751049d`](https://github.com/Cecilapp/Cecil/commit/751049d3fbf4e0fe2028d7cdc8963eddcb4d5ecb)
 - Box Phar compactor. [`73a4bdb`](https://github.com/Cecilapp/Cecil/commit/73a4bdbfa418a9948677e03a9b6b9e5ad19a0acb)
 - Changing isPhar function. [`ded852b`](https://github.com/Cecilapp/Cecil/commit/ded852b65092371a8380ce1bbe2b7533ca1f0f17)
 - Fixing Phar path. [`f8f9829`](https://github.com/Cecilapp/Cecil/commit/f8f9829e444055ddf00403701b138d0258a0e5c9)
+- Updates Box config. [`708b636`](https://github.com/Cecilapp/Cecil/commit/708b636baf4b01ff26fe7271d3d9263be17c835f)
+- Update .travis.yml [`32f1198`](https://github.com/Cecilapp/Cecil/commit/32f1198ffcdeaf308224f4810491372331e6fdbc)
+- Update .travis.yml [`1236fff`](https://github.com/Cecilapp/Cecil/commit/1236fff36ce31934675a5c50ba927a57feab7a30)
+- Update deploy.sh [`3cc0dba`](https://github.com/Cecilapp/Cecil/commit/3cc0dbae1139fdb3ba33c1c0f5567949c2137578)
 - Test bis. [`c9eb2f0`](https://github.com/Cecilapp/Cecil/commit/c9eb2f050408128e74a7036fed903f7cccdcfc5d)
 - Deploy on tag only. [`7ea9264`](https://github.com/Cecilapp/Cecil/commit/7ea9264f4a1d6100800583a11599bd2f5467dea0)
 - Fixing PHP min version. [`b529463`](https://github.com/Cecilapp/Cecil/commit/b5294639771a468b413fc2a990d46b950e433a6c)
+- Updates link to download Phar file. [`173bbee`](https://github.com/Cecilapp/Cecil/commit/173bbeeb3c87b37363d9804169f8b372adc6533e)
+- Updates Box config. [`3eb3a62`](https://github.com/Cecilapp/Cecil/commit/3eb3a621312b7253198610110a5de4963646bc69)
 - Fixing router. [`b82347b`](https://github.com/Cecilapp/Cecil/commit/b82347b7ad9ebeb5176f4bd1ef85fb1cf9bfb3f9)
+- Updates link to the documentation. [`e841388`](https://github.com/Cecilapp/Cecil/commit/e8413883377e0d5fef27dab6ee980f32eb3a7504)
 - Bump version. [`495b92d`](https://github.com/Cecilapp/Cecil/commit/495b92df3470f660282e65536cf15622c8c0c58f)
+- Update deploy.sh [`217b636`](https://github.com/Cecilapp/Cecil/commit/217b636562285d95fe50dcf6a4ac5a2749c07c6c)
 - Bump version. [`81900b2`](https://github.com/Cecilapp/Cecil/commit/81900b23f5a427131bd28f0f2ff705991f0ff7d5)
 - Delete .coveralls.yml [`b9922d7`](https://github.com/Cecilapp/Cecil/commit/b9922d7d973cbdc2986962a1f866022988395041)
 - Deletes the Coveralls badge... [`89f9fbf`](https://github.com/Cecilapp/Cecil/commit/89f9fbf215d7bb71e39f6ea4761971f9eb66172b)
@@ -10289,9 +11587,20 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Applied fixes from StyleCI [`#35`](https://github.com/Cecilapp/Cecil/pull/35)
 - Adds self-update command (requires PHP 5.6). [`c75dfe0`](https://github.com/Cecilapp/Cecil/commit/c75dfe0a576f49264fb70b960a5133458d37cfcd)
+- Updates packages. [`2a6147e`](https://github.com/Cecilapp/Cecil/commit/2a6147e774e0fa59dcd44115fe1b8394dccc6dd0)
+- Updated README.md [`343def1`](https://github.com/Cecilapp/Cecil/commit/343def15e5068438b1847fe9ba0da1a26f022f59)
+- Update LICENSE [`ed500a0`](https://github.com/Cecilapp/Cecil/commit/ed500a05a8a05478c5b4ac650dfd7c5d2540e83a)
+- Update README.md [`4196a33`](https://github.com/Cecilapp/Cecil/commit/4196a335c7ca2fe4cb2f89b60771468ba21b84ff)
 - Create a release of my fork of humbug_get_contents. [`e0c5a1c`](https://github.com/Cecilapp/Cecil/commit/e0c5a1c1d3fca2c950aa1675bc464e01a260ec48)
 - "Website" -&gt; "website." [`328aac2`](https://github.com/Cecilapp/Cecil/commit/328aac28d128a8d127bb8c82a18957351dcccdf4)
+- Updates Packages. [`d9f0f21`](https://github.com/Cecilapp/Cecil/commit/d9f0f21ae8103d35b170113260949e47ca3917a7)
+- Updates description. [`779f1d8`](https://github.com/Cecilapp/Cecil/commit/779f1d82f1521e6a74535c67dd54dea497828401)
+- Updates baseline. [`0ffba08`](https://github.com/Cecilapp/Cecil/commit/0ffba08a1a30233df42fda336f632123fd21d386)
+- Update README.md [`57bdc49`](https://github.com/Cecilapp/Cecil/commit/57bdc49bb64d17b364c66e72dc56633315919d3e)
+- Update README.md [`d60ec6e`](https://github.com/Cecilapp/Cecil/commit/d60ec6eff1355e23b2b03d2ab6bfc9a688a7a106)
 - Adding command line demo (GIF). [`414137a`](https://github.com/Cecilapp/Cecil/commit/414137a14ccc6c13f907d68cd97848861268af3c)
+- Update README.md [`5492c5c`](https://github.com/Cecilapp/Cecil/commit/5492c5ce2d69a4dbb4dfadb2d2f3ac0524466273)
+- Update LICENSE [`7384224`](https://github.com/Cecilapp/Cecil/commit/738422424f4bbef9e674a5de94ccf90ef839b202)
 - Bye bye PHP 5.5! o/ [`7f370fb`](https://github.com/Cecilapp/Cecil/commit/7f370fb8a7bd6de5eb95b7173eca12870b688214)
 - Replaces phpoole.gif. [`198315b`](https://github.com/Cecilapp/Cecil/commit/198315bbeec3beb9518f93ee3bf7e6107478c709)
 
@@ -10309,6 +11618,8 @@ All notable changes to this project will be documented in this file. Dates are d
 - Fixes #33. [`#33`](https://github.com/Cecilapp/Cecil/issues/33)
 - Trying to fixes #33. [`#33`](https://github.com/Cecilapp/Cecil/issues/33)
 - Fixes #32. [`#32`](https://github.com/Cecilapp/Cecil/issues/32)
+- Update README.md [`dcd8344`](https://github.com/Cecilapp/Cecil/commit/dcd834405eacba1058e0a3da435055c42397f74a)
+- Update .gitignore [`8466003`](https://github.com/Cecilapp/Cecil/commit/8466003fe764ef01ec958abd713975a91c5eabf1)
 - Delete phpoole-va3f0054.phar [`a620455`](https://github.com/Cecilapp/Cecil/commit/a62045539de74bbe57edf292e859ce1831fcd258)
 - Delete phpoole-v85f7f24.phar [`3a85870`](https://github.com/Cecilapp/Cecil/commit/3a8587049319b2e554a50270f678f7aacf467328)
 
@@ -10327,26 +11638,52 @@ All notable changes to this project will be documented in this file. Dates are d
 - Fixes #25. [`#25`](https://github.com/Cecilapp/Cecil/issues/25)
 - Fixes #22. [`#22`](https://github.com/Cecilapp/Cecil/issues/22)
 - v2 first commit! \o/ [`7dc108d`](https://github.com/Cecilapp/Cecil/commit/7dc108d3fe8ace47950fc6c113b29856b0072571)
+- Updates dependencies. [`76014ee`](https://github.com/Cecilapp/Cecil/commit/76014ee6149cc89060379596dd1dc3e86a7204e9)
 - Deletes test website. [`05acdfb`](https://github.com/Cecilapp/Cecil/commit/05acdfb2f58cf95291b692b13e123b1bb535688b)
 - Cleaning code. [`2777edc`](https://github.com/Cecilapp/Cecil/commit/2777edc5e3e32a56d8f5e7f2daefa3115cf32044)
 - Fixing Commands. [`2c7128b`](https://github.com/Cecilapp/Cecil/commit/2c7128b863145868a892811637017ac07c92111f)
+- Updates packages. [`d6cf071`](https://github.com/Cecilapp/Cecil/commit/d6cf0710c320dd64afb3fecbc7775d68605d5d23)
 - Adds command: "new" (create a default website). [`a14e867`](https://github.com/Cecilapp/Cecil/commit/a14e867b2e1b4cfad4bbf6fb4b6bb05a02d67b4d)
 - Rewrites bin file. [`6efa866`](https://github.com/Cecilapp/Cecil/commit/6efa8666fc4276722b063c46e2b9cc0b1d7fae2b)
 - New skeleton based on simple (https://siimple.github.io) [`b16ed23`](https://github.com/Cecilapp/Cecil/commit/b16ed23b9b8f9bb4bf1538d0068551e34a018cb9)
+- Update .travis.yml [`46cf4f9`](https://github.com/Cecilapp/Cecil/commit/46cf4f95a987a455bcab324a0cee817a04e87b69)
 - Filters Markdown files. [`6bec91a`](https://github.com/Cecilapp/Cecil/commit/6bec91a94c9023589181b93b6b75614dee0f4dea)
 - Rewrites bin script (again :-)) [`18d78fe`](https://github.com/Cecilapp/Cecil/commit/18d78fe4793ed1a5f2cfde64c186203cc722af04)
+- Updates packages. [`4d7bf12`](https://github.com/Cecilapp/Cecil/commit/4d7bf1276d3d1140f708fd43f1fa24c1c819c66e)
 - Adds specific messages callback. [`fac428a`](https://github.com/Cecilapp/Cecil/commit/fac428a109d2161e6cdc3bdaa03b0979a9072d37)
 - Prepares test suite. [`89b422c`](https://github.com/Cecilapp/Cecil/commit/89b422c9633e2bf6afaaacbeef68f1857014498c)
 - Filtering content files correctly. [`bea08ec`](https://github.com/Cecilapp/Cecil/commit/bea08ecfe4e56d99a4dd26a23bf1a9fde6103889)
+- Updates packages dependencies. [`a47d990`](https://github.com/Cecilapp/Cecil/commit/a47d990234d25f76e2205038d990f90a6739f396)
 - Create .travis.yml [`7cb9a78`](https://github.com/Cecilapp/Cecil/commit/7cb9a788df0ac7ea6ed91dd685917cc1c6392354)
 - Cleaning routes config. [`ddc60d1`](https://github.com/Cecilapp/Cecil/commit/ddc60d1c61968df6a278f6d875c0b233b6ce0dda)
+- Updates Phar package distribution. [`104be33`](https://github.com/Cecilapp/Cecil/commit/104be339bc9ef0a12608a249e10c5c7ae780ff09)
+- Updates dependencies versions. [`ef9e1fd`](https://github.com/Cecilapp/Cecil/commit/ef9e1fde3c20900b55d83e9fdcbbc643962dec6f)
 - Create .scrutinizer.yml [`1d874bf`](https://github.com/Cecilapp/Cecil/commit/1d874bf8ee317b0969d01f43f3fc50e6eefa729f)
+- Update README.md [`035e4a9`](https://github.com/Cecilapp/Cecil/commit/035e4a97288c5dc1939c00231810e96fc2709273)
+- Updates packages (phpoole-lib beta1). [`a3f0054`](https://github.com/Cecilapp/Cecil/commit/a3f0054799412c4e966250bc6511a02df6040695)
+- Update README.md [`0b1f870`](https://github.com/Cecilapp/Cecil/commit/0b1f8700946d21f3f1d1f76a1d0e1f4a9ee0d8b6)
+- Update README.md [`ddc08b9`](https://github.com/Cecilapp/Cecil/commit/ddc08b996e13f5682d60238fbfeb70123dd48944)
+- Update README.md [`640565a`](https://github.com/Cecilapp/Cecil/commit/640565a17b6ce2288aed4de90d40fd569f856e8e)
+- Update README.md [`faa5876`](https://github.com/Cecilapp/Cecil/commit/faa5876162ec590c1a4e9cda9597e949a28caf2c)
+- Update README.md [`fc0f6ff`](https://github.com/Cecilapp/Cecil/commit/fc0f6ff9201ef002aeb79cd8632979c90f65b957)
+- Update composer.json [`29547ff`](https://github.com/Cecilapp/Cecil/commit/29547ffc6b23aaf8fe709eb3529a3642da8899ef)
+- Update .gitattributes [`6918d91`](https://github.com/Cecilapp/Cecil/commit/6918d91e4e23e8f7ea69e63e87475f8c36c9c543)
+- Updates packages. [`1286ccb`](https://github.com/Cecilapp/Cecil/commit/1286ccbbb740172da7d9308353896909908fb6b8)
+- Updates composer.json. [`52192a6`](https://github.com/Cecilapp/Cecil/commit/52192a65b6ba91edea129d80093556fbdfd0a7a9)
 - Adds usage! :-) [`113f9ea`](https://github.com/Cecilapp/Cecil/commit/113f9eaf17ad2328001aa33a7ca0d8a558a84896)
+- Update composer.json [`114feb1`](https://github.com/Cecilapp/Cecil/commit/114feb127cadff3a74f9a16e15bb31318eb8ed5a)
 - Fixes "Text files should end with a newline character". [`3606fde`](https://github.com/Cecilapp/Cecil/commit/3606fde8fda974aeff397b6d8ce483a61ed08a86)
+- Update composer.json [`c2e6cbf`](https://github.com/Cecilapp/Cecil/commit/c2e6cbfd76a8b5dbbe4a8b9d907084313eb8146c)
+- Updates callback messages. [`7fc3423`](https://github.com/Cecilapp/Cecil/commit/7fc3423b0d7f484254bdae339a4054b930d585a3)
 - Adds .bat for Windows users. [`a2cfa91`](https://github.com/Cecilapp/Cecil/commit/a2cfa91de5fbe934b817cf5717569b18134546da)
 - Updating gitignore files. [`5dbfa75`](https://github.com/Cecilapp/Cecil/commit/5dbfa75edf27cac40520a6c49eef06715ecd700d)
+- Update README.md [`8d23a68`](https://github.com/Cecilapp/Cecil/commit/8d23a68045074d8be9e85c44ae46f8902581b11a)
 - Fixes version. [`de7734e`](https://github.com/Cecilapp/Cecil/commit/de7734e49211b19163bc2e8bd130e7327cbd6ac6)
+- Update README.md [`87f0cc2`](https://github.com/Cecilapp/Cecil/commit/87f0cc23c4a64725597eaa7025a2a3db86c10cb3)
+- Update README.md [`85f7f24`](https://github.com/Cecilapp/Cecil/commit/85f7f2472d83862944e9d83042ccaaaba31ab781)
+- Updates PHP dependence version. [`16257eb`](https://github.com/Cecilapp/Cecil/commit/16257eb628b3057cca474955223fcf545e500e60)
 - Fixes 27. [`9a8efb4`](https://github.com/Cecilapp/Cecil/commit/9a8efb490693b97e86fb327c279158687fa34dee)
+- Update composer.json [`353db28`](https://github.com/Cecilapp/Cecil/commit/353db28cf6634fad89e419d679723bbe8dd08b40)
 - Adds StyleCI badge. [`f6b52cc`](https://github.com/Cecilapp/Cecil/commit/f6b52ccebf24b5b13a1fdbae72164edf61c7ca0f)
 - Updating composer with PHPUnit. [`347a755`](https://github.com/Cecilapp/Cecil/commit/347a755fd7c3f47c572790a8a72c0f0756f073b4)
 - Adds beta1 Phar file. [`1a594bd`](https://github.com/Cecilapp/Cecil/commit/1a594bda3ab6d3624df8badca9341cd98266da20)
@@ -10358,6 +11695,7 @@ All notable changes to this project will be documented in this file. Dates are d
 
 - Add a Bitdeli Badge to README [`#5`](https://github.com/Cecilapp/Cecil/pull/5)
 - Enhance code and put gallery feature in a plugin [`2eec44e`](https://github.com/Cecilapp/Cecil/commit/2eec44e38702c030de1151bfb1e57d3a6f7304e0)
+- Update composer.lock [`6cec108`](https://github.com/Cecilapp/Cecil/commit/6cec108c12d96e2e31291c8e1ad597c73fef6b86)
 - Package names are required to be lowercase. [`8b11e0f`](https://github.com/Cecilapp/Cecil/commit/8b11e0f2d8f30a31c9eac8eefd6bd475250a822a)
 - Code cleaning and introduce gallery capabilities [`77e3ecf`](https://github.com/Cecilapp/Cecil/commit/77e3ecf8b3f7a200febd1457eb3a1fc7d45a905a)
 - Adds Box config file (phar builder) [`8428894`](https://github.com/Cecilapp/Cecil/commit/842889478eca356ca55a5b9bd34d728cc5a4016c)
@@ -10365,9 +11703,20 @@ All notable changes to this project will be documented in this file. Dates are d
 - Support current directory as phpoole website [`ff4635a`](https://github.com/Cecilapp/Cecil/commit/ff4635a7b5bb14ca4493c76efabef6f043dcd80c)
 - Disable default layout and content file creation [`c827101`](https://github.com/Cecilapp/Cecil/commit/c827101ab2c97a9916869e0deb21b410cab23a83)
 - Layout subpath config [`fb1285a`](https://github.com/Cecilapp/Cecil/commit/fb1285af1a602f8b5dd98c059d153cb611c2f47e)
+- Update composer.json [`3f5b374`](https://github.com/Cecilapp/Cecil/commit/3f5b374221913b36ddedd0ca29cdbfcfee922865)
+- Update README.md [`ed9ee01`](https://github.com/Cecilapp/Cecil/commit/ed9ee012e2c441867f754c1fcf2d4344863d2213)
+- Update composer.json [`b740863`](https://github.com/Cecilapp/Cecil/commit/b74086389b9711ae9cd5228574637be10ae99fd4)
+- Update composer.json [`86e5974`](https://github.com/Cecilapp/Cecil/commit/86e59743cfb30adc1e4cf85d80c91d63bdbac742)
 - Fix autoload in case of phar [`b047840`](https://github.com/Cecilapp/Cecil/commit/b047840f31373564d1902f6e6c5669235ee83175)
 - Add a Bitdeli badge to README [`9dfea5c`](https://github.com/Cecilapp/Cecil/commit/9dfea5c3751e4841984605b5a63ada3e89cdb2cb)
+- Update composer.json [`1e9a6d1`](https://github.com/Cecilapp/Cecil/commit/1e9a6d12b8bb97cdd062a4bd5aa6ed3ea25914e6)
+- Update composer.json [`025e475`](https://github.com/Cecilapp/Cecil/commit/025e475130a393214dea60521a4f9497ccb1a93a)
+- Update composer.json [`eb74d3d`](https://github.com/Cecilapp/Cecil/commit/eb74d3ded83235f5aeacd55a01f74379b43e921c)
+- Update composer.json [`4c4185e`](https://github.com/Cecilapp/Cecil/commit/4c4185e1cc4a5f5f30b2c50ea188dc33554d7499)
 - Package names are required to be lowercase. [`04f0c93`](https://github.com/Cecilapp/Cecil/commit/04f0c93925f5e589ce96091a77000ef27f48449b)
+- Update README.md [`4c1764c`](https://github.com/Cecilapp/Cecil/commit/4c1764cfc4cec97cb2df45240e4e5283728b6e57)
+- Update README.md [`3a2f1c1`](https://github.com/Cecilapp/Cecil/commit/3a2f1c172858d581a98aeed41552dce712ed9c7c)
+- Update composer.lock [`b97518e`](https://github.com/Cecilapp/Cecil/commit/b97518e91d8a87e62086f55faf06071bae9d8ee3)
 - Set a default timezone (UTC) [`5b1a7de`](https://github.com/Cecilapp/Cecil/commit/5b1a7defc6244b2aed49454b743ae24b43f4ba3f)
 
 #### 1.0.0-alpha.1
@@ -10390,23 +11739,33 @@ All notable changes to this project will be documented in this file. Dates are d
 - Revamps autoloading and first generating test [`58cd48b`](https://github.com/Cecilapp/Cecil/commit/58cd48bcc72baa7636ffdd0520d26c2847130537)
 - Delete posts, add pages collection [`4da8391`](https://github.com/Cecilapp/Cecil/commit/4da8391c4896ad4b2cde5a1cf9d49957e134a482)
 - Load config.ini + deploy option + copy assets [`2e48307`](https://github.com/Cecilapp/Cecil/commit/2e48307b1164684b505a5fc2a2bd00d9566e3261)
+- Update README.md [`8e8855e`](https://github.com/Cecilapp/Cecil/commit/8e8855e953a1d08d78c0a6dc493833e038e677ec)
 - Changes default layout building and MD parsing [`aa2030c`](https://github.com/Cecilapp/Cecil/commit/aa2030c0d53db620ad930b419cf4f867802576f9)
 - Code cleaning and plugin system improvment [`bb45e13`](https://github.com/Cecilapp/Cecil/commit/bb45e13ad5b16a921baeab4c0abe1430949c49f8)
 - PHPoole API in progress [`82e2c49`](https://github.com/Cecilapp/Cecil/commit/82e2c495a176474d531430b7bcfb8a985bf4e52a)
+- Update README.md [`842b9a2`](https://github.com/Cecilapp/Cecil/commit/842b9a2d6876835161d1af286cb7ba50b6a24d31)
 - Try to implement plugin system (based on events) [`7fa81fc`](https://github.com/Cecilapp/Cecil/commit/7fa81fc4ffddbbfef77379f75a0cc72fd18e5d5c)
 - Fixes the deploy option + some improvements [`e80126c`](https://github.com/Cecilapp/Cecil/commit/e80126cc2aca1cd5eacd924566ea0cdca11210be)
 - Enhances console messages and cURL errors handling [`e639d0e`](https://github.com/Cecilapp/Cecil/commit/e639d0e7ab0dd7e0d20bf6d4cc677d2cbb9d64da)
 - Adds a menu system, refactors generate process [`defb27b`](https://github.com/Cecilapp/Cecil/commit/defb27bdb70a85fc660f5009dd61a363fd4a4af0)
 - Markdown support + content front matter test [`4c5cdd6`](https://github.com/Cecilapp/Cecil/commit/4c5cdd69b92b2b4ec15de8fb81343ad9243ffc53)
 - Try Twitter Bootstrap as default layout [`227044b`](https://github.com/Cecilapp/Cecil/commit/227044b48778154c5eaadddcd67e1c4780f224c5)
+- Update README.md [`afd029e`](https://github.com/Cecilapp/Cecil/commit/afd029ed83c401cd4ca1d02e9676dac1cd812aa3)
+- Update README.md [`02cf759`](https://github.com/Cecilapp/Cecil/commit/02cf759e9da991f017eecdb4ebdf42506529e200)
+- Update README.md [`0e9ad3f`](https://github.com/Cecilapp/Cecil/commit/0e9ad3ffe6246f8834632745f33da63664d89315)
 - Try to implement "nav" menu [`bf5c632`](https://github.com/Cecilapp/Cecil/commit/bf5c632c7de43079cff9bbd4d1372ed2d337455a)
 - List pages as tree, sort nav menu [`5dd63d7`](https://github.com/Cecilapp/Cecil/commit/5dd63d7c2b510f822d875fa4b19b36f5c527c999)
 - Try Zend Console write line [`c74cca9`](https://github.com/Cecilapp/Cecil/commit/c74cca9a2b3011c21634e9d0964f536ed6c5e347)
+- Update README.md [`dd918b7`](https://github.com/Cecilapp/Cecil/commit/dd918b7b86b4ca08445f9242ab50f3e394cb6a02)
 - PHP built-in server router test [`a103266`](https://github.com/Cecilapp/Cecil/commit/a1032662226f5852e9d4aceb819e402042320a5d)
 - Fixe namespaces problems and plugins loading [`baeeb5e`](https://github.com/Cecilapp/Cecil/commit/baeeb5e6b3c44bc43a927f1d67af227eb0856ae4)
 - Option to list content pages [`ff977a4`](https://github.com/Cecilapp/Cecil/commit/ff977a4b4955e318ffaae6a1c74b9b222333cf38)
+- Update README.md [`6231748`](https://github.com/Cecilapp/Cecil/commit/62317482bb65a90955d18278548bf31025de61e8)
+- Update README.md [`902a2e5`](https://github.com/Cecilapp/Cecil/commit/902a2e59c1bdf4f756e80cb90d9a6cc76cec2142)
 - Delete Zend Loader dependencies [`752a295`](https://github.com/Cecilapp/Cecil/commit/752a295fac031afd04403ffad8ee905d6048a2ad)
+- Update README.md [`d0b0460`](https://github.com/Cecilapp/Cecil/commit/d0b04605d3f80f5b541ab4c106561f5036f9fa75)
 - Cleaning code and default layout [`26b5a12`](https://github.com/Cecilapp/Cecil/commit/26b5a12ad8faa942165c87f5a9e8ed66c46f0419)
+- Update README.md [`e9ae175`](https://github.com/Cecilapp/Cecil/commit/e9ae1755af6a768d6772f4348479ed2b81c45dbd)
 - PHP built-in server POC (on Windows) [`05dfa1a`](https://github.com/Cecilapp/Cecil/commit/05dfa1a0a3bf137ab2b20558d9c9501bc7c3b173)
 - Some fixes [`90140b7`](https://github.com/Cecilapp/Cecil/commit/90140b791d64de0e314afcdd8c60b657e92836fa)
 - Support file tree in content/pages [`79394b5`](https://github.com/Cecilapp/Cecil/commit/79394b571d73da6644e2262ee731638377314863)
@@ -10414,11 +11773,31 @@ All notable changes to this project will be documented in this file. Dates are d
 - Initial commit [`d599875`](https://github.com/Cecilapp/Cecil/commit/d59987540dd507160f49f69e68dbcc0396c72836)
 - Some OOP! :-P [`8827ede`](https://github.com/Cecilapp/Cecil/commit/8827ede3a734fc9767dc6b7364a0457778c3a799)
 - Create composer.json [`9567323`](https://github.com/Cecilapp/Cecil/commit/956732338a0144dc1e4dc24b214b22e06369fa4c)
+- Update README.md [`461568c`](https://github.com/Cecilapp/Cecil/commit/461568ce7ecf3c95794014bd5319de1eb45aa460)
+- Update README.md [`3a88024`](https://github.com/Cecilapp/Cecil/commit/3a880245e771ffc2523699408287fa54dcca8b43)
 - Fixe config function [`5d86c7d`](https://github.com/Cecilapp/Cecil/commit/5d86c7d3db2cd83426a49be456094c3954908087)
+- Update README.md [`59f3630`](https://github.com/Cecilapp/Cecil/commit/59f3630c9e6294cbf9c78c4b7dab6a9acdb3c3c2)
+- Update composer.lock [`b2d1589`](https://github.com/Cecilapp/Cecil/commit/b2d15896faa34d943a634507867eddd19221f89b)
 - Minors changes [`05b6219`](https://github.com/Cecilapp/Cecil/commit/05b621906024c73e3f4c94ce4e3205a9fcbc35de)
 - Introduce content "source" option [`0d8457a`](https://github.com/Cecilapp/Cecil/commit/0d8457aff8b163d5256629f2913a30af4856f572)
 - Some little fixes [`5a0916c`](https://github.com/Cecilapp/Cecil/commit/5a0916c83dddb4dcaaeafae890363f92ea9d8f22)
+- Update README.md [`73bcc4d`](https://github.com/Cecilapp/Cecil/commit/73bcc4d2772afeeccdc7f13b0a998c5fe30e4a21)
+- Update README.md [`38f8059`](https://github.com/Cecilapp/Cecil/commit/38f805978c5528dd7f5780dba79a9ab1ba17d053)
+- Update README.md [`3d1a1b2`](https://github.com/Cecilapp/Cecil/commit/3d1a1b26b448b69ccdc9bdc10fc73805e388948c)
+- Update composer.lock [`a89b439`](https://github.com/Cecilapp/Cecil/commit/a89b4396a08107b26e3abb183fec6e737bbfaa28)
+- Update README.md [`31faa0d`](https://github.com/Cecilapp/Cecil/commit/31faa0dd82f1aec1d8bdd46ce6d90bc33913ff82)
 - Adds base_url in Mardown predefs urls [`0695566`](https://github.com/Cecilapp/Cecil/commit/0695566370016040b6d9090b2a8e637396a31365)
+- Update .gitignore [`91f0300`](https://github.com/Cecilapp/Cecil/commit/91f0300678b27a69286a08ce41aa36bc3870fdcb)
 - Fixe config merging and assets dir copy [`7601101`](https://github.com/Cecilapp/Cecil/commit/760110121d4e542e717caa9ee9980692aa630d44)
 - Fixes default layout [`67504f7`](https://github.com/Cecilapp/Cecil/commit/67504f76dd0fcfe6039ed7dcadfbe6796295915d)
+- Update README.md [`01a0dba`](https://github.com/Cecilapp/Cecil/commit/01a0dbabe4b1a0d106d29d9c8757b16a64f2d41d)
+- Update README.md [`85db076`](https://github.com/Cecilapp/Cecil/commit/85db076eab181941a7f1278ef31ec079d7800266)
+- Update README.md [`60fc3fd`](https://github.com/Cecilapp/Cecil/commit/60fc3fd5cfdca0dadbf1a479e93ff2f04ed2dba7)
+- Update README.md [`8c3787a`](https://github.com/Cecilapp/Cecil/commit/8c3787ae6a3dc4956b811b30bb36297d913013ed)
+- Update README.md [`40ee29c`](https://github.com/Cecilapp/Cecil/commit/40ee29cbc6d136375ef0da885f2ccd23c2516ab4)
+- Update README.md [`9a65596`](https://github.com/Cecilapp/Cecil/commit/9a655966e74e2f766b14c784320944e462e65773)
+- Update composer.json [`3beeb83`](https://github.com/Cecilapp/Cecil/commit/3beeb83bdff923fb872c98e0746973c30f1b223b)
+- Update README.md [`f2da493`](https://github.com/Cecilapp/Cecil/commit/f2da4932560b7ed52252f43b862bb7104a7c9165)
+- Update README.md [`80b4e1c`](https://github.com/Cecilapp/Cecil/commit/80b4e1c7e2248fbcbeccaad027e920990e14ade2)
+- Update README.md [`5c66604`](https://github.com/Cecilapp/Cecil/commit/5c6660453a7a17ed69f0166b9824992990498c4f)
 - Exclude websites/* from repo [`dab3194`](https://github.com/Cecilapp/Cecil/commit/dab3194562ad9f1d07fa1a02d2a118b28edcaec4)
