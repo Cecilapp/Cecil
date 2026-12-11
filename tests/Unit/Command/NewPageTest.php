@@ -80,6 +80,17 @@ EOT);
         self::assertStringContainsString('model at', $this->tester->getDisplay());
     }
 
+    public function testSectionModelInSubfolder(): void
+    {
+        $this->fs->dumpFile($this->path('models/blog.md'), "---\ntitle: {{ title|yaml_encode }}\nsection: {{ section }}\n---\n");
+        $this->execute('blog/2026/my-post.md');
+
+        $frontmatter = $this->frontmatter('pages/blog/2026/my-post.md');
+        self::assertSame('My post', $frontmatter['title']);
+        self::assertSame('blog', $frontmatter['section']);
+        self::assertStringContainsString('"blog" model', $this->tester->getDisplay());
+    }
+
     public function testLegacyPlaceholdersAreDeprecated(): void
     {
         $this->fs->dumpFile($this->path('models/default.md'), "---\ntitle: \"%title%\"\ndate: %date%\n---\n");
