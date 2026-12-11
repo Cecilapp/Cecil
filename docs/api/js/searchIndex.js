@@ -286,6 +286,16 @@ Search.appendIndex(
             "summary": "Max\u0020length\u0020of\u0020a\u0020remote\u0020file\u0020name\u0020\u0028file\u0020systems\u0020limit\u0020is\u0020255\u0020characters\u0029.",
             "url": "classes/Cecil-Asset-Locator.html#constant_MAX_FILENAME_LENGTH"
         },                {
+            "fqsen": "\\Cecil\\Asset\\Locator\u003A\u003AMAX_PATH_LENGTH",
+            "name": "MAX_PATH_LENGTH",
+            "summary": "Max\u0020length\u0020of\u0020the\u0020relative\u0020path\u0020of\u0020a\u0020remote\u0020file.",
+            "url": "classes/Cecil-Asset-Locator.html#constant_MAX_PATH_LENGTH"
+        },                {
+            "fqsen": "\\Cecil\\Asset\\Locator\u003A\u003AMAX_EXTENSION_LENGTH",
+            "name": "MAX_EXTENSION_LENGTH",
+            "summary": "Max\u0020length\u0020of\u0020an\u0020extension\u0020kept\u0020in\u0020a\u0020shortened\u0020path.",
+            "url": "classes/Cecil-Asset-Locator.html#constant_MAX_EXTENSION_LENGTH"
+        },                {
             "fqsen": "\\Cecil\\Asset\\Locator\u003A\u003A\u0024builder",
             "name": "builder",
             "summary": "",
