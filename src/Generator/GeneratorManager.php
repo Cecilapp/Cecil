@@ -74,7 +74,6 @@ class GeneratorManager extends \SplPriorityQueue
         $total = $this->count();
 
         if ($total > 0) {
-            $this->top();
             while ($this->valid()) {
                 $count = $total - $this->key();
                 $countPagesAdded = $countPagesUpdated = $countPagesRemoved = 0;
