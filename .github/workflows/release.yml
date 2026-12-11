@@ -321,7 +321,7 @@ jobs:
         with:
           base-ref: ${{ needs.build.outputs.previous_release }}
           token: ${{ secrets.GITHUB_TOKEN }}
-          filter: (^[Uu]pdate|^Merge (pull request|branch))
+          filter: (^Update CHANGELOG|^Merge (pull request|branch))
       - name: Add changelog
         id: update_release
         uses: softprops/action-gh-release@v3
