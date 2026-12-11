@@ -31,8 +31,21 @@ use Cecil\Util;
  */
 class Locator
 {
-    /** Max length of a remote file name (file systems limit is 255 characters). */
+    /**
+     * Max length of a remote file name (file systems limit is 255 characters).
+     *
+     * @deprecated Use MAX_PATH_LENGTH instead: the whole path is now shortened.
+     */
     public const MAX_FILENAME_LENGTH = 200;
+
+    /**
+     * Max length of the relative path of a remote file.
+     * Keeps absolute paths (project, cache or output directory, thumbnails, fingerprint) under the 260 characters limit of Windows.
+     */
+    public const MAX_PATH_LENGTH = 100;
+
+    /** Max length of an extension kept in a shortened path. */
+    private const MAX_EXTENSION_LENGTH = 10;
 
     /** @var Builder */
     protected $builder;
@@ -131,20 +144,20 @@ class Locator
 
         $filePath = Util\Slugifier::slugify(\sprintf('%s%s%s%s', $host, self::sanitize($path), $query ? "-$query" : '', $query && $ext ? ".$ext" : ''));
 
-        // shortens too long file name (e.g.: long query string), as file systems limit it to 255 characters
-        $pos = strrpos($filePath, '/');
-        $dir = $pos === false ? '' : substr($filePath, 0, $pos + 1);
-        $name = $pos === false ? $filePath : substr($filePath, $pos + 1);
-        if (\strlen($name) > self::MAX_FILENAME_LENGTH) {
-            $ext = $ext ? '.' . Util\Slugifier::slugify($ext) : '';
-            if ($ext === '.' || !Util\Str::endsWith($name, $ext)) {
-                $ext = '';
-            }
-            $suffix = '-' . hash('xxh32', $url) . $ext;
-            $name = rtrim(substr($name, 0, self::MAX_FILENAME_LENGTH - \strlen($suffix)), '-') . $suffix;
+        if (\strlen($filePath) <= self::MAX_PATH_LENGTH) {
+            return $filePath;
         }
 
-        return $dir . $name;
+        // shortens too long path (e.g.: long query string or directories), keeping its start readable,
+        // and appends a hash of the URL to keep it unique and stable
+        $ext = $ext ? '.' . Util\Slugifier::slugify($ext) : '';
+        if ($ext === '.' || \strlen($ext) > self::MAX_EXTENSION_LENGTH + 1 || !Util\Str::endsWith($filePath, $ext)) {
+            $ext = '';
+        }
+        $suffix = '-' . hash('xxh64', $url) . $ext;
+        $start = substr($filePath, 0, \strlen($filePath) - \strlen($ext));
+
+        return rtrim(substr($start, 0, self::MAX_PATH_LENGTH - \strlen($suffix)), '-_./') . $suffix;
     }
 
     /**

@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [9.36.0](https://github.com/Cecilapp/Cecil/compare/9.35.1...9.36.0)
+
+> 11 December 2026
+
+- ci(changelog): only ignore changelog updates [`#2639`](https://github.com/Cecilapp/Cecil/pull/2639)
+- ci(release): only exclude changelog updates from release notes [`#2638`](https://github.com/Cecilapp/Cecil/pull/2638)
+- ci(release): keep security fix merges in release changelog [`#2637`](https://github.com/Cecilapp/Cecil/pull/2637)
+- Merge commit from fork [`3b82941`](https://github.com/Cecilapp/Cecil/commit/3b8294102935c3fa980aa0062e66f743028ab874)
+
 #### [9.35.1](https://github.com/Cecilapp/Cecil/compare/9.35.0...9.35.1)
 
 > 11 December 2026
