@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [9.36.2](https://github.com/Cecilapp/Cecil/compare/9.36.1...9.36.2)
+
+> 11 December 2026
+
+- fix(renderer): recompute asset filters on expired cache [`#2540`](https://github.com/Cecilapp/Cecil/pull/2540)
+- perf(builder): use constant-time asset deduplication [`#2496`](https://github.com/Cecilapp/Cecil/pull/2496)
+
 #### [9.36.1](https://github.com/Cecilapp/Cecil/compare/9.36.0...9.36.1)
 
 > 11 December 2026
