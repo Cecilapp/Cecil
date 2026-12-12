@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [9.38.0](https://github.com/Cecilapp/Cecil/compare/9.37.0...9.38.0)
+
+> 12 December 2026
+
+- feat(doctor:frontmatter): check the front matter against the schemas [`#2646`](https://github.com/Cecilapp/Cecil/pull/2646)
+
+#### [9.37.0](https://github.com/Cecilapp/Cecil/compare/9.36.2...9.37.0)
+
+> 12 December 2026
+
+- feat(new:page): add a --model option to use another model [`#2645`](https://github.com/Cecilapp/Cecil/pull/2645)
+- ci: profile only the main build test with Blackfire [`#2644`](https://github.com/Cecilapp/Cecil/pull/2644)
+- ci: run Dependabot auto-merge on pull_request event [`#2643`](https://github.com/Cecilapp/Cecil/pull/2643)
+
 #### [9.36.2](https://github.com/Cecilapp/Cecil/compare/9.36.1...9.36.2)
 
 > 11 December 2026
