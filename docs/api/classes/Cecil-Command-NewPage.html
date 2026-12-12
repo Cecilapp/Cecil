@@ -390,7 +390,14 @@ and whether to open the file in an editor after creation.</p>
     <span>
                                 &nbsp;: array{name: string, content: string}    </span>
 </dt>
-<dd>Finds the page model and returns its [name, content].</dd>
+<dd>Finds the page model of the section and returns its [name, content].</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/Cecil-Command-NewPage.html#method_getModel">getModel()</a>
+    <span>
+                                &nbsp;: array{name: string, content: string}    </span>
+</dt>
+<dd>Returns the [name, content] of the given model of the `models` directory (`event` or `event.md`).</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/Cecil-Command-NewPage.html#method_renderModel">renderModel()</a>
@@ -1026,7 +1033,7 @@ and whether to open the file in an editor after creation.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Command/NewPage.php"><a href="files/src-command-newpage.html"><abbr title="src/Command/NewPage.php">NewPage.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">85</span>
+    <span class="phpdocumentor-element-found-in__line">90</span>
 
     </aside>
 
@@ -1492,15 +1499,15 @@ and whether to open the file in an editor after creation.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Command/NewPage.php"><a href="files/src-command-newpage.html"><abbr title="src/Command/NewPage.php">NewPage.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">184</span>
+    <span class="phpdocumentor-element-found-in__line">191</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">Finds the page model and returns its [name, content].</p>
+        <p class="phpdocumentor-summary">Finds the page model of the section and returns its [name, content].</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">findModel</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$name</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array{name: string, content: string}</span></code>
+                    <span class="phpdocumentor-signature__name">findModel</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$section</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array{name: string, content: string}</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -1509,7 +1516,7 @@ and whether to open the file in an editor after creation.</p>
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$name</span>
+                <span class="phpdocumentor-argument-list__argument__name">$section</span>
                 : <span class="phpdocumentor-argument-list__argument__type">string</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
@@ -1547,6 +1554,69 @@ and whether to open the file in an editor after creation.</p>
             -private
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_getModel">
+        getModel()
+        <a href="classes/Cecil-Command-NewPage.html#method_getModel" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Command/NewPage.php"><a href="files/src-command-newpage.html"><abbr title="src/Command/NewPage.php">NewPage.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">228</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Returns the [name, content] of the given model of the `models` directory (`event` or `event.md`).</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">getModel</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$name</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array{name: string, content: string}</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$name</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_getModel_tags">
+        Tags
+        <a href="classes/Cecil-Command-NewPage.html#method_getModel_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                <span class="phpdocumentor-tag-link"><a href="classes/Cecil-Exception-RuntimeException.html"><abbr title="\Cecil\Exception\RuntimeException">RuntimeException</abbr></a></span>
+                                                                                    
+                                    </dd>
+                        </dl>
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array{name: string, content: string}</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_renderModel">
         renderModel()
         <a href="classes/Cecil-Command-NewPage.html#method_renderModel" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1555,7 +1625,7 @@ and whether to open the file in an editor after creation.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Command/NewPage.php"><a href="files/src-command-newpage.html"><abbr title="src/Command/NewPage.php">NewPage.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">224</span>
+    <span class="phpdocumentor-element-found-in__line">258</span>
 
     </aside>
 
@@ -1670,6 +1740,7 @@ and whether to open the file in an editor after creation.</p>
                                             <li class=""><a href="classes/Cecil-Command-AbstractCommand.html#method_locateConfigFile">locateConfigFile()</a></li>
                                             <li class=""><a href="classes/Cecil-Command-AbstractCommand.html#method_openEditor">openEditor()</a></li>
                                             <li class=""><a href="classes/Cecil-Command-NewPage.html#method_findModel">findModel()</a></li>
+                                            <li class=""><a href="classes/Cecil-Command-NewPage.html#method_getModel">getModel()</a></li>
                                             <li class=""><a href="classes/Cecil-Command-NewPage.html#method_renderModel">renderModel()</a></li>
                                     </ul>
             </li>
