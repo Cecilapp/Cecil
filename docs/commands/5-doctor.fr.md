@@ -2,7 +2,7 @@
 title: "doctor"
 description: "Diagnostiquer la configuration, le front matter, le SEO et les liens."
 date: 2026-03-27
-updated: 2026-10-19
+updated: 2026-12-12
 path: documentation/commandes/doctor
 -->
 # doctor
@@ -71,11 +71,11 @@ Help:
 
 ## doctor:frontmatter
 
-Valide la syntaxe du front matter des pages.
+Valide la syntaxe du front matter des pages, et ses variables avec les [schémas](../configuration/4-pages.fr.md#pages-schema) (le schéma interne des variables prédéfinies et `pages.schema`), comme le build (sauf si [`pages.validation`](../configuration/4-pages.fr.md#pages-validation) vaut `false`) : une page qui ne respecte pas son schéma est signalée comme une erreur, sans ligne, avec les messages de la validation.
 
 ```plaintext
 Description:
-  Validates pages front matter syntax
+  Validates pages front matter syntax and schemas
 
 Usage:
   doctor:frontmatter [options] [--] [<path>]
@@ -96,7 +96,8 @@ Options:
   -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
 
 Help:
-  The doctor:frontmatter command validates front matter syntax for pages.
+  The doctor:frontmatter command validates front matter syntax for pages,
+  and the front matter variables against the schemas (unless `pages.validation` is `false`).
 
     cecil.phar doctor:frontmatter
     cecil.phar doctor:frontmatter path/to/the/working/directory

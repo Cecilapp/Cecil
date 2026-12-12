@@ -2,7 +2,7 @@
 title: "Pages"
 description: "Dossier des pages, tri, pagination, chemins, corps, pages par défaut, générateurs, etc."
 date: 2026-03-27
-updated: 2026-12-04
+updated: 2026-12-12
 -->
 # Pages
 
@@ -151,6 +151,8 @@ Comportement lorsque le front matter d’une page ne respecte pas son [schéma](
 pages:
   validation: error
 ```
+
+Pour contrôler les pages avec leurs schémas sans construire le site, lancer [`cecil doctor:frontmatter`](../commands/5-doctor.fr.md#doctor-frontmatter).
 
 :::info
 Les [variables prédéfinies](../content/2-front-matter.fr.md#variables-predefinies) (`date`, `menu`, `schedule`, `output`, etc.) sont toujours contrôlées par un schéma interne, même sans `pages.schema`.

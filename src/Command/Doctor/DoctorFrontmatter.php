@@ -26,7 +26,8 @@ use Symfony\Component\Console\Output\OutputInterface;
  * Front matter doctor command.
  *
  * This command validates front matter syntax for all pages found in the
- * configured pages directory, using the configured front matter format.
+ * configured pages directory, using the configured front matter format,
+ * and the front matter variables against the schemas (`pages.schema`).
  */
 class DoctorFrontmatter extends AbstractCommand
 {
@@ -39,7 +40,7 @@ class DoctorFrontmatter extends AbstractCommand
         $this
             ->setName('doctor:frontmatter')
             ->setAliases(['doctor:fm'])
-            ->setDescription('Validates pages front matter syntax')
+            ->setDescription('Validates pages front matter syntax and schemas')
             ->setDefinition([
                 new InputArgument('path', InputArgument::OPTIONAL, 'Use the given path as working directory'),
                 new InputOption('config', 'c', InputOption::VALUE_REQUIRED, 'Set the path to an extra configuration file'),
@@ -47,7 +48,8 @@ class DoctorFrontmatter extends AbstractCommand
             ])
             ->setHelp(
                 <<<'EOF'
-The <info>%command.name%</> command validates front matter syntax for pages.
+The <info>%command.name%</> command validates front matter syntax for pages,
+and the front matter variables against the schemas (unless `pages.validation` is `false`).
 
   <info>%command.full_name%</>
   <info>%command.full_name% path/to/the/working/directory</>
@@ -87,6 +89,7 @@ EOF
                 ['Files without front matter', (string) $summary['files_without_frontmatter']],
                 ['Files with valid front matter', (string) $summary['valid_frontmatters']],
                 ['Errors in front matter', (string) $summary['invalid_frontmatters']],
+                ['Front matter not matching the schemas', (string) $summary['invalid_schemas']],
             ])
         ;
         $summaryTable->setStyle('box')->render();

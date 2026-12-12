@@ -473,6 +473,27 @@ class IntegrationCliTests extends IntegrationTests
         self::assertStringContainsString('│ 0', $output);
     }
 
+    public function testDoctorFrontmatterSchema(): void
+    {
+        exec('php ./bin/cecil new:site tests/demo --demo -n -f 2>&1', $output, $retval);
+        self::assertTrue($retval < 1);
+
+        // `menu` is a predefined variable, checked against the built-in schema
+        $invalidPage = Util::joinFile(__DIR__, 'demo', 'pages', 'invalid-schema.md');
+        file_put_contents($invalidPage, "---\ntitle: Invalid\nmenu: 42\n---\n\nBody\n");
+
+        $output = [];
+        exec('php ./bin/cecil doctor:frontmatter tests/demo 2>&1', $output, $retval);
+        $output = implode("\n", $output);
+        echo $output;
+
+        self::assertTrue($retval < 1);
+        self::assertStringContainsString('Front matter not matching the schemas', $output);
+        self::assertStringContainsString('invalid-schema.md', $output);
+        self::assertStringContainsString("The variable 'menu' expects to be", $output);
+        self::assertStringContainsString('1 error(s) found', $output);
+    }
+
     public function testServeBackgroundWithPidFile(): void
     {
         $this->markTestSkipped('Skipping serve background test because it is not reliable in CI environments');
