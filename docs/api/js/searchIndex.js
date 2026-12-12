@@ -976,6 +976,11 @@ Search.appendIndex(
             "summary": "Assets\u0020path\u0020collection.",
             "url": "classes/Cecil-Builder.html#property_assets"
         },                {
+            "fqsen": "\\Cecil\\Builder\u003A\u003A\u0024assetPathIndex",
+            "name": "assetPathIndex",
+            "summary": "Asset\u0020path\u0020index\u0020used\u0020to\u0020deduplicate\u0020entries\u0020in\u0020constant\u0020time.",
+            "url": "classes/Cecil-Builder.html#property_assetPathIndex"
+        },                {
             "fqsen": "\\Cecil\\Builder\u003A\u003A\u0024assetRegistry",
             "name": "assetRegistry",
             "summary": "In\u002Dmemory\u0020registry\u0020used\u0020to\u0020deduplicate\u0020asset\u0020objects\u0020during\u0020a\u0020build.",
@@ -3108,8 +3113,13 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Cecil\\Command\\NewPage\u003A\u003AfindModel\u0028\u0029",
             "name": "findModel",
-            "summary": "Finds\u0020the\u0020page\u0020model\u0020and\u0020returns\u0020its\u0020\u005Bname,\u0020content\u005D.",
+            "summary": "Finds\u0020the\u0020page\u0020model\u0020of\u0020the\u0020section\u0020and\u0020returns\u0020its\u0020\u005Bname,\u0020content\u005D.",
             "url": "classes/Cecil-Command-NewPage.html#method_findModel"
+        },                {
+            "fqsen": "\\Cecil\\Command\\NewPage\u003A\u003AgetModel\u0028\u0029",
+            "name": "getModel",
+            "summary": "Returns\u0020the\u0020\u005Bname,\u0020content\u005D\u0020of\u0020the\u0020given\u0020model\u0020of\u0020the\u0020\u0060models\u0060\u0020directory\u0020\u0028\u0060event\u0060\u0020or\u0020\u0060event.md\u0060\u0029.",
+            "url": "classes/Cecil-Command-NewPage.html#method_getModel"
         },                {
             "fqsen": "\\Cecil\\Command\\NewPage\u003A\u003ArenderModel\u0028\u0029",
             "name": "renderModel",

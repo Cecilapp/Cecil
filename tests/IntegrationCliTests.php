@@ -119,6 +119,14 @@ class IntegrationCliTests extends IntegrationTests
         $page = (string) file_get_contents(Util::joinFile(__DIR__, 'demo', 'pages', 'blog', 'my-post.md'));
         self::assertStringContainsString("title: 'My post'", $page);
         self::assertStringContainsString('section: blog', $page);
+        // another model than the one of the section
+        $fs->dumpFile(Util::joinFile(__DIR__, 'demo', 'models', 'event.md'), "---\ntitle: {{ title|yaml_encode }}\ntype: event\n---\n");
+        exec('php ./bin/cecil new:page tests/demo --name=blog/my-party.md --model=event -n', $output, $retval);
+        self::assertTrue($retval < 1);
+        self::assertStringContainsString('type: event', (string) file_get_contents(Util::joinFile(__DIR__, 'demo', 'pages', 'blog', 'my-party.md')));
+        exec('php ./bin/cecil new:page tests/demo --name=blog/lost.md --model=missing -n 2>&1', $output, $retval);
+        self::assertTrue($retval > 0);
+        self::assertFileDoesNotExist(Util::joinFile(__DIR__, 'demo', 'pages', 'blog', 'lost.md'));
         // an invalid model fails
         $fs->dumpFile(Util::joinFile(__DIR__, 'demo', 'models', 'default.md'), "---\ntitle: {{ unknown }}\n---\n");
         exec('php ./bin/cecil new:page tests/demo --name=broken.md -n 2>&1', $output, $retval);

@@ -2,7 +2,7 @@
 title: "new:page"
 description: "Create a new page, optionally from a model."
 date: 2020-12-19
-updated: 2026-12-01
+updated: 2026-12-12
 -->
 # new:page
 
@@ -24,6 +24,7 @@ Options:
       --name=NAME             Page path name
       --slugify|--no-slugify  Slugify file name (or disable --no-slugify)
   -p, --prefix                Prefix the file name with the current date (`YYYY-MM-DD`)
+      --model=MODEL           Use this model of the `models` directory instead of the one of the section
   -f, --force                 Override the file if already exist
   -o, --open                  Open editor automatically
       --editor=EDITOR         Editor to use with open option
@@ -47,6 +48,10 @@ Help:
 
     cecil.phar new:page --prefix
 
+  To create a new page from another model than the one of its section (e.g. `models/event.md`), run:
+
+    cecil.phar new:page --name=blog/my-party.md --model=event
+
   To create a new page and open it with an editor, run:
 
     cecil.phar new:page --open --editor=editor
@@ -64,6 +69,8 @@ You can define your own models for your new pages in the `models` directory:
 2. The model for root pages must be named `default.md`
 
 A page created in a section without a model uses the built-in model.
+
+To create a page from another model of the `models` directory, give its name with the `--model` option (e.g. `--model=event` for `models/event.md`): the page keeps its path and its section.
 
 A model is a [Twig](https://twig.symfony.com) template, rendered when the page is created. The following variables are available:
 

@@ -2,7 +2,7 @@
 title: "new:page"
 description: "Créer une nouvelle page, éventuellement à partir d’un modèle."
 date: 2026-03-27
-updated: 2026-12-01
+updated: 2026-12-12
 path: documentation/commandes/new-page
 -->
 # new:page
@@ -25,6 +25,7 @@ Options:
       --name=NAME             Page path name
       --slugify|--no-slugify  Slugify file name (or disable --no-slugify)
   -p, --prefix                Prefix the file name with the current date (`YYYY-MM-DD`)
+      --model=MODEL           Use this model of the `models` directory instead of the one of the section
   -f, --force                 Override the file if already exist
   -o, --open                  Open editor automatically
       --editor=EDITOR         Editor to use with open option
@@ -48,6 +49,10 @@ Help:
 
     cecil.phar new:page --prefix
 
+  To create a new page from another model than the one of its section (e.g. `models/event.md`), run:
+
+    cecil.phar new:page --name=blog/my-party.md --model=event
+
   To create a new page and open it with an editor, run:
 
     cecil.phar new:page --open --editor=editor
@@ -65,6 +70,8 @@ Vous pouvez définir vos propres modèles pour vos nouvelles pages dans le répe
 2. Le modèle des pages racine doit être nommé `default.md`
 
 Une page créée dans une section sans modèle utilise le modèle intégré.
+
+Pour créer une page à partir d’un autre modèle du répertoire `models`, indiquez son nom avec l’option `--model` (par exemple `--model=event` pour `models/event.md`) : la page garde son chemin et sa section.
 
 Un modèle est un template [Twig](https://twig.symfony.com), rendu lors de la création de la page. Les variables suivantes sont disponibles :
 

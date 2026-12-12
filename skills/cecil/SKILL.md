@@ -236,7 +236,7 @@ Create a page with (`-n` and `--name` in a non-interactive shell):
 php cecil.phar new:page --name=blog/my-post.md -n  # `--prefix` adds a date prefix, `--slugify` slugifies the name
 ```
 
-`new:page` uses a page model when it exists: `models/<section>.md` (e.g. `models/blog.md` for pages in `blog/`) or `models/default.md`, rendered with Twig: variables `{{ title }}`, `{{ date }}`, `{{ name }}`, `{{ section }}`, `{{ path }}` and `{{ site }}` (configuration), plus the `yaml_encode` and `slugify` filters (write `title: {{ title|yaml_encode }}` to keep the front matter valid). The legacy `%title%` and `%date%` placeholders still work but are deprecated. Pages can also be created directly as files in `pages/`.
+`new:page` uses a page model when it exists: `models/<section>.md` (e.g. `models/blog.md` for pages in `blog/`) or `models/default.md` (`--model=<name>` uses `models/<name>.md` instead), rendered with Twig: variables `{{ title }}`, `{{ date }}`, `{{ name }}`, `{{ section }}`, `{{ path }}` and `{{ site }}` (configuration), plus the `yaml_encode` and `slugify` filters (write `title: {{ title|yaml_encode }}` to keep the front matter valid). The legacy `%title%` and `%date%` placeholders still work but are deprecated. Pages can also be created directly as files in `pages/`.
 
 Then edit the generated file in `pages/`:
 
@@ -293,7 +293,7 @@ Output is generated in `_site/` directory.
 | Command                                    | Purpose                                                                                                     |
 |--------------------------------------------|-------------------------------------------------------------------------------------------------------------|
 | `php cecil.phar new:site`                  | Create a new website (`-n` non-interactive, `--demo` to add demo content, `--force`)                        |
-| `php cecil.phar new:page`                  | Create a new page (`--name`, `--prefix`, `--slugify`, `--force`, `--open`, `--editor`)                      |
+| `php cecil.phar new:page`                  | Create a new page (`--name`, `--prefix`, `--slugify`, `--model`, `--force`, `--open`, `--editor`)           |
 | `php cecil.phar new:extension`             | Create an extension skeleton (`--type`: generator, twig, postprocessor, subscriber or plugin; `--name`, `--namespace`, `--force`) |
 | `php cecil.phar build`                     | Build the static site (`--drafts`, `--optimize` / `--no-optimize`, `--baseurl`, `--output`, `--config`, `--page`, `--dry-run`, `--clear-cache[=<regex>]`, `--metrics`, `--show-pages`, `--render-subset`, `--notify`) |
 | `php cecil.phar serve`                     | Start local server on `http://localhost:8000` with live reload (`--drafts`, `--optimize`, `--config`, `--page`, `--clear-cache`, `--metrics`, `--open`/`-o`, `--host`, `--port`, `--no-watch`, `--timeout`, `--notify`, `--no-ignore-vcs`); no `--baseurl`, `--output` or `--dry-run` |
