@@ -4586,6 +4586,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Cecil-Doctor-FrontmatterDoctor.html#method_diagnose"
         },                {
+            "fqsen": "\\Cecil\\Doctor\\FrontmatterDoctor\u003A\u003AcollectSchemaError\u0028\u0029",
+            "name": "collectSchemaError",
+            "summary": "Validates\u0020the\u0020variables\u0020of\u0020a\u0020front\u0020matter\u0020against\u0020the\u0020schemas,\u0020with\u0020the\u0020section\u0020and\u0020the\u0020key\u0020of\u0020the\u0020page\ncomputed\u0020as\u0020in\u0020the\u0020build\u0020\u0028the\u0020page\u0020is\u0020created\u0020from\u0020its\u0020file,\u0020as\u0020by\u0020the\u0020\u0060Create\u0060\u0020step\u0029.",
+            "url": "classes/Cecil-Doctor-FrontmatterDoctor.html#method_collectSchemaError"
+        },                {
             "fqsen": "\\Cecil\\Doctor\\FrontmatterDoctor\u003A\u003AcollectFrontmatterErrors\u0028\u0029",
             "name": "collectFrontmatterErrors",
             "summary": "",

@@ -185,13 +185,16 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Doctor/FrontmatterDoctor.php"><a href="files/src-doctor-frontmatterdoctor.html"><abbr title="src/Doctor/FrontmatterDoctor.php">FrontmatterDoctor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">27</span>
+    <span class="phpdocumentor-element-found-in__line">32</span>
 
     </aside>
 
             <p class="phpdocumentor-summary">Front matter diagnosis domain service.</p>
 
 
+    <section class="phpdocumentor-description"><p>Checks the syntax of the front matter of each page, then (unless <code class="prettyprint">pages.validation</code> is <code class="prettyprint">false</code>)
+its variables against the built-in schema and the user schemas (<code class="prettyprint">pages.schema</code>), as the build does.</p>
+</section>
 
 
 
@@ -234,7 +237,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Cecil-Doctor-FrontmatterDoctor.html#method_diagnose">diagnose()</a>
     <span>
-                                &nbsp;: array{summary: array{files_scanned: int, files_with_frontmatter: int, valid_frontmatters: int, invalid_frontmatters: int, files_without_frontmatter: int}, findings: array<int,array{file: string, file_absolute: string, line: int|null, status: string, details: string}>}    </span>
+                                &nbsp;: array{summary: array{files_scanned: int, files_with_frontmatter: int, valid_frontmatters: int, invalid_frontmatters: int, files_without_frontmatter: int, invalid_schemas: int}, findings: array<int,array{file: string, file_absolute: string, line: int|null, status: string, details: string}>}    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
@@ -242,6 +245,14 @@
     <span>
                                 &nbsp;: array&lt;int, array{line: int|null, details: string}&gt;    </span>
 </dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/Cecil-Doctor-FrontmatterDoctor.html#method_collectSchemaError">collectSchemaError()</a>
+    <span>
+                                &nbsp;: string|null    </span>
+</dt>
+<dd>Validates the variables of a front matter against the schemas, with the section and the key of the page
+computed as in the build (the page is created from its file, as by the `Create` step).</dd>
 
     </dl>
 
@@ -264,7 +275,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Doctor/FrontmatterDoctor.php"><a href="files/src-doctor-frontmatterdoctor.html"><abbr title="src/Doctor/FrontmatterDoctor.php">FrontmatterDoctor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">29</span>
+    <span class="phpdocumentor-element-found-in__line">34</span>
 
     </aside>
 
@@ -308,14 +319,14 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Doctor/FrontmatterDoctor.php"><a href="files/src-doctor-frontmatterdoctor.html"><abbr title="src/Doctor/FrontmatterDoctor.php">FrontmatterDoctor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">39</span>
+    <span class="phpdocumentor-element-found-in__line">44</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">diagnose</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Cecil-Builder.html"><abbr title="\Cecil\Builder">Builder</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$builder</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array{page?: string}&nbsp;</span><span class="phpdocumentor-signature__argument__name">$options</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array{summary: array{files_scanned: int, files_with_frontmatter: int, valid_frontmatters: int, invalid_frontmatters: int, files_without_frontmatter: int}, findings: array<int,array{file: string, file_absolute: string, line: int|null, status: string, details: string}>}</span></code>
+                    <span class="phpdocumentor-signature__name">diagnose</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Cecil-Builder.html"><abbr title="\Cecil\Builder">Builder</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$builder</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array{page?: string}&nbsp;</span><span class="phpdocumentor-signature__argument__name">$options</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array{summary: array{files_scanned: int, files_with_frontmatter: int, valid_frontmatters: int, invalid_frontmatters: int, files_without_frontmatter: int, invalid_schemas: int}, findings: array<int,array{file: string, file_absolute: string, line: int|null, status: string, details: string}>}</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -345,7 +356,7 @@
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array{summary: array{files_scanned: int, files_with_frontmatter: int, valid_frontmatters: int, invalid_frontmatters: int, files_without_frontmatter: int}, findings: array<int,array{file: string, file_absolute: string, line: int|null, status: string, details: string}>}</span>
+        <span class="phpdocumentor-signature__response_type">array{summary: array{files_scanned: int, files_with_frontmatter: int, valid_frontmatters: int, invalid_frontmatters: int, files_without_frontmatter: int, invalid_schemas: int}, findings: array<int,array{file: string, file_absolute: string, line: int|null, status: string, details: string}>}</span>
             </section>
 
 </article>
@@ -363,7 +374,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Doctor/FrontmatterDoctor.php"><a href="files/src-doctor-frontmatterdoctor.html"><abbr title="src/Doctor/FrontmatterDoctor.php">FrontmatterDoctor.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">136</span>
+    <span class="phpdocumentor-element-found-in__line">180</span>
 
     </aside>
 
@@ -411,6 +422,86 @@
             </section>
 
 </article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_collectSchemaError">
+        collectSchemaError()
+        <a href="classes/Cecil-Doctor-FrontmatterDoctor.html#method_collectSchemaError" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Doctor/FrontmatterDoctor.php"><a href="files/src-doctor-frontmatterdoctor.html"><abbr title="src/Doctor/FrontmatterDoctor.php">FrontmatterDoctor.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">166</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Validates the variables of a front matter against the schemas, with the section and the key of the page
+computed as in the build (the page is created from its file, as by the `Create` step).</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">collectSchemaError</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Cecil-Collection-Page-Schema.html"><abbr title="\Cecil\Collection\Page\Schema">Schema</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$schema</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/Cecil-Converter-ConverterInterface.html"><abbr title="\Cecil\Converter\ConverterInterface">ConverterInterface</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$converter</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/Cecil-Collection-Page-Page.html"><abbr title="\Cecil\Collection\Page\Page">Page</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$page</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$frontmatter</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$format</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string|null</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>Returns the message(s) of the validation (one per line), or <code class="prettyprint">null</code> if the variables are valid.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$schema</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Cecil-Collection-Page-Schema.html"><abbr title="\Cecil\Collection\Page\Schema">Schema</abbr></a></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$converter</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Cecil-Converter-ConverterInterface.html"><abbr title="\Cecil\Converter\ConverterInterface">ConverterInterface</abbr></a></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$page</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Cecil-Collection-Page-Page.html"><abbr title="\Cecil\Collection\Page\Page">Page</abbr></a></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$frontmatter</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$format</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string|null</span>
+            </section>
+
+</article>
             </section>
 
         
@@ -442,6 +533,7 @@
                 <ul class="phpdocumentor-list -clean">
                                             <li class=""><a href="classes/Cecil-Doctor-FrontmatterDoctor.html#method_diagnose">diagnose()</a></li>
                                             <li class=""><a href="classes/Cecil-Doctor-FrontmatterDoctor.html#method_collectFrontmatterErrors">collectFrontmatterErrors()</a></li>
+                                            <li class=""><a href="classes/Cecil-Doctor-FrontmatterDoctor.html#method_collectSchemaError">collectSchemaError()</a></li>
                                     </ul>
             </li>
                     </ul>
