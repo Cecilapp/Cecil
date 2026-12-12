@@ -2,7 +2,7 @@
 title: "Pages"
 description: "Pages directory, sorting, pagination, paths, body, default pages, generators, etc."
 date: 2021-05-07
-updated: 2026-12-04
+updated: 2026-12-12
 -->
 # Pages
 
@@ -151,6 +151,8 @@ Behavior when the front matter of a page does not match its [schema](#pages-sche
 pages:
   validation: error
 ```
+
+To check the pages against their schemas without building the site, run [`cecil doctor:frontmatter`](../commands/5-doctor.md#doctor-frontmatter).
 
 :::info
 The [predefined variables](../content/2-front-matter.md#predefined-variables) (`date`, `menu`, `schedule`, `output`, etc.) are always checked against a built-in schema, even without `pages.schema`.

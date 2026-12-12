@@ -48,8 +48,79 @@ class FrontmatterDoctorTest extends TestCase
             'valid_frontmatters' => 0,
             'invalid_frontmatters' => 0,
             'files_without_frontmatter' => 0,
+            'invalid_schemas' => 0,
         ], $report['summary']);
         self::assertSame([], $report['findings']);
+    }
+
+    public function testFrontmatterIsCheckedAgainstTheSchemas(): void
+    {
+        $this->page('blog/valid.md', "---\ntitle: Valid\nauthor: Jane\n---\nBody");
+        $this->page('blog/invalid.md', "---\ntitle: Invalid\nauthor: 42\nstatus: wrong\n---\nBody");
+        // the schema of a section does not apply to its index, which has its own key
+        $this->page('blog/index.md', "---\ntitle: Blog\n---\nBody");
+        $this->page('about.md', "---\ntitle: About\n---\nBody");
+        $this->page('cv.fr.md', "---\ntitle: CV\n---\nBody");
+        // the built-in schema of the predefined variables is always checked
+        $this->page('menu.md', "---\nmenu: 42\n---\nBody");
+        $this->page('no-frontmatter.md', 'Just a body');
+
+        $report = (new FrontmatterDoctor())->diagnose($this->builder(['pages' => ['schema' => [
+            'blog' => [
+                'author' => ['type' => 'string', 'required' => true],
+                'status' => ['type' => 'string', 'enum' => ['draft', 'review']],
+            ],
+            'cv' => ['skills' => ['type' => 'list', 'required' => true]],
+        ]]]));
+
+        self::assertSame(7, $report['summary']['files_scanned']);
+        self::assertSame(6, $report['summary']['files_with_frontmatter']);
+        self::assertSame(3, $report['summary']['valid_frontmatters']);
+        self::assertSame(3, $report['summary']['invalid_frontmatters']);
+        self::assertSame(3, $report['summary']['invalid_schemas']);
+
+        $findings = array_column($report['findings'], null, 'file');
+        ksort($findings);
+        self::assertSame(['blog' . DIRECTORY_SEPARATOR . 'invalid.md', 'cv.fr.md', 'menu.md'], array_keys($findings));
+        foreach ($findings as $finding) {
+            self::assertNull($finding['line']);
+            self::assertSame('error', $finding['status']);
+        }
+        // several violations of one page are reported in one finding, one per line
+        $details = explode("\n", $findings['blog' . DIRECTORY_SEPARATOR . 'invalid.md']['details']);
+        self::assertCount(2, $details);
+        self::assertStringContainsString("'author'", $details[0]);
+        self::assertStringContainsString("'status'", $details[1]);
+        self::assertStringContainsString("'skills'", $findings['cv.fr.md']['details']);
+        self::assertStringContainsString("'menu'", $findings['menu.md']['details']);
+    }
+
+    public function testSchemasAreNotCheckedWhenValidationIsDisabled(): void
+    {
+        $this->page('blog/post.md', "---\ntitle: Post\n---\nBody");
+
+        $report = (new FrontmatterDoctor())->diagnose($this->builder(['pages' => [
+            'validation' => false,
+            'schema' => ['blog' => ['author' => ['type' => 'string', 'required' => true]]],
+        ]]));
+
+        self::assertSame(1, $report['summary']['valid_frontmatters']);
+        self::assertSame(0, $report['summary']['invalid_frontmatters']);
+        self::assertSame(0, $report['summary']['invalid_schemas']);
+        self::assertSame([], $report['findings']);
+    }
+
+    public function testSchemasAreCheckedInWarningMode(): void
+    {
+        $this->page('blog/post.md', "---\ntitle: Post\n---\nBody");
+
+        $report = (new FrontmatterDoctor())->diagnose($this->builder(['pages' => [
+            'validation' => 'warning',
+            'schema' => ['blog' => ['author' => ['type' => 'string', 'required' => true]]],
+        ]]));
+
+        self::assertSame(1, $report['summary']['invalid_schemas']);
+        self::assertSame('error', $report['findings'][0]['status']);
     }
 
     public function testValidMissingAndInvalidYamlFrontmatters(): void

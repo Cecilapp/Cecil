@@ -2,7 +2,7 @@
 title: "Commandes"
 description: "Référence des commandes et options de la CLI de Cecil."
 date: 2026-03-27
-updated: 2026-12-04
+updated: 2026-12-12
 weight: 6
 sortby: weight
 path: documentation/commandes
@@ -31,7 +31,7 @@ Available commands:
   clear:temporary            [clear:tmp] Removes temporary directory
  doctor
   doctor:cache               Shows cache status
-  doctor:frontmatter         [doctor:fm] Validates pages front matter syntax
+  doctor:frontmatter         [doctor:fm] Validates pages front matter syntax and schemas
   doctor:links               Checks internal and external links of the rendered pages
   doctor:seo                 Audits rendered HTML pages for common SEO issues
  new
