@@ -49,6 +49,7 @@ class NewPage extends AbstractCommand
                 new InputOption('name', null, InputOption::VALUE_REQUIRED, 'Page path name'),
                 new InputOption('slugify', null, InputOption::VALUE_NEGATABLE, 'Slugify file name (or disable --no-slugify)'),
                 new InputOption('prefix', 'p', InputOption::VALUE_NONE, 'Prefix the file name with the current date (`YYYY-MM-DD`)'),
+                new InputOption('model', null, InputOption::VALUE_REQUIRED, 'Use this model of the `models` directory instead of the one of the section'),
                 new InputOption('force', 'f', InputOption::VALUE_NONE, 'Override the file if already exist'),
                 new InputOption('open', 'o', InputOption::VALUE_NONE, 'Open editor automatically'),
                 new InputOption('editor', null, InputOption::VALUE_REQUIRED, 'Editor to use with open option'),
@@ -65,6 +66,10 @@ If you run this command without any options, it will ask you for the page name a
 To create a new page with a <comment>date prefix</comment> (e.g. `YYYY-MM-DD`), run:
 
   <info>%command.full_name% --prefix</>
+
+To create a new page from <comment>another model</comment> than the one of its section (e.g. `models/event.md`), run:
+
+  <info>%command.full_name% --name=blog/my-party.md --model=event</>
 
 To create a new page and open it with an <comment>editor</comment>, run:
 
@@ -88,6 +93,7 @@ EOF
         $name = (string) $input->getOption('name');
         $slugify = $input->getOption('slugify');
         $prefix = (bool) $input->getOption('prefix');
+        $modelName = $input->getOption('model');
         $force = (bool) $input->getOption('force');
         $open = (bool) $input->getOption('open');
         $editor = $input->getOption('editor');
@@ -140,7 +146,7 @@ EOF
             }
             // creates a new file
             $section = (string) strstr(str_replace('\\', '/', $dirname) . '/', '/', true);
-            $model = $this->findModel($section);
+            $model = $modelName !== null ? $this->getModel((string) $modelName) : $this->findModel($section);
             $fileContent = $this->renderModel($model, [
                 'title'   => $title,
                 'date'    => $date,
@@ -205,6 +211,33 @@ published: true
 _Your content here_
 
 EOT;
+
+        return [
+            'name'    => $name,
+            'content' => $content,
+        ];
+    }
+
+    /**
+     * Returns the [name, content] of the given model of the `models` directory (`event` or `event.md`).
+     *
+     * @return array{name: string, content: string}
+     *
+     * @throws RuntimeException
+     */
+    private function getModel(string $name): array
+    {
+        $name = (string) preg_replace('/\.md$/', '', $name);
+        if ($name === '' || preg_match('#[/\\\\]#', $name) || str_starts_with($name, '.')) {
+            throw new RuntimeException(\sprintf('Invalid model name "%s".', $name));
+        }
+        $model = Util::joinFile($this->getPath(), 'models', "$name.md");
+        if (!file_exists($model)) {
+            throw new RuntimeException(\sprintf('The "%s" model does not exist (%s).', $name, $model));
+        }
+        if (false === $content = Util\File::fileGetContents($model)) {
+            throw new RuntimeException(\sprintf('Unable to read model file "%s".', $model));
+        }
 
         return [
             'name'    => $name,

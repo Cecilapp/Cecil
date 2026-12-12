@@ -91,6 +91,40 @@ EOT);
         self::assertStringContainsString('"blog" model', $this->tester->getDisplay());
     }
 
+    public function testGivenModel(): void
+    {
+        $this->fs->dumpFile($this->path('models/blog.md'), "---\ntitle: {{ title|yaml_encode }}\ntype: post\n---\n");
+        $this->fs->dumpFile($this->path('models/event.md'), "---\ntitle: {{ title|yaml_encode }}\nsection: {{ section }}\ntype: event\n---\n");
+        $this->execute('blog/my-party.md', ['--model' => 'event']);
+
+        $frontmatter = $this->frontmatter('pages/blog/my-party.md');
+        self::assertSame('My party', $frontmatter['title']);
+        self::assertSame('blog', $frontmatter['section']);
+        self::assertSame('event', $frontmatter['type']);
+        self::assertStringContainsString('"event" model', $this->tester->getDisplay());
+
+        $this->execute('blog/other-party.md', ['--model' => 'event.md']);
+        self::assertSame('event', $this->frontmatter('pages/blog/other-party.md')['type']);
+    }
+
+    public function testUnknownGivenModelFails(): void
+    {
+        foreach (['missing', '../cecil', '.hidden'] as $model) {
+            try {
+                $this->tester->execute(
+                    ['path' => $this->tmpDir, '--name' => 'page.md', '--model' => $model],
+                    ['interactive' => false, 'verbosity' => OutputInterface::VERBOSITY_DEBUG]
+                );
+                self::fail('A RuntimeException should have been thrown.');
+            } catch (RuntimeException $e) {
+                self::assertMatchesRegularExpression('/does not exist|Invalid model name/', $e->getMessage());
+            } finally {
+                putenv('CECIL_DEBUG');
+            }
+        }
+        self::assertFileDoesNotExist($this->path('pages/page.md'));
+    }
+
     public function testLegacyPlaceholdersAreDeprecated(): void
     {
         $this->fs->dumpFile($this->path('models/default.md'), "---\ntitle: \"%title%\"\ndate: %date%\n---\n");
