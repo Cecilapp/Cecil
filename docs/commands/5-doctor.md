@@ -2,7 +2,7 @@
 title: "doctor"
 description: "Diagnose the configuration, front matter, SEO and links."
 date: 2020-12-19
-updated: 2026-12-12
+updated: 2026-12-14
 -->
 # doctor
 
@@ -40,6 +40,8 @@ Help:
 
     cecil.phar doctor --config=config.yml
 ```
+
+Each check has a status: `OK`, `WARN` (warning), `FAIL` (error) or `INFO`. `INFO` is informative only and is not counted as a problem: it is used for the optional directories (data, assets and static) when they don't exist. If the path of an optional directory is configured (e.g. `data.dir`) and the directory doesn't exist, a warning is reported instead.
 
 ## doctor:cache
 

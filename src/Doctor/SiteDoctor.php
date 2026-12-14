@@ -60,9 +60,27 @@ class SiteDoctor
         $this->addCheck($checks, 'Canonical URL mode', !$config->isEnabled('canonicalurl') || $baseUrlValid, $config->isEnabled('canonicalurl') ? 'Enabled (base URL is valid)' : 'Disabled', 'Enabled but base URL is missing or invalid', 'error', $warnings, $errors);
 
         $this->addCheck($checks, 'Pages directory', is_dir($config->getPagesPath()), 'Found', 'Missing', 'warning', $warnings, $errors);
-        $this->addCheck($checks, 'Data directory', is_dir($config->getDataPath()), 'Found', 'Missing (optional)', 'warning', $warnings, $errors);
-        $this->addCheck($checks, 'Assets directory', is_dir($config->getAssetsPath()), 'Found', 'Missing (optional)', 'warning', $warnings, $errors);
-        $this->addCheck($checks, 'Static directory', is_dir($config->getStaticPath()), 'Found', 'Missing (optional)', 'warning', $warnings, $errors);
+        $defaultConfig = new Config();
+        foreach (
+            [
+                'Data directory'   => ['data.dir', $config->getDataPath()],
+                'Assets directory' => ['assets.dir', $config->getAssetsPath()],
+                'Static directory' => ['static.dir', $config->getStaticPath()],
+            ] as $label => [$key, $path]
+        ) {
+            // an optional directory is only expected to exist when its path is explicitly configured
+            $configured = (string) $config->get($key) !== (string) $defaultConfig->get($key);
+            $this->addCheck(
+                $checks,
+                $label,
+                is_dir($path),
+                'Found',
+                $configured ? \sprintf('Missing (`%s` is configured)', $key) : 'Not found (optional)',
+                $configured ? 'warning' : 'info',
+                $warnings,
+                $errors
+            );
+        }
 
         $themeConfigured = false;
         $themeStatus = true;
@@ -175,9 +193,12 @@ class SiteDoctor
             return;
         }
 
+        // 'info' is informative only: it is neither a warning nor an error
         if ($failureSeverity === 'error') {
             $errors++;
             $status = 'error';
+        } elseif ($failureSeverity === 'info') {
+            $status = 'info';
         } else {
             $warnings++;
             $status = 'warning';

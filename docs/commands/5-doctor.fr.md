@@ -2,7 +2,7 @@
 title: "doctor"
 description: "Diagnostiquer la configuration, le front matter, le SEO et les liens."
 date: 2026-03-27
-updated: 2026-12-12
+updated: 2026-12-14
 path: documentation/commandes/doctor
 -->
 # doctor
@@ -41,6 +41,8 @@ Help:
 
     cecil.phar doctor --config=config.yml
 ```
+
+Chaque contrôle a un statut : `OK`, `WARN` (avertissement), `FAIL` (erreur) ou `INFO`. `INFO` est purement informatif et n’est pas compté comme un problème : il est utilisé pour les répertoires optionnels (data, assets et static) lorsqu’ils n’existent pas. Si le chemin d’un répertoire optionnel est configuré (par exemple `data.dir`) et que le répertoire n’existe pas, un avertissement est signalé à la place.
 
 ## doctor:cache
 

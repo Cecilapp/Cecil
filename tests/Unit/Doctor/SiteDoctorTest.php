@@ -79,13 +79,34 @@ class SiteDoctorTest extends TestCase
         self::assertSame('Not set', $this->check($report, 'Base URL')['details']);
         self::assertSame('error', $this->check($report, 'Canonical URL mode')['status']);
         self::assertSame('warning', $this->check($report, 'Pages directory')['status']);
-        self::assertSame('warning', $this->check($report, 'Data directory')['status']);
-        self::assertSame('warning', $this->check($report, 'Assets directory')['status']);
-        self::assertSame('warning', $this->check($report, 'Static directory')['status']);
         self::assertSame('error', $this->check($report, 'Layouts directory')['status']);
         self::assertSame('None', array_column($report['paths'], 1, 0)['Config files']);
-        self::assertGreaterThanOrEqual(5, $report['warnings']);
+        self::assertGreaterThanOrEqual(2, $report['warnings']);
         self::assertGreaterThanOrEqual(2, $report['errors']);
+    }
+
+    public function testMissingOptionalDirectoriesAreInformative(): void
+    {
+        $this->filesystem->mkdir(array_map(fn (string $dir): string => $this->tmpDir . DIRECTORY_SEPARATOR . $dir, ['pages', 'layouts']));
+
+        $report = (new SiteDoctor())->diagnose($this->builder(['baseurl' => 'https://example.com']), $this->tmpDir, []);
+
+        foreach (['Data directory', 'Assets directory', 'Static directory'] as $item) {
+            self::assertSame(['item' => $item, 'status' => 'info', 'details' => 'Not found (optional)'], $this->check($report, $item));
+        }
+        self::assertSame(0, $report['warnings'], print_r($report['checks'], true));
+        self::assertSame(0, $report['errors'], print_r($report['checks'], true));
+    }
+
+    public function testMissingConfiguredOptionalDirectoryIsAWarning(): void
+    {
+        $report = (new SiteDoctor())->diagnose($this->builder(['data' => ['dir' => 'my-data']]), $this->tmpDir, []);
+
+        self::assertSame(
+            ['item' => 'Data directory', 'status' => 'warning', 'details' => 'Missing (`data.dir` is configured)'],
+            $this->check($report, 'Data directory')
+        );
+        self::assertSame('info', $this->check($report, 'Assets directory')['status']);
     }
 
     public function testInvalidBaseUrlIsAnError(): void

@@ -121,6 +121,7 @@ EOF
         return match ($status) {
             'error' => '<error>FAIL</error>',
             'warning' => '<comment>WARN</comment>',
+            'info' => '<fg=cyan>INFO</>',
             default => '<info>OK</info>',
         };
     }
