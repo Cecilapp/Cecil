@@ -315,11 +315,28 @@ listed in $allowedHosts, or resolving only to public IP addresses
 <dd>Returns the &quot;Location&quot; header of an HTTP redirect response, or null.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/Cecil-Util-File.html#method_pinRemoteRequest">pinRemoteRequest()</a>
+    <span>
+                                &nbsp;: array{string, array<string,array<string,mixed>>}    </span>
+</dt>
+<dd>Returns the URL and the stream context options to request a remote URL from the given IP address:
+the host is not resolved again by the HTTP stream wrapper, and is sent in the &quot;Host&quot; header
+(and used for the TLS SNI and certificate verification).</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/Cecil-Util-File.html#method_resolveHost">resolveHost()</a>
     <span>
                                 &nbsp;: array&lt;string|int, string&gt;    </span>
 </dt>
 <dd>Returns the IP addresses (IPv4 and IPv6) of a host.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/Cecil-Util-File.html#method_resolveRemoteHost">resolveRemoteHost()</a>
+    <span>
+                                &nbsp;: string|null    </span>
+</dt>
+<dd>Checks that the host of a remote URL is allowed (see assertRemoteHostAllowed())
+and returns the IP address to connect to, or null if the host is listed in $allowedHosts.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/Cecil-Util-File.html#method_resolveUrl">resolveUrl()</a>
@@ -438,7 +455,7 @@ listed in $allowedHosts, or resolving only to public IP addresses
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Util/File.php"><a href="files/src-util-file.html"><abbr title="src/Util/File.php">File.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">129</span>
+    <span class="phpdocumentor-element-found-in__line">132</span>
 
     </aside>
 
@@ -506,7 +523,7 @@ listed in $allowedHosts, or resolving only to public IP addresses
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Util/File.php"><a href="files/src-util-file.html"><abbr title="src/Util/File.php">File.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">59</span>
+    <span class="phpdocumentor-element-found-in__line">60</span>
 
     </aside>
 
@@ -520,7 +537,8 @@ listed in $allowedHosts, or resolving only to public IP addresses
         </div>
     
         <section class="phpdocumentor-description"><p>A remote file is fetched only if its host, and the host of each HTTP redirect,
-resolves to public IP addresses, or is listed in $allowedHosts (prevents SSRF).</p>
+resolves to public IP addresses, or is listed in $allowedHosts (prevents SSRF).
+The request is sent to the checked IP address, so the host is not resolved again (prevents DNS rebinding).</p>
 </section>
 
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
@@ -597,7 +615,7 @@ resolves to public IP addresses, or is listed in $allowedHosts (prevents SSRF).<
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Util/File.php"><a href="files/src-util-file.html"><abbr title="src/Util/File.php">File.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">258</span>
+    <span class="phpdocumentor-element-found-in__line">310</span>
 
     </aside>
 
@@ -685,7 +703,7 @@ resolves to public IP addresses, or is listed in $allowedHosts (prevents SSRF).<
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Util/File.php"><a href="files/src-util-file.html"><abbr title="src/Util/File.php">File.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">237</span>
+    <span class="phpdocumentor-element-found-in__line">289</span>
 
     </aside>
 
@@ -736,7 +754,7 @@ resolves to public IP addresses, or is listed in $allowedHosts (prevents SSRF).<
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Util/File.php"><a href="files/src-util-file.html"><abbr title="src/Util/File.php">File.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">319</span>
+    <span class="phpdocumentor-element-found-in__line">371</span>
 
     </aside>
 
@@ -785,7 +803,7 @@ resolves to public IP addresses, or is listed in $allowedHosts (prevents SSRF).<
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Util/File.php"><a href="files/src-util-file.html"><abbr title="src/Util/File.php">File.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">337</span>
+    <span class="phpdocumentor-element-found-in__line">389</span>
 
     </aside>
 
@@ -834,7 +852,7 @@ resolves to public IP addresses, or is listed in $allowedHosts (prevents SSRF).<
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Util/File.php"><a href="files/src-util-file.html"><abbr title="src/Util/File.php">File.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">287</span>
+    <span class="phpdocumentor-element-found-in__line">339</span>
 
     </aside>
 
@@ -883,7 +901,7 @@ resolves to public IP addresses, or is listed in $allowedHosts (prevents SSRF).<
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Util/File.php"><a href="files/src-util-file.html"><abbr title="src/Util/File.php">File.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">186</span>
+    <span class="phpdocumentor-element-found-in__line">238</span>
 
     </aside>
 
@@ -924,6 +942,71 @@ resolves to public IP addresses, or is listed in $allowedHosts (prevents SSRF).<
             -private
                                     -static                    "
 >
+    <h4 class="phpdocumentor-element__name" id="method_pinRemoteRequest">
+        pinRemoteRequest()
+        <a href="classes/Cecil-Util-File.html#method_pinRemoteRequest" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Util/File.php"><a href="files/src-util-file.html"><abbr title="src/Util/File.php">File.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">186</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Returns the URL and the stream context options to request a remote URL from the given IP address:
+the host is not resolved again by the HTTP stream wrapper, and is sent in the &quot;Host&quot; header
+(and used for the TLS SNI and certificate verification).</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">pinRemoteRequest</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$url</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$ip</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string, array&lt;string, mixed&gt;&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$options</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array{string, array<string,array<string,mixed>>}</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$url</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$ip</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$options</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, array&lt;string, mixed&gt;&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array{string, array<string,array<string,mixed>>}</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                    -static                    "
+>
     <h4 class="phpdocumentor-element__name" id="method_resolveHost">
         resolveHost()
         <a href="classes/Cecil-Util-File.html#method_resolveHost" class="headerlink"><i class="fas fa-link"></i></a>
@@ -932,7 +1015,7 @@ resolves to public IP addresses, or is listed in $allowedHosts (prevents SSRF).<
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Util/File.php"><a href="files/src-util-file.html"><abbr title="src/Util/File.php">File.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">163</span>
+    <span class="phpdocumentor-element-found-in__line">215</span>
 
     </aside>
 
@@ -973,6 +1056,77 @@ resolves to public IP addresses, or is listed in $allowedHosts (prevents SSRF).<
             -private
                                     -static                    "
 >
+    <h4 class="phpdocumentor-element__name" id="method_resolveRemoteHost">
+        resolveRemoteHost()
+        <a href="classes/Cecil-Util-File.html#method_resolveRemoteHost" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Util/File.php"><a href="files/src-util-file.html"><abbr title="src/Util/File.php">File.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">145</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Checks that the host of a remote URL is allowed (see assertRemoteHostAllowed())
+and returns the IP address to connect to, or null if the host is listed in $allowedHosts.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">resolveRemoteHost</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$url</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, string&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$allowedHosts</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string|null</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$url</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$allowedHosts</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, string&gt;</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_resolveRemoteHost_tags">
+        Tags
+        <a href="classes/Cecil-Util-File.html#method_resolveRemoteHost_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                <span class="phpdocumentor-tag-link"><a href="classes/Cecil-Exception-RuntimeException.html"><abbr title="\Cecil\Exception\RuntimeException">RuntimeException</abbr></a></span>
+                                                                                    
+                                    </dd>
+                        </dl>
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string|null</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                    -static                    "
+>
     <h4 class="phpdocumentor-element__name" id="method_resolveUrl">
         resolveUrl()
         <a href="classes/Cecil-Util-File.html#method_resolveUrl" class="headerlink"><i class="fas fa-link"></i></a>
@@ -981,7 +1135,7 @@ resolves to public IP addresses, or is listed in $allowedHosts (prevents SSRF).<
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Util/File.php"><a href="files/src-util-file.html"><abbr title="src/Util/File.php">File.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">207</span>
+    <span class="phpdocumentor-element-found-in__line">259</span>
 
     </aside>
 
@@ -1068,7 +1222,9 @@ resolves to public IP addresses, or is listed in $allowedHosts (prevents SSRF).<
                                             <li class=""><a href="classes/Cecil-Util-File.html#method_isRemote">isRemote()</a></li>
                                             <li class=""><a href="classes/Cecil-Util-File.html#method_readExif">readExif()</a></li>
                                             <li class=""><a href="classes/Cecil-Util-File.html#method_getRedirectLocation">getRedirectLocation()</a></li>
+                                            <li class=""><a href="classes/Cecil-Util-File.html#method_pinRemoteRequest">pinRemoteRequest()</a></li>
                                             <li class=""><a href="classes/Cecil-Util-File.html#method_resolveHost">resolveHost()</a></li>
+                                            <li class=""><a href="classes/Cecil-Util-File.html#method_resolveRemoteHost">resolveRemoteHost()</a></li>
                                             <li class=""><a href="classes/Cecil-Util-File.html#method_resolveUrl">resolveUrl()</a></li>
                                     </ul>
             </li>

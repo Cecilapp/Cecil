@@ -2,7 +2,7 @@
 title: "Assets"
 description: "Dossier des assets, compilation, minification, images et CDN."
 date: 2026-03-27
-updated: 2026-12-11
+updated: 2026-12-14
 -->
 # Assets
 
@@ -130,7 +130,7 @@ assets:
 
 ## assets.remote.allowed_hosts
 
-Pour des raisons de sécurité (afin d’empêcher la falsification de requêtes côté serveur, SSRF), les fichiers distants ne sont pas récupérés depuis des hôtes dont l’adresse IP n’est pas publique (boucle locale, réseau privé, lien local comme les services de métadonnées cloud, plages réservées), y compris après une redirection.
+Pour des raisons de sécurité (afin d’empêcher la falsification de requêtes côté serveur, SSRF), les fichiers distants ne sont pas récupérés depuis des hôtes dont l’adresse IP n’est pas publique (boucle locale, réseau privé, lien local comme les services de métadonnées cloud, plages réservées), y compris après une redirection : la requête est envoyée à l’adresse IP vérifiée, afin que l’hôte ne soit pas résolu une seconde fois (DNS rebinding).
 
 Pour récupérer des assets distants et des pages [`external`](../content/2-front-matter.fr.md#external) depuis de tels hôtes (ex. : un serveur local ou intranet), listez-les dans `allowed_hosts` (vide par défaut).
 

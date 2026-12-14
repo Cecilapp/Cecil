@@ -51,6 +51,7 @@ class File
      *
      * A remote file is fetched only if its host, and the host of each HTTP redirect,
      * resolves to public IP addresses, or is listed in $allowedHosts (prevents SSRF).
+     * The request is sent to the checked IP address, so the host is not resolved again (prevents DNS rebinding).
      *
      * @param string[] $allowedHosts Hosts allowed even if they resolve to a private or reserved IP address
      *
@@ -91,8 +92,10 @@ class File
 
             $url = $filename;
             for ($redirects = 0; $redirects <= self::REMOTE_MAX_REDIRECTS; $redirects++) {
-                self::assertRemoteHostAllowed($url, $allowedHosts);
-                if (false === $handle = fopen($url, 'r', false, $context)) {
+                // the request is sent to the checked IP address, without resolving the host again (prevents DNS rebinding)
+                $ip = self::resolveRemoteHost($url, $allowedHosts);
+                [$requestUrl, $requestOptions] = $ip === null ? [$url, $options] : self::pinRemoteRequest($url, $ip, $options);
+                if (false === $handle = fopen($requestUrl, 'r', false, stream_context_create($requestOptions))) {
                     return false;
                 }
                 $headers = stream_get_meta_data($handle)['wrapper_data'] ?? [];
@@ -128,6 +131,19 @@ class File
      */
     public static function assertRemoteHostAllowed(string $url, array $allowedHosts = []): void
     {
+        self::resolveRemoteHost($url, $allowedHosts);
+    }
+
+    /**
+     * Checks that the host of a remote URL is allowed (see assertRemoteHostAllowed())
+     * and returns the IP address to connect to, or null if the host is listed in $allowedHosts.
+     *
+     * @param string[] $allowedHosts
+     *
+     * @throws RuntimeException
+     */
+    private static function resolveRemoteHost(string $url, array $allowedHosts = []): ?string
+    {
         $host = parse_url($url, PHP_URL_HOST);
         if (!\is_string($host) || $host === '') {
             throw new RuntimeException(\sprintf('Unable to get the host of the remote URL "%s".', $url));
@@ -136,7 +152,7 @@ class File
 
         $allowedHosts = array_map(fn ($allowedHost) => rtrim(strtolower(trim((string) $allowedHost, '[]')), '.'), $allowedHosts);
         if (\in_array($host, $allowedHosts, true)) {
-            return;
+            return null;
         }
 
         $ips = self::resolveHost($host);
@@ -153,6 +169,42 @@ class File
                 ));
             }
         }
+
+        // IPv4 addresses come first
+        return $ips[0];
+    }
+
+    /**
+     * Returns the URL and the stream context options to request a remote URL from the given IP address:
+     * the host is not resolved again by the HTTP stream wrapper, and is sent in the "Host" header
+     * (and used for the TLS SNI and certificate verification).
+     *
+     * @param array<string, array<string, mixed>> $options
+     *
+     * @return array{string, array<string, array<string, mixed>>}
+     */
+    private static function pinRemoteRequest(string $url, string $ip, array $options): array
+    {
+        $parts = parse_url($url);
+        if (!\is_array($parts) || !isset($parts['scheme'], $parts['host'])) {
+            throw new RuntimeException(\sprintf('Unable to parse the remote URL "%s".', $url));
+        }
+        $port = isset($parts['port']) ? ':' . $parts['port'] : '';
+        $address = str_contains($ip, ':') ? "[$ip]" : $ip;
+        $pinnedUrl = strtolower($parts['scheme']) . '://' . $address . $port . ($parts['path'] ?? '/') . (isset($parts['query']) ? '?' . $parts['query'] : '');
+
+        $headers = ['Host: ' . $parts['host'] . $port];
+        // credentials of the URL are sent as the stream wrapper does
+        if (isset($parts['user'])) {
+            $headers[] = 'Authorization: Basic ' . base64_encode(urldecode($parts['user']) . ':' . urldecode($parts['pass'] ?? ''));
+        }
+        foreach ((array) ($options['http']['header'] ?? []) as $header) {
+            $headers[] = (string) $header;
+        }
+        $options['http']['header'] = $headers;
+        $options['ssl']['peer_name'] = trim($parts['host'], '[]');
+
+        return [$pinnedUrl, $options];
     }
 
     /**

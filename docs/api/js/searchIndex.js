@@ -7301,6 +7301,16 @@ Search.appendIndex(
             "summary": "Checks\u0020that\u0020the\u0020host\u0020of\u0020a\u0020remote\u0020URL\u0020is\u0020allowed\u003A\nlisted\u0020in\u0020\u0024allowedHosts,\u0020or\u0020resolving\u0020only\u0020to\u0020public\u0020IP\u0020addresses\n\u0028not\u0020loopback,\u0020private,\u0020link\u002Dlocal\u0020or\u0020reserved,\u0020like\u0020cloud\u0020metadata\u0020services\u0029.",
             "url": "classes/Cecil-Util-File.html#method_assertRemoteHostAllowed"
         },                {
+            "fqsen": "\\Cecil\\Util\\File\u003A\u003AresolveRemoteHost\u0028\u0029",
+            "name": "resolveRemoteHost",
+            "summary": "Checks\u0020that\u0020the\u0020host\u0020of\u0020a\u0020remote\u0020URL\u0020is\u0020allowed\u0020\u0028see\u0020assertRemoteHostAllowed\u0028\u0029\u0029\nand\u0020returns\u0020the\u0020IP\u0020address\u0020to\u0020connect\u0020to,\u0020or\u0020null\u0020if\u0020the\u0020host\u0020is\u0020listed\u0020in\u0020\u0024allowedHosts.",
+            "url": "classes/Cecil-Util-File.html#method_resolveRemoteHost"
+        },                {
+            "fqsen": "\\Cecil\\Util\\File\u003A\u003ApinRemoteRequest\u0028\u0029",
+            "name": "pinRemoteRequest",
+            "summary": "Returns\u0020the\u0020URL\u0020and\u0020the\u0020stream\u0020context\u0020options\u0020to\u0020request\u0020a\u0020remote\u0020URL\u0020from\u0020the\u0020given\u0020IP\u0020address\u003A\nthe\u0020host\u0020is\u0020not\u0020resolved\u0020again\u0020by\u0020the\u0020HTTP\u0020stream\u0020wrapper,\u0020and\u0020is\u0020sent\u0020in\u0020the\u0020\u0022Host\u0022\u0020header\n\u0028and\u0020used\u0020for\u0020the\u0020TLS\u0020SNI\u0020and\u0020certificate\u0020verification\u0029.",
+            "url": "classes/Cecil-Util-File.html#method_pinRemoteRequest"
+        },                {
             "fqsen": "\\Cecil\\Util\\File\u003A\u003AresolveHost\u0028\u0029",
             "name": "resolveHost",
             "summary": "Returns\u0020the\u0020IP\u0020addresses\u0020\u0028IPv4\u0020and\u0020IPv6\u0029\u0020of\u0020a\u0020host.",

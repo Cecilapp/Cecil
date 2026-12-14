@@ -38,6 +38,9 @@ class FileRemoteTest extends TestCase
             $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
             $port = $_SERVER['SERVER_PORT'];
             switch ($path) {
+                case '/host':
+                    echo $_SERVER['HTTP_HOST'] ?? '';
+                    break;
                 case '/secret':
                     echo 'SECRET';
                     break;
@@ -169,6 +172,48 @@ class FileRemoteTest extends TestCase
         File::assertRemoteHostAllowed('http://10.0.0.1/', ['10.0.0.1']);
 
         $this->addToAssertionCount(5);
+    }
+
+    public function testPinnedRequestIsSentToTheCheckedIpAddress(): void
+    {
+        // the host is not resolvable: the request must be sent to the given IP address, with the original "Host" header
+        $host = 'rebinding.invalid:' . self::$port;
+        [$url, $options] = $this->pinRemoteRequest("http://$host/host", '127.0.0.1', ['http' => ['timeout' => 5]]);
+
+        self::assertSame('http://127.0.0.1:' . self::$port . '/host', $url);
+        self::assertSame($host, file_get_contents($url, false, stream_context_create($options)));
+    }
+
+    public function testPinRemoteRequest(): void
+    {
+        [$url, $options] = $this->pinRemoteRequest(
+            'HTTPS://user:p%40ss@Example.com:8443/path/file.css?v=1#fragment',
+            '93.184.216.34',
+            ['http' => ['method' => 'GET', 'header' => 'User-Agent: Cecil']]
+        );
+        self::assertSame('https://93.184.216.34:8443/path/file.css?v=1', $url);
+        self::assertSame([
+            'Host: Example.com:8443',
+            'Authorization: Basic ' . base64_encode('user:p@ss'),
+            'User-Agent: Cecil',
+        ], $options['http']['header']);
+        self::assertSame('GET', $options['http']['method']);
+        self::assertSame('Example.com', $options['ssl']['peer_name']);
+
+        [$url, $options] = $this->pinRemoteRequest('https://example.com', '2606:2800:220:1:248:1893:25c8:1946', []);
+        self::assertSame('https://[2606:2800:220:1:248:1893:25c8:1946]/', $url);
+        self::assertSame(['Host: example.com'], $options['http']['header']);
+        self::assertSame('example.com', $options['ssl']['peer_name']);
+    }
+
+    /**
+     * @param array<string, array<string, mixed>> $options
+     *
+     * @return array{string, array<string, array<string, mixed>>}
+     */
+    private function pinRemoteRequest(string $url, string $ip, array $options): array
+    {
+        return (new \ReflectionMethod(File::class, 'pinRemoteRequest'))->invoke(null, $url, $ip, $options);
     }
 
     private function url(string $path): string

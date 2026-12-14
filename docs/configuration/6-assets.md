@@ -2,7 +2,7 @@
 title: "Assets"
 description: "Assets directory, compilation, minification, images and CDN."
 date: 2021-05-07
-updated: 2026-12-11
+updated: 2026-12-14
 -->
 # Assets
 
@@ -130,7 +130,7 @@ assets:
 
 ## assets.remote.allowed_hosts
 
-For security reasons (to prevent server-side request forgery), remote files are not fetched from hosts resolving to a non-public IP address (loopback, private network, link-local such as cloud metadata services, reserved ranges), including after a redirect.
+For security reasons (to prevent server-side request forgery), remote files are not fetched from hosts resolving to a non-public IP address (loopback, private network, link-local such as cloud metadata services, reserved ranges), including after a redirect: the request is sent to the checked IP address, so that the host is not resolved again (DNS rebinding).
 
 To fetch remote assets and [`external`](../content/2-front-matter.md#external) pages from such hosts (e.g.: a local or intranet server), list them in `allowed_hosts` (empty by default).
 
