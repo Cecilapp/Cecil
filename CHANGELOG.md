@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [9.38.1](https://github.com/Cecilapp/Cecil/compare/9.38.0...9.38.1)
+
+> 14 December 2026
+
+- docs(skills): describe the INFO status of the doctor command [`#2648`](https://github.com/Cecilapp/Cecil/pull/2648)
+- fix(doctor): don't warn about missing optional directories [`#2647`](https://github.com/Cecilapp/Cecil/pull/2647)
+
 #### [9.38.0](https://github.com/Cecilapp/Cecil/compare/9.37.0...9.38.0)
 
 > 12 December 2026
