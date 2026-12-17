@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [9.38.2](https://github.com/Cecilapp/Cecil/compare/9.38.1...9.38.2)
+
+> 14 December 2026
+
+- Merge commit from fork [`717b702`](https://github.com/Cecilapp/Cecil/commit/717b7025c337b45f427c7b5eeb9177cacc56e114)
+
 #### [9.38.1](https://github.com/Cecilapp/Cecil/compare/9.38.0...9.38.1)
 
 > 14 December 2026
