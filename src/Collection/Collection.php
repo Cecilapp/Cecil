@@ -244,7 +244,9 @@ class Collection implements CollectionInterface
      */
     public function usort(?\Closure $callback = null): static
     {
-        $callback ? usort($this->items, $callback) : usort($this->items, function ($a, $b) {
+        // sorts a copy of the items: the current collection must not be altered
+        $items = $this->items;
+        $callback ? usort($items, $callback) : usort($items, function ($a, $b) {
             if ($a == $b) {
                 return 0;
             }
@@ -252,7 +254,7 @@ class Collection implements CollectionInterface
             return ($a < $b) ? -1 : 1;
         });
 
-        return new static($this->getId(), $this->items); /** @phpstan-ignore-line */
+        return new static($this->getId(), $items); /** @phpstan-ignore-line */
     }
 
     /**

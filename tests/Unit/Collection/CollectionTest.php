@@ -66,6 +66,19 @@ class CollectionTest extends TestCase
         self::assertSame(1, $filtered->getPosition('b'));
     }
 
+    public function testUsortDoesNotAlterTheCollection(): void
+    {
+        $collection = new Collection('test', [new Item('b'), new Item('a')]);
+
+        $sorted = $collection->usort(function (Item $left, Item $right): int {
+            return $left->getId() <=> $right->getId();
+        });
+
+        self::assertSame('a', $sorted->first()?->getId());
+        self::assertSame('b', $collection->first()?->getId());
+        self::assertSame(0, $collection->getPosition('b'));
+    }
+
     public function testAddDuplicateItemThrowsDomainException(): void
     {
         $collection = new Collection('test');
