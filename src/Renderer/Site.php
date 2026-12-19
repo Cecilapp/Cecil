@@ -46,6 +46,21 @@ class Site implements \ArrayAccess
      */
     protected $language;
 
+    /**
+     * Pages collection, in the current language, memoized by getPages().
+     */
+    private ?\Cecil\Collection\Page\Collection $pages = null;
+
+    /**
+     * Builder's pages collection from which $pages was filtered.
+     */
+    private ?\Cecil\Collection\Page\Collection $pagesSource = null;
+
+    /**
+     * Number of items of $pagesSource when $pages was filtered.
+     */
+    private int $pagesSourceCount = 0;
+
     public function __construct(BuildContextInterface $builder, string $language)
     {
         $this->builder = $builder;
@@ -167,7 +182,25 @@ class Site implements \ArrayAccess
      */
     public function getPages(): \Cecil\Collection\Page\Collection
     {
-        return $this->builder->getPages()->filter(function (CollectionPage $page) {
+        // memoizes the filtered collection: `site.pages` is often accessed
+        // several times per rendered page, and filtering is O(n)
+        $source = $this->builder->getPages();
+        if ($this->pages === null || $source !== $this->pagesSource || \count($source) !== $this->pagesSourceCount) {
+            $this->pagesSource = $source;
+            $this->pagesSourceCount = \count($source);
+            $this->pages = $this->filterPages($source);
+        }
+
+        // a (cheap) clone: changes to the returned collection must not alter the memoized one
+        return clone $this->pages;
+    }
+
+    /**
+     * Filters pages in the current language.
+     */
+    private function filterPages(\Cecil\Collection\Page\Collection $pages): \Cecil\Collection\Page\Collection
+    {
+        return $pages->filter(function (CollectionPage $page) {
             // We should fix case of generated pages without language
             if (
                 $page->getVariable('language') === null
