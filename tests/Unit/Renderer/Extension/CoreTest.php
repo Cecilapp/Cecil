@@ -19,6 +19,7 @@ use Cecil\Collection\Menu\Entry as MenuEntry;
 use Cecil\Renderer\Extension\Core;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\NullLogger;
 use Symfony\Component\Filesystem\Filesystem;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
@@ -181,6 +182,32 @@ class CoreTest extends TestCase
             // other options: another asset
             self::assertSame('/style.css', $core->asset('style.css', ['fingerprint' => false])['path']);
             self::assertSame(2, $builder->getAssetRegistryStats()['misses']);
+        } finally {
+            (new Filesystem())->remove([$sourceDir, $destinationDir]);
+        }
+    }
+
+    public function testAssetChangedBetweenTwoBuildsIsCreatedAgain(): void
+    {
+        $sourceDir = $this->createTempDir();
+        $destinationDir = $this->createTempDir();
+        $file = $sourceDir . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'style.css';
+        (new Filesystem())->dumpFile($file, 'a { color: red; }');
+
+        try {
+            $builder = (new Builder(['baseurl' => 'https://example.com/'], new NullLogger()))
+                ->setSourceDir($sourceDir)
+                ->setDestinationDir($destinationDir);
+            $core = new Core($builder);
+            $first = $core->asset('style.css');
+
+            // the stylesheet is changed, then the site is built again with the same builder
+            (new Filesystem())->dumpFile($file, 'a { color: blue; }');
+            $builder->build(['dry-run' => true]);
+
+            $second = $core->asset('style.css');
+            self::assertNotSame($first['hash'], $second['hash']);
+            self::assertNotSame($first['path'], $second['path']);
         } finally {
             (new Filesystem())->remove([$sourceDir, $destinationDir]);
         }
