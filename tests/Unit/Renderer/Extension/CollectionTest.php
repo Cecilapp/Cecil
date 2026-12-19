@@ -88,6 +88,20 @@ class CollectionTest extends TestCase
         self::assertLessThanOrEqual(8, \count($index));
     }
 
+    public function testFilterByDoesNotIndexOtherVariables(): void
+    {
+        $extension = new Collection(new Builder());
+        $pages = $this->createPages();
+        $extension->filterBy($pages, 'custom', 'x');
+        $extension->filterBy($pages, 'custom', 'x');
+
+        // a custom variable changed after the first calls, without changing the collection
+        $pages->get('a1')->setVariable('custom', 'x');
+        self::assertSame(['a1'], $this->ids($extension->filterBy($pages, 'custom', 'x')));
+        $index = (new \ReflectionProperty(Collection::class, 'filterByIndex'))->getValue($extension);
+        self::assertArrayNotHasKey($pages->getVersion(), $index);
+    }
+
     public function testFilterByKeepsItemsKeysAndOrder(): void
     {
         $pages = $this->createPages()->reverse();

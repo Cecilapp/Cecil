@@ -36,6 +36,12 @@ class Collection extends AbstractExtension
     private const FILTER_BY_INDEX_VERSIONS = 8;
 
     /**
+     * Variables indexed by filterBy(): their values are not expected to change during rendering.
+     * Other variables (e.g.: custom front matter) may be changed by a template, a plugin or a subscriber.
+     */
+    private const FILTER_BY_INDEXED_VARIABLES = ['layout', 'folder', 'section', 'type', 'language'];
+
+    /**
      * Indexes used by filterBy(), per version of collection and per variable
      * (`null` when the collection has been filtered only once by the variable).
      *
@@ -86,8 +92,9 @@ class Collection extends AbstractExtension
             return false;
         };
 
-        // a numeric value may loosely match different strings (e.g.: "1e1" == "10"): full scan
-        if (is_numeric($value)) {
+        // full scan for a variable that may change after the index is built,
+        // and for a numeric value, that may loosely match different strings (e.g.: "1e1" == "10")
+        if (!\in_array($variable, self::FILTER_BY_INDEXED_VARIABLES, true) || is_numeric($value)) {
             return $pages->filter($filter);
         }
 
