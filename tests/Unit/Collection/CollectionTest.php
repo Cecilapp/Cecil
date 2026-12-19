@@ -247,6 +247,20 @@ class CollectionTest extends TestCase
         self::assertFalse($clone->has('b'));
     }
 
+    public function testReplacingWithTheSameItemKeepsTheVersion(): void
+    {
+        $item = new Item('a');
+        $collection = new Collection('test', [$item]);
+        $version = $collection->getVersion();
+
+        $collection->replace('a', $item);
+        self::assertSame($version, $collection->getVersion());
+        self::assertSame($item, $collection->get('a'));
+
+        $collection->replace('a', new Item('a'));
+        self::assertNotSame($version, $collection->getVersion());
+    }
+
     public function testNumericIdentifiers(): void
     {
         $collection = new Collection('test', [new Item('404'), new Item('0404')]);

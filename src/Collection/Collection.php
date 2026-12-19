@@ -202,8 +202,12 @@ class Collection implements CollectionInterface
     public function replace(string $id, ItemInterface $item): CollectionInterface
     {
         try {
-            $this->items[$this->getPosition($id)] = $item;
-            $this->version = ++self::$versions;
+            $position = $this->getPosition($id);
+            // putting back the same object does not change the collection
+            if ($this->items[$position] !== $item) {
+                $this->items[$position] = $item;
+                $this->version = ++self::$versions;
+            }
             if ($item->getId() !== $id) {
                 $this->positions = null;
             }
