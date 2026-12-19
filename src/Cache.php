@@ -31,6 +31,19 @@ class Cache implements CacheInterface
     private const string SHARD_DELIMITER = '-';
     /** Maximum key length (NTFS filename length limit is 255 characters) */
     private const int KEY_MAX_LENGTH = 200;
+    /** Maximum size of a serialized entry kept in memory */
+    private const int MEMORY_MAX_SIZE = 65536;
+
+    /**
+     * Serialized entries read or written during the current build, by cache file:
+     * avoids reading again and again the same files (e.g.: an asset used by each page).
+     *
+     * @var array<string, string>
+     */
+    private static array $memory = [];
+
+    /** Build ID the in-memory entries belong to */
+    private static ?string $memoryBuildId = null;
 
     /** @var BuildContextInterface */
     protected $builder;
@@ -65,7 +78,8 @@ class Cache implements CacheInterface
                 'expiration'   => $ttl === null ? null : time() + $this->duration($ttl),
                 'content_file' => $hasContentFile, // entry owns the content file (and can remove it)
             ]);
-            Util\File::getFS()->dumpFile($this->getFile($key), $data);
+            Util\File::getFS()->dumpFile($file = $this->getFile($key), $data);
+            self::remember($file, $data);
         } catch (\Exception $e) {
             $this->builder->getLogger()->error($e->getMessage());
 
@@ -81,7 +95,8 @@ class Cache implements CacheInterface
     public function has($key): bool
     {
         $key = self::sanitizeKey($key);
-        if (!Util\File::getFS()->exists($this->getFile($key))) {
+        $file = $this->getFile($key);
+        if (self::recall($file) === null && !Util\File::getFS()->exists($file)) {
             return false;
         }
 
@@ -114,9 +129,13 @@ class Cache implements CacheInterface
     {
         try {
             $key = self::sanitizeKey($key);
+            $file = $this->getFile($key);
             // return default value if file doesn't exists
-            if (false === $content = Util\File::fileGetContents($this->getFile($key))) {
-                return $default;
+            if (null === $content = self::recall($file)) {
+                if (false === $content = Util\File::fileGetContents($file)) {
+                    return $default;
+                }
+                self::remember($file, $content);
             }
             // unserialize data
             $data = unserialize($content);
@@ -167,6 +186,11 @@ class Cache implements CacheInterface
     public function clear(): bool
     {
         try {
+            foreach (array_keys(self::$memory) as $file) {
+                if (str_starts_with($file, $this->cacheDir)) {
+                    unset(self::$memory[$file]);
+                }
+            }
             Util\File::getFS()->remove($this->cacheDir);
         } catch (\Exception $e) {
             $this->builder->getLogger()->error($e->getMessage());
@@ -466,6 +490,7 @@ class Cache implements CacheInterface
      */
     private function removeCacheEntry(string $path): void
     {
+        unset(self::$memory[$path]);
         $data = $this->getStoredCacheData($path);
         Util\File::getFS()->remove($path);
         if ($data === null || !\is_array($data['value'] ?? null) || empty($data['value']['path'])) {
@@ -499,5 +524,31 @@ class Cache implements CacheInterface
         }
 
         return $data;
+    }
+
+    /**
+     * Keeps a serialized entry in memory, for the current build.
+     */
+    private static function remember(string $file, string $content): void
+    {
+        if (self::$memoryBuildId !== Builder::getBuildId()) {
+            self::$memory = [];
+            self::$memoryBuildId = Builder::getBuildId();
+        }
+        if (\strlen($content) <= self::MEMORY_MAX_SIZE) {
+            self::$memory[$file] = $content;
+        }
+    }
+
+    /**
+     * Returns a serialized entry kept in memory during the current build, or null.
+     */
+    private static function recall(string $file): ?string
+    {
+        if (self::$memoryBuildId !== Builder::getBuildId()) {
+            return null;
+        }
+
+        return self::$memory[$file] ?? null;
     }
 }

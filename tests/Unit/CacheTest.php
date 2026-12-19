@@ -436,6 +436,74 @@ class CacheTest extends TestCase
         self::assertTrue($cache->deleteContentFilePublic($path));
     }
 
+    public function testEntryIsReadFromMemoryDuringTheBuild(): void
+    {
+        $cache = $this->createCache();
+        $key = $cache->createKey('value', name: 'memory');
+        $cache->set($key, ['foo' => 'bar']);
+
+        // removed behind the cache's back: still known during the same build
+        $this->filesystem->remove($this->findCacheFiles());
+        self::assertTrue($cache->has($key));
+        self::assertSame(['foo' => 'bar'], $cache->get($key));
+
+        // a new build doesn't use the entries in memory of the previous one
+        $cache = $this->createCache();
+        self::assertFalse($cache->has($key));
+        self::assertNull($cache->get($key));
+    }
+
+    public function testDeleteClearAndPruneForgetEntriesInMemory(): void
+    {
+        $cache = $this->createCache();
+        $key = $cache->createKey('value', name: 'memory');
+
+        $cache->set($key, 'foo');
+        $cache->delete($key);
+        self::assertFalse($cache->has($key));
+        self::assertNull($cache->get($key));
+
+        $cache->set($key, 'foo');
+        $cache->clear();
+        self::assertFalse($cache->has($key));
+        self::assertNull($cache->get($key));
+
+        // an entry with the same name but another hash replaces (prunes) the previous one
+        $cache->set('shared__hash-1__v1', 'first');
+        $cache->set('shared__hash-2__v1', 'second');
+        self::assertFalse($cache->has('shared__hash-1__v1'));
+        self::assertNull($cache->get('shared__hash-1__v1'));
+        self::assertSame('second', $cache->get('shared__hash-2__v1'));
+    }
+
+    public function testLargeEntryIsNotKeptInMemory(): void
+    {
+        $cache = $this->createCache();
+        $key = $cache->createKey('value', name: 'large');
+        $cache->set($key, str_repeat('a', 70000));
+
+        $this->filesystem->remove($this->findCacheFiles());
+        self::assertFalse($cache->has($key));
+        self::assertNull($cache->get($key));
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function findCacheFiles(): array
+    {
+        $files = [];
+        $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($this->root, \FilesystemIterator::SKIP_DOTS));
+        foreach ($iterator as $file) {
+            if ($file->getExtension() === 'ser') {
+                $files[] = $file->getPathname();
+            }
+        }
+        self::assertNotEmpty($files);
+
+        return $files;
+    }
+
     private function createCache(): Cache
     {
         $builder = new Builder([
