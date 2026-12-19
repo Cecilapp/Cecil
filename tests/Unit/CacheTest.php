@@ -487,6 +487,35 @@ class CacheTest extends TestCase
         self::assertNull($cache->get($key));
     }
 
+    public function testEntryReplacedByALargeValueIsNotReadFromMemory(): void
+    {
+        $cache = $this->createCache();
+        $cache->set('entry', 'old');
+        $large = str_repeat('a', 70000);
+        $cache->set('entry', $large);
+
+        self::assertSame($large, $cache->get('entry'));
+    }
+
+    public function testLeastRecentlyUsedEntriesAreForgottenBeyondTheMemoryLimit(): void
+    {
+        $cache = $this->createCache();
+        $value = str_repeat('a', 60000);
+        $cache->set('first', $value);
+        $cache->set('second', $value);
+        // used again: kept
+        $cache->get('first');
+        for ($i = 0; $i < 140; $i++) {
+            $cache->set("entry-$i", $value);
+            $cache->get('first');
+        }
+
+        $this->filesystem->remove($this->findCacheFiles());
+        self::assertTrue($cache->has('first'));
+        self::assertFalse($cache->has('second'));
+        self::assertTrue($cache->has('entry-139'));
+    }
+
     /**
      * @return list<string>
      */

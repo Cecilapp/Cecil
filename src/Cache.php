@@ -33,6 +33,8 @@ class Cache implements CacheInterface
     private const int KEY_MAX_LENGTH = 200;
     /** Maximum size of a serialized entry kept in memory */
     private const int MEMORY_MAX_SIZE = 65536;
+    /** Maximum size of all the serialized entries kept in memory */
+    private const int MEMORY_MAX_TOTAL_SIZE = 8388608;
 
     /**
      * Serialized entries read or written during the current build, by cache file:
@@ -41,6 +43,9 @@ class Cache implements CacheInterface
      * @var array<string, string>
      */
     private static array $memory = [];
+
+    /** Total size of the serialized entries kept in memory */
+    private static int $memorySize = 0;
 
     /** Build ID the in-memory entries belong to */
     private static ?string $memoryBuildId = null;
@@ -188,7 +193,7 @@ class Cache implements CacheInterface
         try {
             foreach (array_keys(self::$memory) as $file) {
                 if (str_starts_with($file, $this->cacheDir)) {
-                    unset(self::$memory[$file]);
+                    self::forget($file);
                 }
             }
             Util\File::getFS()->remove($this->cacheDir);
@@ -490,7 +495,7 @@ class Cache implements CacheInterface
      */
     private function removeCacheEntry(string $path): void
     {
-        unset(self::$memory[$path]);
+        self::forget($path);
         $data = $this->getStoredCacheData($path);
         Util\File::getFS()->remove($path);
         if ($data === null || !\is_array($data['value'] ?? null) || empty($data['value']['path'])) {
@@ -528,15 +533,24 @@ class Cache implements CacheInterface
 
     /**
      * Keeps a serialized entry in memory, for the current build.
+     * The least recently used entries are forgotten beyond MEMORY_MAX_TOTAL_SIZE.
      */
     private static function remember(string $file, string $content): void
     {
         if (self::$memoryBuildId !== Builder::getBuildId()) {
             self::$memory = [];
+            self::$memorySize = 0;
             self::$memoryBuildId = Builder::getBuildId();
         }
-        if (\strlen($content) <= self::MEMORY_MAX_SIZE) {
-            self::$memory[$file] = $content;
+        // a previous value of this entry must not be read anymore
+        self::forget($file);
+        if (\strlen($content) > self::MEMORY_MAX_SIZE) {
+            return;
+        }
+        self::$memory[$file] = $content;
+        self::$memorySize += \strlen($content);
+        while (self::$memorySize > self::MEMORY_MAX_TOTAL_SIZE) {
+            self::forget((string) array_key_first(self::$memory));
         }
     }
 
@@ -545,10 +559,25 @@ class Cache implements CacheInterface
      */
     private static function recall(string $file): ?string
     {
-        if (self::$memoryBuildId !== Builder::getBuildId()) {
+        if (self::$memoryBuildId !== Builder::getBuildId() || !isset(self::$memory[$file])) {
             return null;
         }
+        // the most recently used entry is moved last
+        $content = self::$memory[$file];
+        unset(self::$memory[$file]);
+        self::$memory[$file] = $content;
 
-        return self::$memory[$file] ?? null;
+        return $content;
+    }
+
+    /**
+     * Forgets an entry kept in memory.
+     */
+    private static function forget(string $file): void
+    {
+        if (isset(self::$memory[$file])) {
+            self::$memorySize -= \strlen(self::$memory[$file]);
+            unset(self::$memory[$file]);
+        }
     }
 }
