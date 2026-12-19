@@ -30,6 +30,25 @@ class Collection extends AbstractExtension
     /** @var Builder */
     protected $builder;
 
+    /**
+     * Maximum number of collections versions for which filterBy() keeps indexes.
+     */
+    private const FILTER_BY_INDEX_VERSIONS = 8;
+
+    /**
+     * Variables indexed by filterBy(): their values are not expected to change during rendering.
+     * Other variables (e.g.: custom front matter) may be changed by a template, a plugin or a subscriber.
+     */
+    private const FILTER_BY_INDEXED_VARIABLES = ['layout', 'folder', 'section', 'type', 'language'];
+
+    /**
+     * Indexes used by filterBy(), per version of collection and per variable
+     * (`null` when the collection has been filtered only once by the variable).
+     *
+     * @var array<int, array<string, array<string, mixed>|null>>
+     */
+    private array $filterByIndex = [];
+
     public function __construct(Builder $builder)
     {
         $this->builder = $builder;
@@ -59,7 +78,7 @@ class Collection extends AbstractExtension
      */
     public function filterBy(PagesCollection $pages, string $variable, string $value): CollectionInterface
     {
-        $filteredPages = $pages->filter(function (Page $page) use ($variable, $value) {
+        $filter = function (Page $page) use ($variable, $value): bool {
             // is a dedicated getter exists?
             $method = 'get' . ucfirst($variable);
             if (method_exists($page, $method) && $page->$method() == $value) {
@@ -69,9 +88,91 @@ class Collection extends AbstractExtension
             if ($page->getVariable($variable) == $value) {
                 return $page->getType() == Type::PAGE->value && $page->getVariable('redirect') === null;
             }
-        });
 
-        return $filteredPages;
+            return false;
+        };
+
+        // full scan for a variable that may change after the index is built,
+        // and for a numeric value, that may loosely match different strings (e.g.: "1e1" == "10")
+        if (!\in_array($variable, self::FILTER_BY_INDEXED_VARIABLES, true) || is_numeric($value)) {
+            return $pages->filter($filter);
+        }
+
+        // the same collection (e.g.: `site.pages`) is often filtered many times by the same variable:
+        // from the second time, index pages by values of the variable.
+        // Indexes are stored by version of the collection's content, which is kept by clones.
+        $version = $pages->getVersion();
+        // the most recently used version is moved last, and the least recently used one is forgotten
+        $indexes = $this->filterByIndex[$version] ?? [];
+        unset($this->filterByIndex[$version]);
+        if (\count($this->filterByIndex) >= self::FILTER_BY_INDEX_VERSIONS) {
+            unset($this->filterByIndex[array_key_first($this->filterByIndex)]);
+        }
+        if (!\array_key_exists($variable, $indexes)) {
+            $indexes[$variable] = null;
+            $this->filterByIndex[$version] = $indexes;
+
+            return $pages->filter($filter);
+        }
+        $index = $indexes[$variable] ??= $this->buildFilterByIndex($pages, $variable);
+        $this->filterByIndex[$version] = $indexes;
+
+        // candidates are pages with this value, and pages with a value that may loosely match it;
+        // all of them are checked with the filter to keep the exact same behavior
+        $items = $pages->toArray();
+        $ranks = array_merge($index['values'][$value] ?? [], $index['others']);
+        sort($ranks);
+        $filtered = [];
+        foreach ($ranks as $rank) {
+            $key = $index['keys'][$rank];
+            if (isset($items[$key]) && $filter($items[$key])) {
+                $filtered[$key] = $items[$key];
+            }
+        }
+
+        return new PagesCollection($pages->getId(), $filtered);
+    }
+
+    /**
+     * Builds the index of pages ranks (in the collection order) by the (string) values of a variable.
+     *
+     * @return array{keys: array<int, int>, values: array<string, array<int, int>>, others: array<int, int>}
+     */
+    private function buildFilterByIndex(PagesCollection $pages, string $variable): array
+    {
+        $items = $pages->toArray();
+        $index = ['keys' => array_keys($items), 'values' => [], 'others' => []];
+        $method = 'get' . ucfirst($variable);
+        foreach (array_values($items) as $position => $page) {
+            $values = [$page->getVariable($variable)];
+            if (method_exists($page, $method)) {
+                $values[] = $page->$method();
+            }
+            foreach ($values as $pageValue) {
+                // the filtered value is a non-numeric string: with loose comparison,
+                // null and false can only match "", integers are compared as strings, arrays never match,
+                // others (true, floats, objects) are always candidates
+                $key = match (true) {
+                    \is_string($pageValue) => $pageValue,
+                    $pageValue === null, $pageValue === false => '',
+                    \is_int($pageValue) => (string) $pageValue,
+                    \is_array($pageValue) => null,
+                    default => false,
+                };
+                if (\is_string($key)) {
+                    $index['values'][$key][$position] = $position;
+                } elseif ($key === false) {
+                    $index['others'][$position] = $position;
+                }
+            }
+        }
+        // a page could be referenced twice (getter and variable)
+        foreach ($index['values'] as $key => $positions) {
+            $index['values'][$key] = array_values($positions);
+        }
+        $index['others'] = array_values($index['others']);
+
+        return $index;
     }
 
     /**
