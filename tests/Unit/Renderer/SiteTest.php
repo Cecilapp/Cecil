@@ -60,6 +60,27 @@ class SiteTest extends TestCase
             (new Page('fr-page-3'))->setVariable('language', 'fr'),
         ]));
         self::assertSame(['fr-page-3'], $this->ids($site->getPages()));
+
+        // a page replaced by another object
+        $builder->getPages()->replace('fr-page-3', (new Page('fr-page-3'))->setVariable('language', 'fr')->setVariable('title', 'New'));
+        self::assertSame('New', $site->getPages()->get('fr-page-3')->getVariable('title'));
+
+        // a page removed
+        $builder->getPages()->remove('fr-page-3');
+        self::assertSame([], $this->ids($site->getPages()));
+    }
+
+    public function testPagesAreKeptWhenTheSamePageIsPutBack(): void
+    {
+        $builder = $this->createBuilder();
+        $site = new Site($builder, 'fr');
+        $page = $site->getPages()->get('fr-page');
+
+        // what the Render step does for each page
+        $builder->getPages()->replace('fr-page', $builder->getPages()->get('fr-page'));
+
+        self::assertSame($page, $site->getPages()->get('fr-page'));
+        self::assertSame(['fr-page'], $this->ids($site->getPages()));
     }
 
     /**

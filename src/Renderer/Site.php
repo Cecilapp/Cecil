@@ -52,14 +52,9 @@ class Site implements \ArrayAccess
     private ?\Cecil\Collection\Page\Collection $pages = null;
 
     /**
-     * Builder's pages collection from which $pages was filtered.
+     * Version of the builder's pages collection from which $pages was filtered.
      */
-    private ?\Cecil\Collection\Page\Collection $pagesSource = null;
-
-    /**
-     * Number of items of $pagesSource when $pages was filtered.
-     */
-    private int $pagesSourceCount = 0;
+    private ?int $pagesSourceVersion = null;
 
     public function __construct(BuildContextInterface $builder, string $language)
     {
@@ -185,9 +180,8 @@ class Site implements \ArrayAccess
         // memoizes the filtered collection: `site.pages` is often accessed
         // several times per rendered page, and filtering is O(n)
         $source = $this->builder->getPages();
-        if ($this->pages === null || $source !== $this->pagesSource || \count($source) !== $this->pagesSourceCount) {
-            $this->pagesSource = $source;
-            $this->pagesSourceCount = \count($source);
+        if ($this->pages === null || $source->getVersion() !== $this->pagesSourceVersion) {
+            $this->pagesSourceVersion = $source->getVersion();
             $this->pages = $this->filterPages($source);
         }
 
