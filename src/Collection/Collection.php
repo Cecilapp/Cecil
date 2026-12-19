@@ -32,6 +32,27 @@ class Collection implements CollectionInterface
      * @var array<int, T>
      */
     protected $items = [];
+    /**
+     * Index of items positions by their identifier, built on demand.
+     * @var array<string, int>|null
+     */
+    private ?array $positions = null;
+    /**
+     * Number of items identifiers changed when the index was built.
+     */
+    private int $positionsIdChanges = 0;
+    /**
+     * Whether several items share an identifier, when the index was built.
+     */
+    private bool $duplicates = false;
+    /**
+     * Version of the collection's content.
+     */
+    private int $version;
+    /**
+     * Last version given to a collection.
+     */
+    private static int $versions = 0;
 
     /**
      * @param array<int, T> $items
@@ -40,6 +61,16 @@ class Collection implements CollectionInterface
     {
         $this->setId($id);
         $this->items = $items;
+        $this->version = ++self::$versions;
+    }
+
+    /**
+     * Returns the version of the collection's content: it changes when items are added, replaced or removed,
+     * and is kept by a clone (until it is changed).
+     */
+    public function getVersion(): int
+    {
+        return $this->version;
     }
 
     /**
@@ -67,9 +98,53 @@ class Collection implements CollectionInterface
      */
     protected function searchItem(string $id): array
     {
-        return array_filter($this->items, function (ItemInterface $item) use ($id) {
-            return $item->getId() == $id;
-        });
+        $position = $this->findPosition($id);
+        if ($position === null) {
+            return [];
+        }
+
+        return [$position => $this->items[$position]];
+    }
+
+    /**
+     * Returns the position of an item from its identifier, or null if it does not exist.
+     *
+     * Uses an index (built on demand) instead of a full scan of the items.
+     */
+    private function findPosition(string $id): ?int
+    {
+        $position = $this->getPositions()[$id] ?? null;
+        // the index is stale (e.g.: an item identifier has been changed): rebuild it
+        if ($position !== null && (!isset($this->items[$position]) || $this->items[$position]->getId() !== $id)) {
+            $this->positions = null;
+            $position = $this->getPositions()[$id] ?? null;
+        }
+
+        return $position;
+    }
+
+    /**
+     * Returns the index of items positions by their identifier.
+     *
+     * @return array<string, int>
+     */
+    private function getPositions(): array
+    {
+        // (re)builds the index if an item identifier has been changed since
+        if ($this->positions === null || $this->positionsIdChanges !== Item::getIdChanges()) {
+            $this->positions = [];
+            $this->positionsIdChanges = Item::getIdChanges();
+            $this->duplicates = false;
+            foreach ($this->items as $position => $item) {
+                if (isset($this->positions[$item->getId()])) {
+                    $this->duplicates = true;
+                    continue;
+                }
+                $this->positions[$item->getId()] = $position;
+            }
+        }
+
+        return $this->positions;
     }
 
     /**
@@ -109,6 +184,10 @@ class Collection implements CollectionInterface
             throw new \DomainException(\sprintf('Failed adding "%s" in "%s" collection: item already exists.', $item->getId(), $this->getId()));
         }
         $this->items[] = $item;
+        $this->version = ++self::$versions;
+        if ($this->positions !== null) {
+            $this->positions[$item->getId()] = (int) array_key_last($this->items);
+        }
 
         return $this;
     }
@@ -123,7 +202,15 @@ class Collection implements CollectionInterface
     public function replace(string $id, ItemInterface $item): CollectionInterface
     {
         try {
-            $this->items[$this->getPosition($id)] = $item;
+            $position = $this->getPosition($id);
+            // putting back the same object does not change the collection
+            if ($this->items[$position] !== $item) {
+                $this->items[$position] = $item;
+                $this->version = ++self::$versions;
+            }
+            if ($item->getId() !== $id) {
+                $this->positions = null;
+            }
         } catch (\DomainException) {
             throw new \DomainException(\sprintf('Failed replacing "%s" in "%s" collection: item does not exist.', $id, $this->getId()));
         }
@@ -140,6 +227,13 @@ class Collection implements CollectionInterface
     {
         try {
             unset($this->items[$this->getPosition($id)]);
+            $this->version = ++self::$versions;
+            // another item may have the same identifier
+            if ($this->duplicates) {
+                $this->positions = null;
+            } else {
+                unset($this->positions[$id]);
+            }
         } catch (\DomainException) {
             throw new \DomainException(\sprintf('Failed removing "%s" in "%s" collection: item does not exist.', $id, $this->getId()));
         }
