@@ -290,7 +290,7 @@ class Config
      */
     public function has(string $key, ?string $language = null, bool $fallback = true): bool
     {
-        $memoryKey = "has|$key|$language|" . (int) $fallback;
+        $memoryKey = 'has|' . serialize([$key, $language, $fallback]);
         if (\array_key_exists($memoryKey, $this->memory)) {
             return $this->memory[$memoryKey];
         }
@@ -327,7 +327,7 @@ class Config
      */
     public function get(string $key, ?string $language = null, bool $fallback = true)
     {
-        $memoryKey = "get|$key|$language|" . (int) $fallback;
+        $memoryKey = 'get|' . serialize([$key, $language, $fallback]);
         if (\array_key_exists($memoryKey, $this->memory)) {
             return $this->memory[$memoryKey];
         }

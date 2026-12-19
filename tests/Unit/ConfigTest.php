@@ -55,6 +55,21 @@ class ConfigTest extends TestCase
         self::assertCount(1, $config->get('menus')['main']);
     }
 
+    public function testUndefinedLanguageIsRejectedAfterReadingTheSameKey(): void
+    {
+        $config = new Config(['title' => 'Title']);
+        self::assertTrue($config->has('title'));
+        self::assertSame('Title', $config->get('title'));
+
+        try {
+            $config->has('title', '');
+            self::fail('An undefined language must be rejected by has().');
+        } catch (ConfigException) {
+        }
+        $this->expectException(ConfigException::class);
+        $config->get('title', '');
+    }
+
     public function testEmptyCacheDirectoryIsRejectedWhenCacheIsEnabled(): void
     {
         $this->expectException(ConfigException::class);
