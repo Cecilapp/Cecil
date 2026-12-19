@@ -215,6 +215,27 @@
 
 
 
+<h4 id="toc-constants">
+    Constants
+    <a href="classes/Cecil-Renderer-Extension-Collection.html#toc-constants" class="headerlink"><i class="fas fa-link"></i></a>
+
+</h4>
+<dl class="phpdocumentor-table-of-contents">
+            <dt class="phpdocumentor-table-of-contents__entry -constant -private">
+    <a class="" href="classes/Cecil-Renderer-Extension-Collection.html#constant_FILTER_BY_INDEX_VERSIONS">FILTER_BY_INDEX_VERSIONS</a>
+    <span>
+        &nbsp;: mixed&nbsp;= 8                            </span>
+</dt>
+<dd>Maximum number of collections versions for which filterBy() keeps indexes.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -private">
+    <a class="" href="classes/Cecil-Renderer-Extension-Collection.html#constant_FILTER_BY_INDEXED_VARIABLES">FILTER_BY_INDEXED_VARIABLES</a>
+    <span>
+        &nbsp;: mixed&nbsp;= [&#039;layout&#039;, &#039;folder&#039;, &#039;section&#039;, &#039;type&#039;, &#039;langua...                            </span>
+</dt>
+<dd>Variables indexed by filterBy(): their values are not expected to change during rendering.</dd>
+
+    </dl>
 
 
 <h4 id="toc-properties">
@@ -228,6 +249,14 @@
     <span>
                         &nbsp;: <a href="classes/Cecil-Builder.html"><abbr title="\Cecil\Builder">Builder</abbr></a>            </span>
 </dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -private">
+    <a class="" href="classes/Cecil-Renderer-Extension-Collection.html#property_filterByIndex">$filterByIndex</a>
+    <span>
+                        &nbsp;: array&lt;int, array&lt;string, array&lt;string, mixed&gt;|null&gt;&gt;            </span>
+</dt>
+<dd>Indexes used by filterBy(), per version of collection and per variable
+(`null` when the collection has been filtered only once by the variable).</dd>
 
     </dl>
 
@@ -284,11 +313,89 @@
 </dt>
 <dd>Sorts a collection by weight.</dd>
 
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/Cecil-Renderer-Extension-Collection.html#method_buildFilterByIndex">buildFilterByIndex()</a>
+    <span>
+                                &nbsp;: array{keys: array<int,int>, values: array<string,array<int,int>>, others: array<int,int>}    </span>
+</dt>
+<dd>Builds the index of pages ranks (in the collection order) by the (string) values of a variable.</dd>
+
     </dl>
 
 
 
         
+    <section class="phpdocumentor-constants">
+        <h3 class="phpdocumentor-elements__header" id="constants">
+            Constants
+            <a href="classes/Cecil-Renderer-Extension-Collection.html#constants" class="headerlink"><i class="fas fa-link"></i></a>
+
+        </h3>
+                    <article class="phpdocumentor-element -constant -private ">
+    <h4 class="phpdocumentor-element__name" id="constant_FILTER_BY_INDEX_VERSIONS">
+        FILTER_BY_INDEX_VERSIONS
+        <a href="classes/Cecil-Renderer-Extension-Collection.html#constant_FILTER_BY_INDEX_VERSIONS" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Extension/Collection.php"><a href="files/src-renderer-extension-collection.html"><abbr title="src/Renderer/Extension/Collection.php">Collection.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">36</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Maximum number of collections versions for which filterBy() keeps indexes.</p>
+
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">FILTER_BY_INDEX_VERSIONS</span>
+    = <span class="phpdocumentor-signature__default-value">8</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -private ">
+    <h4 class="phpdocumentor-element__name" id="constant_FILTER_BY_INDEXED_VARIABLES">
+        FILTER_BY_INDEXED_VARIABLES
+        <a href="classes/Cecil-Renderer-Extension-Collection.html#constant_FILTER_BY_INDEXED_VARIABLES" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Extension/Collection.php"><a href="files/src-renderer-extension-collection.html"><abbr title="src/Renderer/Extension/Collection.php">Collection.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">42</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Variables indexed by filterBy(): their values are not expected to change during rendering.</p>
+
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">FILTER_BY_INDEXED_VARIABLES</span>
+    = <span class="phpdocumentor-signature__default-value">[&#039;layout&#039;, &#039;folder&#039;, &#039;section&#039;, &#039;type&#039;, &#039;language&#039;]</span>
+</code>
+
+
+        <section class="phpdocumentor-description"><p>Other variables (e.g.: custom front matter) may be changed by a template, a plugin or a subscriber.</p>
+</section>
+
+    
+    
+
+        
+    </article>
+            </section>
 
         
     <section class="phpdocumentor-properties">
@@ -334,6 +441,45 @@
         
 
 </article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -private
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_filterByIndex">
+        $filterByIndex
+        <a href="classes/Cecil-Renderer-Extension-Collection.html#property_filterByIndex" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Extension/Collection.php"><a href="files/src-renderer-extension-collection.html"><abbr title="src/Renderer/Extension/Collection.php">Collection.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">50</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Indexes used by filterBy(), per version of collection and per variable
+(`null` when the collection has been filtered only once by the variable).</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__type">array&lt;int, array&lt;string, array&lt;string, mixed&gt;|null&gt;&gt;</span>
+    <span class="phpdocumentor-signature__name">$filterByIndex</span>
+     = <span class="phpdocumentor-signature__default-value">[]</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
             </section>
 
             <section class="phpdocumentor-methods">
@@ -356,7 +502,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Extension/Collection.php"><a href="files/src-renderer-extension-collection.html"><abbr title="src/Renderer/Extension/Collection.php">Collection.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">33</span>
+    <span class="phpdocumentor-element-found-in__line">52</span>
 
     </aside>
 
@@ -400,7 +546,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Extension/Collection.php"><a href="files/src-renderer-extension-collection.html"><abbr title="src/Renderer/Extension/Collection.php">Collection.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">60</span>
+    <span class="phpdocumentor-element-found-in__line">79</span>
 
     </aside>
 
@@ -463,7 +609,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Extension/Collection.php"><a href="files/src-renderer-extension-collection.html"><abbr title="src/Renderer/Extension/Collection.php">Collection.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">52</span>
+    <span class="phpdocumentor-element-found-in__line">71</span>
 
     </aside>
 
@@ -519,7 +665,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Extension/Collection.php"><a href="files/src-renderer-extension-collection.html"><abbr title="src/Renderer/Extension/Collection.php">Collection.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">38</span>
+    <span class="phpdocumentor-element-found-in__line">57</span>
 
     </aside>
 
@@ -568,7 +714,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Extension/Collection.php"><a href="files/src-renderer-extension-collection.html"><abbr title="src/Renderer/Extension/Collection.php">Collection.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">134</span>
+    <span class="phpdocumentor-element-found-in__line">235</span>
 
     </aside>
 
@@ -631,7 +777,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Extension/Collection.php"><a href="files/src-renderer-extension-collection.html"><abbr title="src/Renderer/Extension/Collection.php">Collection.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">84</span>
+    <span class="phpdocumentor-element-found-in__line">185</span>
 
     </aside>
 
@@ -680,7 +826,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Extension/Collection.php"><a href="files/src-renderer-extension-collection.html"><abbr title="src/Renderer/Extension/Collection.php">Collection.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">103</span>
+    <span class="phpdocumentor-element-found-in__line">204</span>
 
     </aside>
 
@@ -715,6 +861,62 @@
             </section>
 
 </article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_buildFilterByIndex">
+        buildFilterByIndex()
+        <a href="classes/Cecil-Renderer-Extension-Collection.html#method_buildFilterByIndex" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Extension/Collection.php"><a href="files/src-renderer-extension-collection.html"><abbr title="src/Renderer/Extension/Collection.php">Collection.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">141</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Builds the index of pages ranks (in the collection order) by the (string) values of a variable.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">buildFilterByIndex</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Cecil-Collection-Page-Collection.html"><abbr title="\Cecil\Collection\Page\Collection">Collection</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pages</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$variable</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array{keys: array<int,int>, values: array<string,array<int,int>>, others: array<int,int>}</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$pages</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Cecil-Collection-Page-Collection.html"><abbr title="\Cecil\Collection\Page\Collection">Collection</abbr></a></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$variable</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array{keys: array<int,int>, values: array<string,array<int,int>>, others: array<int,int>}</span>
+            </section>
+
+</article>
             </section>
 
         
@@ -729,15 +931,24 @@
             <li class="phpdocumentor-on-this-page-section__title">Table Of Contents</li>
             <li>
                 <ul class="phpdocumentor-list -clean">
+                                        <li><a href="classes/Cecil-Renderer-Extension-Collection.html#toc-constants">Constants</a></li>
                                                             <li><a href="classes/Cecil-Renderer-Extension-Collection.html#toc-properties">Properties</a></li>
                                                             <li><a href="classes/Cecil-Renderer-Extension-Collection.html#toc-methods">Methods</a></li>
                                     </ul>
             </li>
+                            <li class="phpdocumentor-on-this-page-section__title">Constants</li>
+                <li>
+                    <ul class="phpdocumentor-list -clean">
+                                                    <li class=""><a href="classes/Cecil-Renderer-Extension-Collection.html#constant_FILTER_BY_INDEX_VERSIONS">FILTER_BY_INDEX_VERSIONS</a></li>
+                                                    <li class=""><a href="classes/Cecil-Renderer-Extension-Collection.html#constant_FILTER_BY_INDEXED_VARIABLES">FILTER_BY_INDEXED_VARIABLES</a></li>
+                                            </ul>
+                </li>
             
                             <li class="phpdocumentor-on-this-page-section__title">Properties</li>
                 <li>
                     <ul class="phpdocumentor-list -clean">
                                                     <li class=""><a href="classes/Cecil-Renderer-Extension-Collection.html#property_builder">$builder</a></li>
+                                                    <li class=""><a href="classes/Cecil-Renderer-Extension-Collection.html#property_filterByIndex">$filterByIndex</a></li>
                                             </ul>
                 </li>
             
@@ -751,6 +962,7 @@
                                             <li class=""><a href="classes/Cecil-Renderer-Extension-Collection.html#method_sortByDate">sortByDate()</a></li>
                                             <li class=""><a href="classes/Cecil-Renderer-Extension-Collection.html#method_sortByTitle">sortByTitle()</a></li>
                                             <li class=""><a href="classes/Cecil-Renderer-Extension-Collection.html#method_sortByWeight">sortByWeight()</a></li>
+                                            <li class=""><a href="classes/Cecil-Renderer-Extension-Collection.html#method_buildFilterByIndex">buildFilterByIndex()</a></li>
                                     </ul>
             </li>
                     </ul>

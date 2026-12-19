@@ -267,6 +267,20 @@ based on the current language or all pages regardless of their translation.</p>
 </dt>
 <dd>Current language code.</dd>
 
+            <dt class="phpdocumentor-table-of-contents__entry -property -private">
+    <a class="" href="classes/Cecil-Renderer-Site.html#property_pages">$pages</a>
+    <span>
+                        &nbsp;: <a href="classes/Cecil-Collection-Page-Collection.html"><abbr title="\Cecil\Collection\Page\Collection">Collection</abbr></a>|null            </span>
+</dt>
+<dd>Pages collection, in the current language, memoized by getPages().</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -private">
+    <a class="" href="classes/Cecil-Renderer-Site.html#property_pagesSourceVersion">$pagesSourceVersion</a>
+    <span>
+                        &nbsp;: int|null            </span>
+</dt>
+<dd>Version of the builder&#039;s pages collection from which $pages was filtered.</dd>
+
     </dl>
 
 <h4 id="toc-methods">
@@ -350,6 +364,13 @@ based on the current language or all pages regardless of their translation.</p>
                                 &nbsp;: void    </span>
 </dt>
 <dd>Implements \ArrayAccess.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/Cecil-Renderer-Site.html#method_filterPages">filterPages()</a>
+    <span>
+                                &nbsp;: <a href="classes/Cecil-Collection-Page-Collection.html"><abbr title="\Cecil\Collection\Page\Collection">Collection</abbr></a>    </span>
+</dt>
+<dd>Filters pages in the current language.</dd>
 
     </dl>
 
@@ -478,6 +499,82 @@ based on the current language or all pages regardless of their translation.</p>
         
 
 </article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -private
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_pages">
+        $pages
+        <a href="classes/Cecil-Renderer-Site.html#property_pages" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Site.php"><a href="files/src-renderer-site.html"><abbr title="src/Renderer/Site.php">Site.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">52</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Pages collection, in the current language, memoized by getPages().</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__type"><a href="classes/Cecil-Collection-Page-Collection.html"><abbr title="\Cecil\Collection\Page\Collection">Collection</abbr></a>|null</span>
+    <span class="phpdocumentor-signature__name">$pages</span>
+     = <span class="phpdocumentor-signature__default-value">null</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -private
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_pagesSourceVersion">
+        $pagesSourceVersion
+        <a href="classes/Cecil-Renderer-Site.html#property_pagesSourceVersion" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Site.php"><a href="files/src-renderer-site.html"><abbr title="src/Renderer/Site.php">Site.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">57</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Version of the builder&#039;s pages collection from which $pages was filtered.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__type">int|null</span>
+    <span class="phpdocumentor-signature__name">$pagesSourceVersion</span>
+     = <span class="phpdocumentor-signature__default-value">null</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
             </section>
 
             <section class="phpdocumentor-methods">
@@ -500,7 +597,7 @@ based on the current language or all pages regardless of their translation.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Site.php"><a href="files/src-renderer-site.html"><abbr title="src/Renderer/Site.php">Site.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">49</span>
+    <span class="phpdocumentor-element-found-in__line">59</span>
 
     </aside>
 
@@ -551,7 +648,7 @@ based on the current language or all pages regardless of their translation.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Site.php"><a href="files/src-renderer-site.html"><abbr title="src/Renderer/Site.php">Site.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">186</span>
+    <span class="phpdocumentor-element-found-in__line">213</span>
 
     </aside>
 
@@ -590,7 +687,7 @@ based on the current language or all pages regardless of their translation.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Site.php"><a href="files/src-renderer-site.html"><abbr title="src/Renderer/Site.php">Site.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">212</span>
+    <span class="phpdocumentor-element-found-in__line">239</span>
 
     </aside>
 
@@ -646,7 +743,7 @@ based on the current language or all pages regardless of their translation.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Site.php"><a href="files/src-renderer-site.html"><abbr title="src/Renderer/Site.php">Site.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">144</span>
+    <span class="phpdocumentor-element-found-in__line">154</span>
 
     </aside>
 
@@ -716,7 +813,7 @@ based on the current language or all pages regardless of their translation.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Site.php"><a href="files/src-renderer-site.html"><abbr title="src/Renderer/Site.php">Site.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">168</span>
+    <span class="phpdocumentor-element-found-in__line">178</span>
 
     </aside>
 
@@ -755,7 +852,7 @@ based on the current language or all pages regardless of their translation.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Site.php"><a href="files/src-renderer-site.html"><abbr title="src/Renderer/Site.php">Site.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">194</span>
+    <span class="phpdocumentor-element-found-in__line">221</span>
 
     </aside>
 
@@ -794,7 +891,7 @@ based on the current language or all pages regardless of their translation.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Site.php"><a href="files/src-renderer-site.html"><abbr title="src/Renderer/Site.php">Site.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">202</span>
+    <span class="phpdocumentor-element-found-in__line">229</span>
 
     </aside>
 
@@ -833,7 +930,7 @@ based on the current language or all pages regardless of their translation.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Site.php"><a href="files/src-renderer-site.html"><abbr title="src/Renderer/Site.php">Site.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">63</span>
+    <span class="phpdocumentor-element-found-in__line">73</span>
 
     </aside>
 
@@ -893,7 +990,7 @@ based on the current language or all pages regardless of their translation.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Site.php"><a href="files/src-renderer-site.html"><abbr title="src/Renderer/Site.php">Site.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">86</span>
+    <span class="phpdocumentor-element-found-in__line">96</span>
 
     </aside>
 
@@ -953,7 +1050,7 @@ based on the current language or all pages regardless of their translation.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Site.php"><a href="files/src-renderer-site.html"><abbr title="src/Renderer/Site.php">Site.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">122</span>
+    <span class="phpdocumentor-element-found-in__line">132</span>
 
     </aside>
 
@@ -1031,7 +1128,7 @@ based on the current language or all pages regardless of their translation.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Site.php"><a href="files/src-renderer-site.html"><abbr title="src/Renderer/Site.php">Site.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">134</span>
+    <span class="phpdocumentor-element-found-in__line">144</span>
 
     </aside>
 
@@ -1088,6 +1185,55 @@ based on the current language or all pages regardless of their translation.</p>
     
     
 </article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_filterPages">
+        filterPages()
+        <a href="classes/Cecil-Renderer-Site.html#method_filterPages" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Site.php"><a href="files/src-renderer-site.html"><abbr title="src/Renderer/Site.php">Site.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">195</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Filters pages in the current language.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">filterPages</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Cecil-Collection-Page-Collection.html"><abbr title="\Cecil\Collection\Page\Collection">Collection</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pages</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/Cecil-Collection-Page-Collection.html"><abbr title="\Cecil\Collection\Page\Collection">Collection</abbr></a></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$pages</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Cecil-Collection-Page-Collection.html"><abbr title="\Cecil\Collection\Page\Collection">Collection</abbr></a></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><a href="classes/Cecil-Collection-Page-Collection.html"><abbr title="\Cecil\Collection\Page\Collection">Collection</abbr></a></span>
+            </section>
+
+</article>
             </section>
 
         
@@ -1113,6 +1259,8 @@ based on the current language or all pages regardless of their translation.</p>
                                                     <li class=""><a href="classes/Cecil-Renderer-Site.html#property_builder">$builder</a></li>
                                                     <li class=""><a href="classes/Cecil-Renderer-Site.html#property_config">$config</a></li>
                                                     <li class=""><a href="classes/Cecil-Renderer-Site.html#property_language">$language</a></li>
+                                                    <li class=""><a href="classes/Cecil-Renderer-Site.html#property_pages">$pages</a></li>
+                                                    <li class=""><a href="classes/Cecil-Renderer-Site.html#property_pagesSourceVersion">$pagesSourceVersion</a></li>
                                             </ul>
                 </li>
             
@@ -1130,6 +1278,7 @@ based on the current language or all pages regardless of their translation.</p>
                                             <li class=""><a href="classes/Cecil-Renderer-Site.html#method_offsetGet">offsetGet()</a></li>
                                             <li class=""><a href="classes/Cecil-Renderer-Site.html#method_offsetSet">offsetSet()</a></li>
                                             <li class=""><a href="classes/Cecil-Renderer-Site.html#method_offsetUnset">offsetUnset()</a></li>
+                                            <li class=""><a href="classes/Cecil-Renderer-Site.html#method_filterPages">filterPages()</a></li>
                                     </ul>
             </li>
                     </ul>

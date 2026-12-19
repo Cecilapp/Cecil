@@ -1236,6 +1236,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Cecil-Collection-Collection.html#method___construct"
         },                {
+            "fqsen": "\\Cecil\\Collection\\Collection\u003A\u003AgetVersion\u0028\u0029",
+            "name": "getVersion",
+            "summary": "Returns\u0020the\u0020version\u0020of\u0020the\u0020collection\u0027s\u0020content\u003A\u0020it\u0020changes\u0020when\u0020items\u0020are\u0020added,\u0020replaced\u0020or\u0020removed,\nand\u0020is\u0020kept\u0020by\u0020a\u0020clone\u0020\u0028until\u0020it\u0020is\u0020changed\u0029.",
+            "url": "classes/Cecil-Collection-Collection.html#method_getVersion"
+        },                {
             "fqsen": "\\Cecil\\Collection\\Collection\u003A\u003AsetId\u0028\u0029",
             "name": "setId",
             "summary": "Set\u0020the\u0020collection\u0027s\u0020identifier.",
@@ -1250,6 +1255,16 @@ Search.appendIndex(
             "name": "searchItem",
             "summary": "Search\u0020an\u0020item\u0020by\u0020ID.",
             "url": "classes/Cecil-Collection-Collection.html#method_searchItem"
+        },                {
+            "fqsen": "\\Cecil\\Collection\\Collection\u003A\u003AfindPosition\u0028\u0029",
+            "name": "findPosition",
+            "summary": "Returns\u0020the\u0020position\u0020of\u0020an\u0020item\u0020from\u0020its\u0020identifier,\u0020or\u0020null\u0020if\u0020it\u0020does\u0020not\u0020exist.",
+            "url": "classes/Cecil-Collection-Collection.html#method_findPosition"
+        },                {
+            "fqsen": "\\Cecil\\Collection\\Collection\u003A\u003AgetPositions\u0028\u0029",
+            "name": "getPositions",
+            "summary": "Returns\u0020the\u0020index\u0020of\u0020items\u0020positions\u0020by\u0020their\u0020identifier.",
+            "url": "classes/Cecil-Collection-Collection.html#method_getPositions"
         },                {
             "fqsen": "\\Cecil\\Collection\\Collection\u003A\u003AgetPosition\u0028\u0029",
             "name": "getPosition",
@@ -1371,6 +1386,31 @@ Search.appendIndex(
             "summary": "Collection\u0027s\u0020items.",
             "url": "classes/Cecil-Collection-Collection.html#property_items"
         },                {
+            "fqsen": "\\Cecil\\Collection\\Collection\u003A\u003A\u0024positions",
+            "name": "positions",
+            "summary": "Index\u0020of\u0020items\u0020positions\u0020by\u0020their\u0020identifier,\u0020built\u0020on\u0020demand.",
+            "url": "classes/Cecil-Collection-Collection.html#property_positions"
+        },                {
+            "fqsen": "\\Cecil\\Collection\\Collection\u003A\u003A\u0024positionsIdChanges",
+            "name": "positionsIdChanges",
+            "summary": "Number\u0020of\u0020items\u0020identifiers\u0020changed\u0020when\u0020the\u0020index\u0020was\u0020built.",
+            "url": "classes/Cecil-Collection-Collection.html#property_positionsIdChanges"
+        },                {
+            "fqsen": "\\Cecil\\Collection\\Collection\u003A\u003A\u0024duplicates",
+            "name": "duplicates",
+            "summary": "Whether\u0020several\u0020items\u0020share\u0020an\u0020identifier,\u0020when\u0020the\u0020index\u0020was\u0020built.",
+            "url": "classes/Cecil-Collection-Collection.html#property_duplicates"
+        },                {
+            "fqsen": "\\Cecil\\Collection\\Collection\u003A\u003A\u0024version",
+            "name": "version",
+            "summary": "Version\u0020of\u0020the\u0020collection\u0027s\u0020content.",
+            "url": "classes/Cecil-Collection-Collection.html#property_version"
+        },                {
+            "fqsen": "\\Cecil\\Collection\\Collection\u003A\u003A\u0024versions",
+            "name": "versions",
+            "summary": "Last\u0020version\u0020given\u0020to\u0020a\u0020collection.",
+            "url": "classes/Cecil-Collection-Collection.html#property_versions"
+        },                {
             "fqsen": "\\Cecil\\Collection\\CollectionInterface",
             "name": "CollectionInterface",
             "summary": "Collection\u0020interface.",
@@ -1481,6 +1521,11 @@ Search.appendIndex(
             "summary": "Set\u0020the\u0020item\u0027s\u0020identifier.",
             "url": "classes/Cecil-Collection-Item.html#method_setId"
         },                {
+            "fqsen": "\\Cecil\\Collection\\Item\u003A\u003AgetIdChanges\u0028\u0029",
+            "name": "getIdChanges",
+            "summary": "Returns\u0020the\u0020number\u0020of\u0020identifiers\u0020changed,\u0020for\u0020all\u0020items.",
+            "url": "classes/Cecil-Collection-Item.html#method_getIdChanges"
+        },                {
             "fqsen": "\\Cecil\\Collection\\Item\u003A\u003AgetId\u0028\u0029",
             "name": "getId",
             "summary": "Returns\u0020the\u0020item\u0027s\u0020identifier.",
@@ -1515,6 +1560,16 @@ Search.appendIndex(
             "name": "id",
             "summary": "Item\u0027s\u0020identifier.",
             "url": "classes/Cecil-Collection-Item.html#property_id"
+        },                {
+            "fqsen": "\\Cecil\\Collection\\Item\u003A\u003A\u0024idChanges",
+            "name": "idChanges",
+            "summary": "Number\u0020of\u0020identifiers\u0020changed\u0020\u0028after\u0020the\u0020first\u0020one\u0029,\u0020used\u0020by\u0020collections\u0020to\u0020keep\u0020their\u0020index\u0020up\u0020to\u0020date.",
+            "url": "classes/Cecil-Collection-Item.html#property_idChanges"
+        },                {
+            "fqsen": "\\Cecil\\Collection\\Item\u003A\u003A\u0024hasId",
+            "name": "hasId",
+            "summary": "Whether\u0020the\u0020identifier\u0020has\u0020been\u0020set.",
+            "url": "classes/Cecil-Collection-Item.html#property_hasId"
         },                {
             "fqsen": "\\Cecil\\Collection\\Item\u003A\u003A\u0024properties",
             "name": "properties",
@@ -5826,6 +5881,11 @@ Search.appendIndex(
             "summary": "Filters\u0020a\u0020pages\u0020collection\u0020by\u0020variable\u0027s\u0020name\/value.",
             "url": "classes/Cecil-Renderer-Extension-Collection.html#method_filterBy"
         },                {
+            "fqsen": "\\Cecil\\Renderer\\Extension\\Collection\u003A\u003AbuildFilterByIndex\u0028\u0029",
+            "name": "buildFilterByIndex",
+            "summary": "Builds\u0020the\u0020index\u0020of\u0020pages\u0020ranks\u0020\u0028in\u0020the\u0020collection\u0020order\u0029\u0020by\u0020the\u0020\u0028string\u0029\u0020values\u0020of\u0020a\u0020variable.",
+            "url": "classes/Cecil-Renderer-Extension-Collection.html#method_buildFilterByIndex"
+        },                {
             "fqsen": "\\Cecil\\Renderer\\Extension\\Collection\u003A\u003AsortByTitle\u0028\u0029",
             "name": "sortByTitle",
             "summary": "Sorts\u0020a\u0020collection\u0020by\u0020title.",
@@ -5841,10 +5901,25 @@ Search.appendIndex(
             "summary": "Sorts\u0020by\u0020creation\u0020date\u0020\u0028or\u0020\u0027updated\u0027\u0020date\u0029\u003A\u0020the\u0020most\u0020recent\u0020first.",
             "url": "classes/Cecil-Renderer-Extension-Collection.html#method_sortByDate"
         },                {
+            "fqsen": "\\Cecil\\Renderer\\Extension\\Collection\u003A\u003AFILTER_BY_INDEX_VERSIONS",
+            "name": "FILTER_BY_INDEX_VERSIONS",
+            "summary": "Maximum\u0020number\u0020of\u0020collections\u0020versions\u0020for\u0020which\u0020filterBy\u0028\u0029\u0020keeps\u0020indexes.",
+            "url": "classes/Cecil-Renderer-Extension-Collection.html#constant_FILTER_BY_INDEX_VERSIONS"
+        },                {
+            "fqsen": "\\Cecil\\Renderer\\Extension\\Collection\u003A\u003AFILTER_BY_INDEXED_VARIABLES",
+            "name": "FILTER_BY_INDEXED_VARIABLES",
+            "summary": "Variables\u0020indexed\u0020by\u0020filterBy\u0028\u0029\u003A\u0020their\u0020values\u0020are\u0020not\u0020expected\u0020to\u0020change\u0020during\u0020rendering.",
+            "url": "classes/Cecil-Renderer-Extension-Collection.html#constant_FILTER_BY_INDEXED_VARIABLES"
+        },                {
             "fqsen": "\\Cecil\\Renderer\\Extension\\Collection\u003A\u003A\u0024builder",
             "name": "builder",
             "summary": "",
             "url": "classes/Cecil-Renderer-Extension-Collection.html#property_builder"
+        },                {
+            "fqsen": "\\Cecil\\Renderer\\Extension\\Collection\u003A\u003A\u0024filterByIndex",
+            "name": "filterByIndex",
+            "summary": "Indexes\u0020used\u0020by\u0020filterBy\u0028\u0029,\u0020per\u0020version\u0020of\u0020collection\u0020and\u0020per\u0020variable\n\u0028\u0060null\u0060\u0020when\u0020the\u0020collection\u0020has\u0020been\u0020filtered\u0020only\u0020once\u0020by\u0020the\u0020variable\u0029.",
+            "url": "classes/Cecil-Renderer-Extension-Collection.html#property_filterByIndex"
         },                {
             "fqsen": "\\Cecil\\Renderer\\Extension\\Content",
             "name": "Content",
@@ -6476,6 +6551,11 @@ Search.appendIndex(
             "summary": "Returns\u0020all\u0020pages,\u0020in\u0020the\u0020current\u0020language.",
             "url": "classes/Cecil-Renderer-Site.html#method_getPages"
         },                {
+            "fqsen": "\\Cecil\\Renderer\\Site\u003A\u003AfilterPages\u0028\u0029",
+            "name": "filterPages",
+            "summary": "Filters\u0020pages\u0020in\u0020the\u0020current\u0020language.",
+            "url": "classes/Cecil-Renderer-Site.html#method_filterPages"
+        },                {
             "fqsen": "\\Cecil\\Renderer\\Site\u003A\u003AgetAllPages\u0028\u0029",
             "name": "getAllPages",
             "summary": "Returns\u0020all\u0020pages,\u0020regardless\u0020of\u0020their\u0020translation.",
@@ -6510,6 +6590,16 @@ Search.appendIndex(
             "name": "language",
             "summary": "Current\u0020language\u0020code.",
             "url": "classes/Cecil-Renderer-Site.html#property_language"
+        },                {
+            "fqsen": "\\Cecil\\Renderer\\Site\u003A\u003A\u0024pages",
+            "name": "pages",
+            "summary": "Pages\u0020collection,\u0020in\u0020the\u0020current\u0020language,\u0020memoized\u0020by\u0020getPages\u0028\u0029.",
+            "url": "classes/Cecil-Renderer-Site.html#property_pages"
+        },                {
+            "fqsen": "\\Cecil\\Renderer\\Site\u003A\u003A\u0024pagesSourceVersion",
+            "name": "pagesSourceVersion",
+            "summary": "Version\u0020of\u0020the\u0020builder\u0027s\u0020pages\u0020collection\u0020from\u0020which\u0020\u0024pages\u0020was\u0020filtered.",
+            "url": "classes/Cecil-Renderer-Site.html#property_pagesSourceVersion"
         },                {
             "fqsen": "\\Cecil\\Renderer\\Twig",
             "name": "Twig",
