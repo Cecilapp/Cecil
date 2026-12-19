@@ -127,6 +127,12 @@ class Config
      * @see Config::getLanguageDefault()
      */
     protected ?array $languages = null;
+    /**
+     * Results of has() and get(), by arguments: configuration is read very often (e.g.: to build each URL).
+     * Forgotten each time the configuration changes.
+     * @var array<string, mixed>
+     */
+    private array $memory = [];
 
     /**
      * Build the Config object with the default config + the optional given array.
@@ -139,6 +145,7 @@ class Config
         $defaultConfigFile = Util\File::getRealPath('../config/default.php');
         $this->default = new Data(include $defaultConfigFile);
         $this->data = new Data($this->default->export());
+        $this->memory = [];
         // import config array if provided
         if ($config !== null) {
             $this->import($config);
@@ -200,6 +207,7 @@ class Config
             Merger::merge($this->themes, $this->site, self::IMPORT_PRESERVE),
             self::IMPORT_REPLACE
         ));
+        $this->memory = [];
         $this->languages = null;
         $this->setFromEnv();     // override configuration with environment variables
         $this->setPagesSchema(); // front matter schemas, including the schemas directories
@@ -234,6 +242,7 @@ class Config
         $layers[] = (array) ($this->site['pages']['schema'] ?? []);
         if (!empty($schemas = SchemaLoader::merge(...$layers))) {
             $this->data->set('pages.schema', $schemas);
+            $this->memory = [];
             // environment variables override the front matter schemas too
             $this->setFromEnv('pages.schema');
         }
@@ -281,6 +290,19 @@ class Config
      */
     public function has(string $key, ?string $language = null, bool $fallback = true): bool
     {
+        $memoryKey = "has|$key|$language|" . (int) $fallback;
+        if (\array_key_exists($memoryKey, $this->memory)) {
+            return $this->memory[$memoryKey];
+        }
+
+        return $this->memory[$memoryKey] = $this->lookupHas($key, $language, $fallback);
+    }
+
+    /**
+     * Checks if a configuration key exists, without memory.
+     */
+    private function lookupHas(string $key, ?string $language, bool $fallback): bool
+    {
         if ($language !== null) {
             $langIndex = $this->getLanguageConfigIndex($language);
             if ($this->data->has("languages.$langIndex.config.$key")) {
@@ -304,6 +326,21 @@ class Config
      * @return mixed|null
      */
     public function get(string $key, ?string $language = null, bool $fallback = true)
+    {
+        $memoryKey = "get|$key|$language|" . (int) $fallback;
+        if (\array_key_exists($memoryKey, $this->memory)) {
+            return $this->memory[$memoryKey];
+        }
+
+        return $this->memory[$memoryKey] = $this->lookupGet($key, $language, $fallback);
+    }
+
+    /**
+     * Returns the value of a configuration key, without memory.
+     *
+     * @return mixed|null
+     */
+    private function lookupGet(string $key, ?string $language, bool $fallback)
     {
         $value = $this->data->has($key) ? $this->data->get($key) : null;
         if ($language !== null) {
@@ -924,6 +961,7 @@ class Config
             }
             $current = $this->data->has($key) ? $this->data->get($key) : null;
             $this->data->set($key, Merger::mergeValues($current, $value, self::IMPORT_REPLACE, $key));
+            $this->memory = [];
         }
     }
 

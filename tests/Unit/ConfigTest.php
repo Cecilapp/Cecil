@@ -36,6 +36,25 @@ class ConfigTest extends TestCase
         $this->filesystem->remove($this->tmpDir);
     }
 
+    public function testValuesAreReadAgainWhenTheConfigurationChanges(): void
+    {
+        $config = new Config(['title' => 'First', 'menus' => ['main' => [['id' => 'a']]]]);
+        self::assertSame('First', $config->get('title'));
+        self::assertTrue($config->has('title'));
+        self::assertFalse($config->has('custom.key'));
+        self::assertTrue($config->isEnabled('cache'));
+
+        $config->import(['title' => 'Second', 'custom' => ['key' => 'yes'], 'cache' => ['enabled' => false]]);
+        self::assertSame('Second', $config->get('title'));
+        self::assertTrue($config->has('custom.key'));
+        self::assertFalse($config->isEnabled('cache'));
+
+        // a returned array is a copy
+        $menus = $config->get('menus');
+        $menus['main'][] = ['id' => 'b'];
+        self::assertCount(1, $config->get('menus')['main']);
+    }
+
     public function testEmptyCacheDirectoryIsRejectedWhenCacheIsEnabled(): void
     {
         $this->expectException(ConfigException::class);
