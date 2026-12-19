@@ -98,7 +98,9 @@ interface CollectionInterface extends BaseInterface, \Countable, \IteratorAggreg
     public function getIterator(): \ArrayIterator;
 
     /**
-     * Implements usort.
+     * Sorts items with a user-defined comparison function (or by value).
+     *
+     * Returns a new sorted collection: the current collection is not altered.
      *
      * @param \Closure|null $callback
      */

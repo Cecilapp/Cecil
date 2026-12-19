@@ -66,6 +66,34 @@ class CollectionTest extends TestCase
         self::assertSame(1, $filtered->getPosition('b'));
     }
 
+    public function testUsortDoesNotAlterTheCollection(): void
+    {
+        $collection = new Collection('test', [new Item('b'), new Item('a')]);
+
+        $sorted = $collection->usort(function (Item $left, Item $right): int {
+            return $left->getId() <=> $right->getId();
+        });
+
+        self::assertSame('a', $sorted->first()?->getId());
+        self::assertSame('b', $collection->first()?->getId());
+        self::assertSame(0, $collection->getPosition('b'));
+    }
+
+    public function testUsortWithoutCallbackDoesNotAlterTheCollection(): void
+    {
+        $b = new Item('b');
+        $a = new Item('a');
+        $collection = new Collection('test', [$b, $a]);
+        // items are compared by value: makes "b" greater than "a"
+        $b['weight'] = 2;
+        $a['weight'] = 1;
+
+        $sorted = $collection->usort();
+
+        self::assertSame(['a', 'b'], array_map(fn (Item $item) => $item->getId(), $sorted->toArray()));
+        self::assertSame(['b', 'a'], array_map(fn (Item $item) => $item->getId(), $collection->toArray()));
+    }
+
     public function testAddDuplicateItemThrowsDomainException(): void
     {
         $collection = new Collection('test');

@@ -1318,7 +1318,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Cecil\\Collection\\Collection\u003A\u003Ausort\u0028\u0029",
             "name": "usort",
-            "summary": "Implements\u0020usort.",
+            "summary": "Sorts\u0020items\u0020with\u0020a\u0020user\u002Ddefined\u0020comparison\u0020function\u0020\u0028or\u0020by\u0020value\u0029.",
             "url": "classes/Cecil-Collection-Collection.html#method_usort"
         },                {
             "fqsen": "\\Cecil\\Collection\\Collection\u003A\u003Areverse\u0028\u0029",
@@ -1448,7 +1448,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Cecil\\Collection\\CollectionInterface\u003A\u003Ausort\u0028\u0029",
             "name": "usort",
-            "summary": "Implements\u0020usort.",
+            "summary": "Sorts\u0020items\u0020with\u0020a\u0020user\u002Ddefined\u0020comparison\u0020function\u0020\u0028or\u0020by\u0020value\u0029.",
             "url": "classes/Cecil-Collection-CollectionInterface.html#method_usort"
         },                {
             "fqsen": "\\Cecil\\Collection\\CollectionInterface\u003A\u003Areverse\u0028\u0029",
@@ -1658,7 +1658,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Cecil\\Collection\\Page\\Collection\u003A\u003Ausort\u0028\u0029",
             "name": "usort",
-            "summary": "Implements\u0020usort.",
+            "summary": "Sorts\u0020items\u0020with\u0020a\u0020user\u002Ddefined\u0020comparison\u0020function\u0020\u0028or\u0020by\u0020value\u0029.",
             "url": "classes/Cecil-Collection-Page-Collection.html#method_usort"
         },                {
             "fqsen": "\\Cecil\\Collection\\Page\\Collection\u003A\u003Areverse\u0028\u0029",
