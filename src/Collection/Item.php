@@ -26,6 +26,16 @@ class Item implements ItemInterface
      * @var string
      */
     protected $id;
+
+    /**
+     * Number of identifiers changed (after the first one), used by collections to keep their index up to date.
+     */
+    private static int $idChanges = 0;
+
+    /**
+     * Whether the identifier has been set.
+     */
+    private bool $hasId = false;
     /**
      * Item's properties.
      * @var array<string, mixed>
@@ -42,9 +52,21 @@ class Item implements ItemInterface
      */
     public function setId(string $id): static
     {
+        if ($this->hasId && $this->id !== $id) {
+            self::$idChanges++;
+        }
         $this->id = $id;
+        $this->hasId = true;
 
         return $this;
+    }
+
+    /**
+     * Returns the number of identifiers changed, for all items.
+     */
+    public static function getIdChanges(): int
+    {
+        return self::$idChanges;
     }
 
     /**
