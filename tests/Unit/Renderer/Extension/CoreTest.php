@@ -157,6 +157,35 @@ class CoreTest extends TestCase
         }
     }
 
+    public function testAssetIsCreatedOnceAndReturnedAsAClone(): void
+    {
+        $sourceDir = $this->createTempDir();
+        $destinationDir = $this->createTempDir();
+        (new Filesystem())->dumpFile($sourceDir . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'style.css', 'a { color: red; }');
+
+        try {
+            $builder = (new Builder())->setSourceDir($sourceDir)->setDestinationDir($destinationDir);
+            $core = new Core($builder);
+
+            $first = $core->asset('style.css');
+            $path = $first['path'];
+            $second = $core->asset('style.css');
+            self::assertNotSame($first, $second);
+            self::assertSame($path, $second['path']);
+            self::assertSame(['hits' => 1, 'misses' => 1], array_intersect_key($builder->getAssetRegistryStats(), ['hits' => 0, 'misses' => 0]));
+
+            // changing a returned asset doesn't change the next ones
+            $first['path'] = '/changed.css';
+            self::assertSame($path, $core->asset('style.css')['path']);
+
+            // other options: another asset
+            self::assertSame('/style.css', $core->asset('style.css', ['fingerprint' => false])['path']);
+            self::assertSame(2, $builder->getAssetRegistryStats()['misses']);
+        } finally {
+            (new Filesystem())->remove([$sourceDir, $destinationDir]);
+        }
+    }
+
     private function createTempDir(): string
     {
         $dir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'cecil-core-test-' . uniqid('', true);

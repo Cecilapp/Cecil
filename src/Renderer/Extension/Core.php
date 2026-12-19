@@ -192,7 +192,14 @@ class Core extends AbstractExtension
             throw new RuntimeException(\sprintf('Argument of "%s()" must a string or an array.', \Cecil\Util::formatMethodName(__METHOD__)));
         }
 
-        return new Asset($this->builder, $path, $options);
+        // the same asset is often created for each page (e.g.: a stylesheet in the layout)
+        $asset = $this->builder->rememberAsset(
+            \sprintf('twig_asset_%s', hash('xxh128', serialize([$path, $options]))),
+            fn (): Asset => new Asset($this->builder, $path, $options)
+        );
+
+        // a clone, as some filters (e.g.: `fingerprint`, `minify`) change the asset they are applied to
+        return clone $asset;
     }
 
     /**
