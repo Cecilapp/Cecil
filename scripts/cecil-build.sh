@@ -223,17 +223,6 @@ if [ -f "./composer.json" ]; then
     else
       echo "$($COMPOSER_CMD --version) is available."
     fi
-    # On CI, a restored build cache can keep a theme directory without its files:
-    # Composer then considers the theme as installed and skips it, so the incomplete directory is removed to reinstall it
-    if [ "$RUNNING_ON" != "unknown" ] && [ -d "./themes" ]; then
-      for THEME_DIR in ./themes/*/; do
-        [ -d "$THEME_DIR" ] || continue
-        if [ ! -d "${THEME_DIR}layouts" ] && [ ! -f "${THEME_DIR}config.yml" ]; then
-          echo "Theme \"$(basename "$THEME_DIR")\" is incomplete: reinstalling it."
-          rm -rf "$THEME_DIR"
-        fi
-      done
-    fi
     echo "Installing themes..."
     # Composer cache dir: "composer-cache"
     # CI builds often run as root (e.g. Vercel): in a non-interactive session, Composer then disables plugins,
