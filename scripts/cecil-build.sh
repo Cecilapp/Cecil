@@ -236,7 +236,9 @@ if [ -f "./composer.json" ]; then
     fi
     echo "Installing themes..."
     # Composer cache dir: "composer-cache"
-    COMPOSER_CACHE_DIR=composer-cache $COMPOSER_CMD install --prefer-dist --no-dev --no-progress --no-interaction --quiet
+    # CI builds often run as root (e.g. Vercel): in a non-interactive session, Composer then disables plugins,
+    # so the theme installer would not run and themes would end up in `vendor/` instead of `themes/`
+    COMPOSER_ALLOW_SUPERUSER=1 COMPOSER_CACHE_DIR=composer-cache $COMPOSER_CMD install --prefer-dist --no-dev --no-progress --no-interaction --quiet
     if [ $? -ne 0 ]; then
       echo "Unable to install themes."; exit 1
     fi
