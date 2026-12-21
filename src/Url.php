@@ -55,17 +55,14 @@ class Url
         $language = $options['language'] ?? null;   // force language
 
         // base URL
+        $baseurl = (string) $this->config->get('baseurl');
         $base = '';
-        // enable canonical URL
-        if ($this->config->isEnabled('canonicalurl') || $canonical === true) {
-            $base = rtrim((string) $this->config->get('baseurl'), '/');
-        }
-        // disable canonical URL by option
-        if ($canonical === false) {
-            $base = '';
+        // enable canonical URL (unless disabled by option)
+        if ($canonical === true || ($canonical !== false && $this->config->isEnabled('canonicalurl'))) {
+            $base = rtrim($baseurl, '/');
         }
         // use URL path as base if exists
-        if ($base == '' && '/' != $basepath = parse_url((string) $this->config->get('baseurl'), PHP_URL_PATH)) {
+        if ($base == '' && '/' != $basepath = parse_url($baseurl, PHP_URL_PATH)) {
             if (\is_string($basepath)) {
                 $base = '/' . trim($basepath, '/');
             }
@@ -134,7 +131,7 @@ class Url
                         break;
                     default:
                         // remove base path prefix of an absolute path (e.g.: "/test/fr/docs/")
-                        $prefix = trim((string) parse_url((string) $this->config->get('baseurl'), PHP_URL_PATH), '/');
+                        $prefix = trim((string) parse_url($baseurl, PHP_URL_PATH), '/');
                         if ($prefix && ($value === "/$prefix" || Util\Str::startsWith($value, "/$prefix/"))) {
                             $value = substr($value, \strlen($prefix) + 1);
                         }

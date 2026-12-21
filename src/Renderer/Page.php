@@ -62,9 +62,11 @@ class Page
     public function getOutputFilePath(string $format): string
     {
         $path = $this->page->getPath() ?? '';
-        $subpath = $this->getOutputFormatString($format, 'subpath');
-        $filename = $this->getOutputFormatString($format, 'filename');
-        $extension = $this->getOutputFormatString($format, 'extension');
+        [
+            'subpath'   => $subpath,
+            'filename'  => $filename,
+            'extension' => $extension,
+        ] = $this->getOutputFormatStrings($format, ['subpath', 'filename', 'extension']);
         $uglyurl = (bool) $this->page->getVariable('uglyurl');
         $language = $this->page->getVariable('language');
         // is ugly URL?
@@ -92,13 +94,18 @@ class Page
     }
 
     /**
-     * Returns a string property of an output format (empty string if not defined).
+     * Returns string properties of an output format, indexed by property name (empty string if not defined).
+     *
+     * @param list<string> $properties
+     *
+     * @return array<string, string>
      */
-    private function getOutputFormatString(string $format, string $property): string
+    private function getOutputFormatStrings(string $format, array $properties): array
     {
-        $value = $this->config->getOutputFormatProperty($format, $property);
-
-        return \is_string($value) ? $value : '';
+        return array_map(
+            fn ($value): string => \is_string($value) ? $value : '',
+            $this->config->getOutputFormatProperties($format, $properties)
+        );
     }
 
     /**
