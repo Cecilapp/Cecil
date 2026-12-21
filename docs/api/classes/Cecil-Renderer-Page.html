@@ -271,11 +271,11 @@ It handles various scenarios such as ugly URLs, multilingual support, and subpat
 <dd>Returns the public path of the page.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
-    <a class="" href="classes/Cecil-Renderer-Page.html#method_getOutputFormatString">getOutputFormatString()</a>
+    <a class="" href="classes/Cecil-Renderer-Page.html#method_getOutputFormatStrings">getOutputFormatStrings()</a>
     <span>
-                                &nbsp;: string    </span>
+                                &nbsp;: array&lt;string, string&gt;    </span>
 </dt>
-<dd>Returns a string property of an output format (empty string if not defined).</dd>
+<dd>Returns string properties of an output format, indexed by property name (empty string if not defined).</dd>
 
     </dl>
 
@@ -537,7 +537,7 @@ It handles various scenarios such as ugly URLs, multilingual support, and subpat
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Page.php"><a href="files/src-renderer-page.html"><abbr title="src/Renderer/Page.php">Page.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">109</span>
+    <span class="phpdocumentor-element-found-in__line">116</span>
 
     </aside>
 
@@ -580,23 +580,23 @@ It handles various scenarios such as ugly URLs, multilingual support, and subpat
             -private
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_getOutputFormatString">
-        getOutputFormatString()
-        <a href="classes/Cecil-Renderer-Page.html#method_getOutputFormatString" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_getOutputFormatStrings">
+        getOutputFormatStrings()
+        <a href="classes/Cecil-Renderer-Page.html#method_getOutputFormatStrings" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Renderer/Page.php"><a href="files/src-renderer-page.html"><abbr title="src/Renderer/Page.php">Page.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">97</span>
+    <span class="phpdocumentor-element-found-in__line">103</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">Returns a string property of an output format (empty string if not defined).</p>
+        <p class="phpdocumentor-summary">Returns string properties of an output format, indexed by property name (empty string if not defined).</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">getOutputFormatString</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$format</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$property</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+                    <span class="phpdocumentor-signature__name">getOutputFormatStrings</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$format</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;int, string&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$properties</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string, string&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -612,8 +612,8 @@ It handles various scenarios such as ugly URLs, multilingual support, and subpat
                 
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$property</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                <span class="phpdocumentor-argument-list__argument__name">$properties</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;int, string&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -626,7 +626,7 @@ It handles various scenarios such as ugly URLs, multilingual support, and subpat
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">string</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string, string&gt;</span>
             </section>
 
 </article>
@@ -664,7 +664,7 @@ It handles various scenarios such as ugly URLs, multilingual support, and subpat
                                             <li class=""><a href="classes/Cecil-Renderer-Page.html#method___construct">__construct()</a></li>
                                             <li class=""><a href="classes/Cecil-Renderer-Page.html#method_getOutputFilePath">getOutputFilePath()</a></li>
                                             <li class=""><a href="classes/Cecil-Renderer-Page.html#method_getPath">getPath()</a></li>
-                                            <li class=""><a href="classes/Cecil-Renderer-Page.html#method_getOutputFormatString">getOutputFormatString()</a></li>
+                                            <li class=""><a href="classes/Cecil-Renderer-Page.html#method_getOutputFormatStrings">getOutputFormatStrings()</a></li>
                                     </ul>
             </li>
                     </ul>
