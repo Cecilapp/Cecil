@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [9.39.0](https://github.com/Cecilapp/Cecil/compare/9.38.2...9.39.0)
+
+> 19 December 2026
+
+- docs(api): regenerate API docs after collections performance changes [`#2655`](https://github.com/Cecilapp/Cecil/pull/2655)
+- perf(twig): index pages for the `filter_by` filter [`#2654`](https://github.com/Cecilapp/Cecil/pull/2654)
+- perf(renderer): memoize `site.pages` [`#2653`](https://github.com/Cecilapp/Cecil/pull/2653)
+- perf(collection): index items positions by identifier [`#2651`](https://github.com/Cecilapp/Cecil/pull/2651)
+- fix(collection): usort() must not alter the collection [`#2652`](https://github.com/Cecilapp/Cecil/pull/2652)
+- chore(agents): remove unused address-pr-comments skill [`#2649`](https://github.com/Cecilapp/Cecil/pull/2649)
+
 #### [9.38.2](https://github.com/Cecilapp/Cecil/compare/9.38.1...9.38.2)
 
 > 14 December 2026
