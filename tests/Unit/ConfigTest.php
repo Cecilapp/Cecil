@@ -159,6 +159,23 @@ class ConfigTest extends TestCase
         self::assertSame('text/html', $config->getOutputFormatProperty('html', 'mediatype'));
     }
 
+    public function testGetOutputFormatPropertiesReturnsEachProperty(): void
+    {
+        $config = new Config();
+        $config->import([]);
+
+        self::assertSame(
+            ['subpath' => null, 'filename' => 'index', 'extension' => 'html'],
+            $config->getOutputFormatProperties('html', ['subpath', 'filename', 'extension'])
+        );
+        self::assertSame(['subpath' => 'amp'], $config->getOutputFormatProperties('amp', ['subpath']));
+        self::assertSame(['mediatype' => null], $config->getOutputFormatProperties('unknown-format', ['mediatype']));
+
+        $this->expectException(ConfigException::class);
+        $this->expectExceptionMessage('Property "unknown" is not defined for format "html".');
+        $config->getOutputFormatProperties('html', ['filename', 'unknown']);
+    }
+
     public function testPathHelpersRespectConfiguredDirectories(): void
     {
         $source = $this->tmpDir . DIRECTORY_SEPARATOR . 'source';
@@ -271,6 +288,57 @@ class ConfigTest extends TestCase
         self::assertFalse($config->isEnabled('featureC'));
         self::assertTrue($config->isEnabled('featureD'));
         self::assertFalse($config->isEnabled('missingFeature'));
+    }
+
+    public function testIsEnabledMatchesTheReadingOfEachKey(): void
+    {
+        $config = new Config([
+            'featureA' => true,
+            'featureB' => ['enabled' => true],
+            'featureC' => ['enabled' => false],
+            'featureD' => 'custom',
+            'featureE' => false,
+            'featureF' => null,
+            'featureG' => ['enabled' => 'yes'],
+            'featureH' => ['enabled' => null],
+            'featureI' => ['option' => 'value'],
+            'featureJ' => [],
+            'canonicalurl' => true,
+            'languages' => [
+                ['code' => 'en', 'name' => 'English', 'locale' => 'en_US'],
+                ['code' => 'fr', 'name' => 'Français', 'locale' => 'fr_FR', 'config' => [
+                    'canonicalurl' => false,
+                    'pages' => ['body' => ['images' => ['lazy' => false], 'links' => ['embed' => ['enabled' => true]]]],
+                ]],
+            ],
+        ]);
+        // reading of the key, then of its `enabled` subkey, as `isEnabled()` did before being optimized
+        $expected = function (string $key, ?string $language, bool $fallback) use ($config): bool {
+            if ($config->has($key, $language, $fallback) && $config->get($key, $language, $fallback) === true) {
+                return true;
+            }
+            if ($config->has("$key.enabled", $language, $fallback)) {
+                return $config->get("$key.enabled", $language, $fallback) === true;
+            }
+
+            return $config->has($key, $language, $fallback) && $config->get($key, $language, $fallback) !== false;
+        };
+        $keys = [
+            'featureA', 'featureB', 'featureC', 'featureD', 'featureE', 'featureF', 'featureG', 'featureH', 'featureI', 'featureJ',
+            'missingFeature', 'featureD.enabled', 'canonicalurl', 'cache', 'language.prefix', 'pages.body.images.lazy',
+            'pages.body.links.embed', 'assets.images.cdn', 'optimize',
+        ];
+        foreach ($keys as $key) {
+            foreach ([null, 'en', 'fr'] as $language) {
+                foreach ([true, false] as $fallback) {
+                    self::assertSame(
+                        $expected($key, $language, $fallback),
+                        $config->isEnabled($key, $language, $fallback),
+                        \sprintf('isEnabled("%s", %s, %s)', $key, var_export($language, true), var_export($fallback, true))
+                    );
+                }
+            }
+        }
     }
 
     public function testThemeHelpersAndMissingThemeValidation(): void
@@ -498,6 +566,8 @@ class ConfigTest extends TestCase
         } catch (ConfigException $e) {
             self::assertStringContainsString('There is no default "language" key.', $e->getMessage());
         }
+
+        self::assertSame('fr', (new Config(['language' => ['code' => 'fr']]))->getLanguageDefault());
 
         $config = new Config();
         $config->import([]);

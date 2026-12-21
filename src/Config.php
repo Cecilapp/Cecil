@@ -329,20 +329,27 @@ class Config
      */
     public function isEnabled(string $key, ?string $language = null, bool $fallback = true): bool
     {
-        if ($this->has($key, $language, $fallback) && $this->get($key, $language, $fallback) === true) {
-            return true;
-        }
-        if ($this->has("$key.enabled", $language, $fallback)) {
-            if ($this->get("$key.enabled", $language, $fallback) === true) {
-                return true;
-            }
+        // `$key.enabled` can't exist without `$key`
+        if (!$this->has($key, $language, $fallback)) {
             return false;
         }
-        if ($this->has($key, $language, $fallback) && $this->get($key, $language, $fallback) !== false) {
+        $value = $this->get($key, $language, $fallback);
+        if ($value === true) {
             return true;
         }
+        // without language, the `enabled` subkey is read from the value itself
+        if ($language === null) {
+            if (\is_array($value) && \array_key_exists('enabled', $value)) {
+                return $value['enabled'] === true;
+            }
 
-        return false;
+            return $value !== false;
+        }
+        if ($this->has("$key.enabled", $language, $fallback)) {
+            return $this->get("$key.enabled", $language, $fallback) === true;
+        }
+
+        return $value !== false;
     }
 
     /**
@@ -642,7 +649,42 @@ class Config
      */
     public function getOutputFormatProperty(string $name, string $property): string|array|null
     {
-        $properties = array_column((array) $this->get('output.formats'), $property, 'name');
+        return self::findOutputFormatProperty((array) $this->get('output.formats'), $name, $property);
+    }
+
+    /**
+     * Returns several property values of an output format, indexed by property name.
+     *
+     * @param list<string> $properties
+     *
+     * @return array<string, string|array<int, string>|null>
+     *
+     * @throws ConfigException
+     */
+    public function getOutputFormatProperties(string $name, array $properties): array
+    {
+        // formats are read once for all the properties
+        $formats = (array) $this->get('output.formats');
+        $values = [];
+        foreach ($properties as $property) {
+            $values[$property] = self::findOutputFormatProperty($formats, $name, $property);
+        }
+
+        return $values;
+    }
+
+    /**
+     * Returns the property value of an output format, from the given formats.
+     *
+     * @param array<mixed> $formats
+     *
+     * @return string|array<int, string>|null
+     *
+     * @throws ConfigException
+     */
+    private static function findOutputFormatProperty(array $formats, string $name, string $property): string|array|null
+    {
+        $properties = array_column($formats, $property, 'name');
         if (empty($properties)) {
             throw new ConfigException(\sprintf('Property "%s" is not defined for format "%s".', $property, $name));
         }
@@ -794,18 +836,20 @@ class Config
      */
     public function getLanguageDefault(): string
     {
-        if (!$this->get('language')) {
+        // read once
+        $language = $this->get('language');
+        if (!$language) {
             throw new ConfigException('There is no default "language" key.');
         }
-        if (\is_array($this->get('language'))) {
-            if (!$this->get('language.code')) {
+        if (\is_array($language)) {
+            if (!($language['code'] ?? null)) {
                 throw new ConfigException('There is no "language.code" key.');
             }
 
-            return $this->get('language.code');
+            return $language['code'];
         }
 
-        return $this->get('language');
+        return $language;
     }
 
     /**

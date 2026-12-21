@@ -3911,6 +3911,16 @@ Search.appendIndex(
             "summary": "Returns\u0020the\u0020property\u0020value\u0020of\u0020an\u0020output\u0020format.",
             "url": "classes/Cecil-Config.html#method_getOutputFormatProperty"
         },                {
+            "fqsen": "\\Cecil\\Config\u003A\u003AgetOutputFormatProperties\u0028\u0029",
+            "name": "getOutputFormatProperties",
+            "summary": "Returns\u0020several\u0020property\u0020values\u0020of\u0020an\u0020output\u0020format,\u0020indexed\u0020by\u0020property\u0020name.",
+            "url": "classes/Cecil-Config.html#method_getOutputFormatProperties"
+        },                {
+            "fqsen": "\\Cecil\\Config\u003A\u003AfindOutputFormatProperty\u0028\u0029",
+            "name": "findOutputFormatProperty",
+            "summary": "Returns\u0020the\u0020property\u0020value\u0020of\u0020an\u0020output\u0020format,\u0020from\u0020the\u0020given\u0020formats.",
+            "url": "classes/Cecil-Config.html#method_findOutputFormatProperty"
+        },                {
             "fqsen": "\\Cecil\\Config\u003A\u003AgetAssetsImagesWidths\u0028\u0029",
             "name": "getAssetsImagesWidths",
             "summary": "Returns\u0020asset\u0020image\u0020widths.",
@@ -6381,10 +6391,10 @@ Search.appendIndex(
             "summary": "Returns\u0020the\u0020path\u0020of\u0020the\u0020rendered\u0020page,\u0020based\u0020on\u0020the\u0020output\u0020format\u0020properties.",
             "url": "classes/Cecil-Renderer-Page.html#method_getOutputFilePath"
         },                {
-            "fqsen": "\\Cecil\\Renderer\\Page\u003A\u003AgetOutputFormatString\u0028\u0029",
-            "name": "getOutputFormatString",
-            "summary": "Returns\u0020a\u0020string\u0020property\u0020of\u0020an\u0020output\u0020format\u0020\u0028empty\u0020string\u0020if\u0020not\u0020defined\u0029.",
-            "url": "classes/Cecil-Renderer-Page.html#method_getOutputFormatString"
+            "fqsen": "\\Cecil\\Renderer\\Page\u003A\u003AgetOutputFormatStrings\u0028\u0029",
+            "name": "getOutputFormatStrings",
+            "summary": "Returns\u0020string\u0020properties\u0020of\u0020an\u0020output\u0020format,\u0020indexed\u0020by\u0020property\u0020name\u0020\u0028empty\u0020string\u0020if\u0020not\u0020defined\u0029.",
+            "url": "classes/Cecil-Renderer-Page.html#method_getOutputFormatStrings"
         },                {
             "fqsen": "\\Cecil\\Renderer\\Page\u003A\u003AgetPath\u0028\u0029",
             "name": "getPath",
