@@ -54,18 +54,18 @@ class Url
         $format = $options['format'] ?? null;       // output format
         $language = $options['language'] ?? null;   // force language
 
+        // configuration values, read once per build
+        $context = $builder->getUrlContext();
+
         // base URL
-        $baseurl = (string) $this->config->get('baseurl');
         $base = '';
         // enable canonical URL (unless disabled by option)
-        if ($canonical === true || ($canonical !== false && $this->config->isEnabled('canonicalurl'))) {
-            $base = rtrim($baseurl, '/');
+        if ($canonical === true || ($canonical !== false && $context->isCanonical())) {
+            $base = $context->getBaseurl();
         }
         // use URL path as base if exists
-        if ($base == '' && '/' != $basepath = parse_url($baseurl, PHP_URL_PATH)) {
-            if (\is_string($basepath)) {
-                $base = '/' . trim($basepath, '/');
-            }
+        if ($base == '') {
+            $base = $context->getBasepath();
         }
 
         // if value is empty returns base URL (with a trailing slash, like the home page URL)
@@ -115,7 +115,7 @@ class Url
                 $pageId = $valueId = Util\Slugifier::slugify($value);
                 // should force language?
                 $lang = '';
-                if ($language !== null && $language != $this->config->getLanguageDefault()) {
+                if ($language !== null && $language != $context->getLanguageDefault()) {
                     $pageId = "$language/$pageId";
                     $lang = "$language/";
                 }
@@ -131,7 +131,7 @@ class Url
                         break;
                     default:
                         // remove base path prefix of an absolute path (e.g.: "/test/fr/docs/")
-                        $prefix = trim((string) parse_url($baseurl, PHP_URL_PATH), '/');
+                        $prefix = $context->getBasepathPrefix();
                         if ($prefix && ($value === "/$prefix" || Util\Str::startsWith($value, "/$prefix/"))) {
                             $value = substr($value, \strlen($prefix) + 1);
                         }
