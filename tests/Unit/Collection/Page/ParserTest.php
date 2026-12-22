@@ -46,6 +46,16 @@ class ParserTest extends TestCase
         self::assertSame('Body', $parser->getBody());
     }
 
+    public function testParseWithUtf8BomBeforeFrontmatter(): void
+    {
+        $file = $this->createFileInfo('with-bom.md', "\xEF\xBB\xBF---\ntitle: Parsed\n---\nBody");
+
+        $parser = (new Parser($file))->parse();
+
+        self::assertSame('title: Parsed', $parser->getFrontmatter());
+        self::assertSame('Body', $parser->getBody());
+    }
+
     public function testParseWithoutFrontmatterSetsBodyOnly(): void
     {
         $file = $this->createFileInfo('without-frontmatter.md', "Plain body");
