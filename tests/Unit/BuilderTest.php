@@ -20,6 +20,7 @@ use Cecil\Collection\Page\Collection as PagesCollection;
 use Cecil\Collection\Taxonomy\Collection as TaxonomyCollection;
 use Cecil\Collection\Taxonomy\Vocabulary;
 use Cecil\Config;
+use Cecil\Event\BuildEvents;
 use Cecil\Exception\ConfigException;
 use Cecil\Exception\RuntimeException;
 use Cecil\Logger\PrintLogger;
@@ -115,6 +116,15 @@ class BuilderTest extends TestCase
             $builder->build(['dry-run' => true]);
             self::assertNotSame($context, $builder->getUrlContext());
             self::assertSame('https://example.org', $builder->getUrlContext()->getBaseurl());
+
+            // `BUILD_START` listeners see the configuration of the new build
+            $builder->getConfig()->import(['baseurl' => 'https://example.info/'], Config::IMPORT_MERGE);
+            $seen = null;
+            $builder->getEventDispatcher()->addListener(BuildEvents::BUILD_START, function () use ($builder, &$seen): void {
+                $seen = $builder->getUrlContext()->getBaseurl();
+            });
+            $builder->build(['dry-run' => true]);
+            self::assertSame('https://example.info', $seen);
 
             // another configuration gets its own context
             $builder->setConfig(new Config(['baseurl' => 'https://example.net/']));

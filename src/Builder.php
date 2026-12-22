@@ -344,6 +344,7 @@ class Builder implements BuildContextInterface, LoggerAwareInterface
         $this->assetRegistry = [];
         $this->assetRegistryHits = 0;
         $this->assetRegistryMisses = 0;
+        $this->urlContext = null;
         $this->layoutCacheHits = 0;
         $this->layoutCacheMisses = 0;
 
@@ -356,7 +357,7 @@ class Builder implements BuildContextInterface, LoggerAwareInterface
         $this->loadSubscribers();
         $this->getEventDispatcher()->dispatch(new BuildEvent($this), BuildEvents::BUILD_START);
 
-        // the configuration is complete: values used to build URLs are read again for this build
+        // the configuration may have been changed by plugins and subscribers: values used to build URLs are read again
         $this->urlContext = null;
 
         // process each step
