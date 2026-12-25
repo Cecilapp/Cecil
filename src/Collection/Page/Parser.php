@@ -60,6 +60,10 @@ class Parser
                 throw new RuntimeException('Cannot read file.');
             }
             $content = $this->file->getContents();
+            // remove the UTF-8 byte order mark, otherwise the front matter is not detected
+            if (str_starts_with($content, "\xEF\xBB\xBF")) {
+                $content = substr($content, 3);
+            }
             preg_match(
                 '/' . self::PATTERN . '/s',
                 $content,
