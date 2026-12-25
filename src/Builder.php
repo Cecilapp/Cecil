@@ -175,6 +175,11 @@ class Builder implements BuildContextInterface, LoggerAwareInterface
      */
     protected $assetRegistry = [];
     /**
+     * Configuration values used to build URLs, read once per build.
+     * @var UrlContext|null
+     */
+    protected $urlContext;
+    /**
      * Counter for asset registry cache hits during conversion steps.
      * @var int
      */
@@ -339,6 +344,7 @@ class Builder implements BuildContextInterface, LoggerAwareInterface
         $this->assetRegistry = [];
         $this->assetRegistryHits = 0;
         $this->assetRegistryMisses = 0;
+        $this->urlContext = null;
         $this->layoutCacheHits = 0;
         $this->layoutCacheMisses = 0;
 
@@ -350,6 +356,9 @@ class Builder implements BuildContextInterface, LoggerAwareInterface
         $this->loadPlugins();
         $this->loadSubscribers();
         $this->getEventDispatcher()->dispatch(new BuildEvent($this), BuildEvents::BUILD_START);
+
+        // the configuration may have been changed by plugins and subscribers: values used to build URLs are read again
+        $this->urlContext = null;
 
         // process each step
         $steps = [];
@@ -604,6 +613,18 @@ class Builder implements BuildContextInterface, LoggerAwareInterface
 
         $this->assetPathIndex[$path] = true;
         $this->assets[] = $path;
+    }
+
+    /**
+     * Returns configuration values used to build URLs, read once per build.
+     */
+    public function getUrlContext(): UrlContext
+    {
+        if ($this->urlContext === null || $this->urlContext->getConfig() !== $this->getConfig()) {
+            $this->urlContext = new UrlContext($this->getConfig());
+        }
+
+        return $this->urlContext;
     }
 
     /**

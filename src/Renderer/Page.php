@@ -14,7 +14,9 @@ declare(strict_types=1);
 namespace Cecil\Renderer;
 
 use Cecil\BuildContextInterface;
+use Cecil\Builder;
 use Cecil\Collection\Page\Page as PageItem;
+use Cecil\UrlContext;
 
 /**
  * Page renderer class.
@@ -40,12 +42,18 @@ class Page
      * @var PageItem
      */
     protected $page;
+    /**
+     * Configuration values used to build paths, read once per build.
+     * @var UrlContext
+     */
+    protected $context;
 
     public function __construct(BuildContextInterface $builder, PageItem $page)
     {
         $this->builder = $builder;
         $this->config = $this->builder->getConfig();
         $this->page = $page;
+        $this->context = $builder instanceof Builder ? $builder->getUrlContext() : new UrlContext($this->config);
     }
 
     /**
@@ -66,7 +74,7 @@ class Page
             'subpath'   => $subpath,
             'filename'  => $filename,
             'extension' => $extension,
-        ] = $this->getOutputFormatStrings($format, ['subpath', 'filename', 'extension']);
+        ] = $this->context->getOutputFormatStrings($format);
         $uglyurl = (bool) $this->page->getVariable('uglyurl');
         $language = $this->page->getVariable('language');
         // is ugly URL?
@@ -82,7 +90,7 @@ class Page
             $path = 'index';
         }
         // do not prefix path with language code for the default language
-        if ($language === null || ($language == $this->config->getLanguageDefault() && !$this->config->isEnabled('language.prefix'))) {
+        if ($language === null || ($language == $this->context->getLanguageDefault() && !$this->context->isLanguagePrefix())) {
             $language = '';
         }
         // do not prefix "not multilingual" pages
@@ -91,21 +99,6 @@ class Page
         }
 
         return \Cecil\Util::joinPath($language, $path, $subpath, $filename) . $extension;
-    }
-
-    /**
-     * Returns string properties of an output format, indexed by property name (empty string if not defined).
-     *
-     * @param list<string> $properties
-     *
-     * @return array<string, string>
-     */
-    private function getOutputFormatStrings(string $format, array $properties): array
-    {
-        return array_map(
-            fn ($value): string => \is_string($value) ? $value : '',
-            $this->config->getOutputFormatProperties($format, $properties)
-        );
     }
 
     /**

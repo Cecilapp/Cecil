@@ -19,6 +19,8 @@ use Cecil\Collection\Menu\Collection as MenuCollection;
 use Cecil\Collection\Page\Collection as PagesCollection;
 use Cecil\Collection\Taxonomy\Collection as TaxonomyCollection;
 use Cecil\Collection\Taxonomy\Vocabulary;
+use Cecil\Config;
+use Cecil\Event\BuildEvents;
 use Cecil\Exception\ConfigException;
 use Cecil\Exception\RuntimeException;
 use Cecil\Logger\PrintLogger;
@@ -93,6 +95,40 @@ class BuilderTest extends TestCase
             // the deduplication index is reset too: a path seen in a previous build is listed again
             $builder->addToAssetsList('/css/app.css');
             self::assertSame(['/css/app.css'], $builder->getAssetsList());
+        } finally {
+            (new Filesystem())->remove($sourceDir);
+        }
+    }
+
+    public function testUrlContextIsCreatedAgainOnEachBuild(): void
+    {
+        $sourceDir = Util::joinFile(sys_get_temp_dir(), 'cecil-url-context-' . uniqid());
+        (new Filesystem())->mkdir($sourceDir);
+        $builder = (new Builder(['baseurl' => 'https://example.com/'], new NullLogger()))->setSourceDir($sourceDir);
+
+        try {
+            $context = $builder->getUrlContext();
+            self::assertSame('https://example.com', $context->getBaseurl());
+            // the same context is used until the next build
+            self::assertSame($context, $builder->getUrlContext());
+
+            $builder->getConfig()->import(['baseurl' => 'https://example.org/'], Config::IMPORT_MERGE);
+            $builder->build(['dry-run' => true]);
+            self::assertNotSame($context, $builder->getUrlContext());
+            self::assertSame('https://example.org', $builder->getUrlContext()->getBaseurl());
+
+            // `BUILD_START` listeners see the configuration of the new build
+            $builder->getConfig()->import(['baseurl' => 'https://example.info/'], Config::IMPORT_MERGE);
+            $seen = null;
+            $builder->getEventDispatcher()->addListener(BuildEvents::BUILD_START, function () use ($builder, &$seen): void {
+                $seen = $builder->getUrlContext()->getBaseurl();
+            });
+            $builder->build(['dry-run' => true]);
+            self::assertSame('https://example.info', $seen);
+
+            // another configuration gets its own context
+            $builder->setConfig(new Config(['baseurl' => 'https://example.net/']));
+            self::assertSame('https://example.net', $builder->getUrlContext()->getBaseurl());
         } finally {
             (new Filesystem())->remove($sourceDir);
         }
